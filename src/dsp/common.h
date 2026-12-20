@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Cherry — DSP common helpers.
+// SweetCandy — DSP common helpers.
 //
 // Everything under src/dsp is real-time safe: no allocation, no locks, no I/O
 // inside process(). Memory is allocated in prepare() (non-RT) only.

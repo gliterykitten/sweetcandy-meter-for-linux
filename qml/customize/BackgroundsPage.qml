@@ -75,7 +75,7 @@ Page {
             title: "Picture"
             description: Studio.look.bgImage.length === 0 ? "Pick one below, drop one here, or choose a file. PNG, JPEG, WebP, BMP or GIF."
                        : Studio.backgroundBusy ? "Preparing the picture…"
-                       : Studio.backgroundSource.toString().length ? "Cherry keeps its own copy, so the file can move afterwards."
+                       : Studio.backgroundSource.toString().length ? "SweetCandy keeps its own copy, so the file can move afterwards."
                        : "The picture can't be read. Choose another one."
             Row {
                 spacing: 10

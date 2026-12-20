@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// bunnymix-engine — run the Cherry audio engine without the GUI.
+// bunnymix-engine — run the SweetCandy audio engine without the GUI.
 //
 // Loads ~/.config/bunnymix/state.json (written by the GUI) or a profile and
 // keeps the virtual devices and routing alive. Meant for a systemd user
@@ -63,7 +63,7 @@ int main(int argc, char** argv) {
 
   bm::InstanceLock lock;
   if (!lock.acquire()) {
-    std::fprintf(stderr, "Cherry is already running (lock %s)\n", lock.path().c_str());
+    std::fprintf(stderr, "SweetCandy is already running (lock %s)\n", lock.path().c_str());
     return 1;
   }
 
@@ -109,7 +109,7 @@ int main(int argc, char** argv) {
     return 0;
   }
 
-  std::fprintf(stderr, "Cherry engine running (%d in / %d buses). Ctrl+C to stop.\n", s.layout.strips(),
+  std::fprintf(stderr, "SweetCandy engine running (%d in / %d buses). Ctrl+C to stop.\n", s.layout.strips(),
                s.layout.buses());
   const auto t0 = std::chrono::steady_clock::now();
   auto lastStatus = t0;

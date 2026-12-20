@@ -19,7 +19,7 @@ Page {
         columns: mixer.n; spacing: Theme.gap; width: mixer.innerWidth
         Repeater { model: bm.hwCount; ChannelCard { required property int index; si: index; width: mixer.colWidth(mixer.n) } }
     }
-    Section { text: "App channels · apps play into these Cherry devices" }
+    Section { text: "App channels · apps play into these SweetCandy devices" }
     Grid {
         columns: mixer.n; spacing: Theme.gap; width: mixer.innerWidth
         Repeater { model: bm.virtualCount; ChannelCard { required property int index; si: bm.hwCount + index; width: mixer.colWidth(mixer.n) } }

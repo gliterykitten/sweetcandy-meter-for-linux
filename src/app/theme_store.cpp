@@ -40,7 +40,7 @@ struct Spec {
   const char* key;
   const char* group;
   char kind;
-  const char* def;      // Cherry Blush
+  const char* def;      // Candy Pink, SweetCandy's own theme
   double min = 0, max = 0;
   const char* options = "";   // e: "a|b|c"
   const char* link = "";      // "" in the look means "same as this token"
@@ -48,36 +48,36 @@ struct Spec {
 
 const Spec kSpecs[] = {
     // surfaces
-    {"bgTop", "colors", 'c', "#ffeef5"},
-    {"bg", "colors", 'c', "#fde2ed"},
-    {"panel", "colors", 'c', "#fff8fb"},
-    {"panelHi", "colors", 'c', "#fff0f6"},
-    {"raised", "colors", 'c', "#ffe5ef"},      // hover
-    {"pressed", "colors", 'c', "#fcd6e5"},     // pressed / active
-    {"well", "colors", 'c', "#fbe1ec"},
-    {"trackBg", "colors", 'c', "#f9d9e6"},
-    {"line", "colors", 'c', "#f1c3d6"},
-    {"lineSoft", "colors", 'c', "#f7d9e5"},
+    {"bgTop", "colors", 'c', "#fff1f6"},
+    {"bg", "colors", 'c', "#fde4ee"},
+    {"panel", "colors", 'c', "#ffffff"},
+    {"panelHi", "colors", 'c', "#fff5f9"},
+    {"raised", "colors", 'c', "#ffedf4"},      // hover
+    {"pressed", "colors", 'c', "#fddfea"},     // pressed / active
+    {"well", "colors", 'c', "#fdedf3"},
+    {"trackBg", "colors", 'c', "#fadbe7"},
+    {"line", "colors", 'c', "#f2c9da"},
+    {"lineSoft", "colors", 'c', "#f8e0ea"},
     {"focus", "colors", 'c', "", 0, 0, "", "hot"},
-    {"shadow", "colors", 'c', "#a0446f"},
+    {"shadow", "colors", 'c', "#9a4a6c"},
     // accents
-    {"pink", "colors", 'c', "#ffbfd6"},
-    {"baby", "colors", 'c', "#ffe2ed"},
-    {"hot", "colors", 'c', "#ee82ad"},
-    {"lavender", "colors", 'c', "#ecc6dc"},
-    {"lilac", "colors", 'c', "#b2568a"},
-    {"rose", "colors", 'c', "#cc3b72"},
-    // text
-    {"plum", "colors", 'c', "#5c2347"},
-    {"text", "colors", 'c', "#4b1f3e"},
-    {"textSoft", "colors", 'c', "#7a3f63"},
-    {"textDim", "colors", 'c', "#874c6e"},
-    {"textFaint", "colors", 'c', "#a86b90"},
-    {"roseText", "colors", 'c', "#a83a65"},
-    {"lilacText", "colors", 'c', "#9c4872"},
-    {"onAccent", "colors", 'c', "#4b1f3e"},
+    {"pink", "colors", 'c', "#ffb9d2"},
+    {"baby", "colors", 'c', "#ffe3ee"},
+    {"hot", "colors", 'c', "#f27fab"},
+    {"lavender", "colors", 'c', "#f1cbdd"},
+    {"lilac", "colors", 'c', "#c0548a"},
+    {"rose", "colors", 'c', "#d1386f"},
+    // text: soft black, warm like the pinks
+    {"plum", "colors", 'c', "#1f181c"},
+    {"text", "colors", 'c', "#231a20"},
+    {"textSoft", "colors", 'c', "#463840"},
+    {"textDim", "colors", 'c', "#6a5560"},
+    {"textFaint", "colors", 'c', "#94808a"},
+    {"roseText", "colors", 'c', "#b0305e"},
+    {"lilacText", "colors", 'c', "#9a4373"},
+    {"onAccent", "colors", 'c', "#231a20"},
     {"onStrong", "colors", 'c', "#ffffff"},
-    {"icon", "colors", 'c', "#96446f"},          // line icons
+    {"icon", "colors", 'c', "#2b2127"},          // line icons
     // controls and meters
     {"buttonBg", "colors", 'c', "", 0, 0, "", "panel"},
     {"buttonText", "colors", 'c', "", 0, 0, "", "text"},
@@ -211,7 +211,7 @@ QVariant check(const Spec& s, const QVariant& v) {
   return {};
 }
 
-// ---- the built-in themes (only what differs from Cherry Blush)
+// ---- the built-in themes (only what differs from Candy Pink)
 struct Builtin {
   const char* id;
   const char* name;
@@ -219,23 +219,53 @@ struct Builtin {
 };
 
 const Builtin kBuiltins[] = {
-    {"cherry-blush", "Cherry Blush", {}},
-    {"cherry-cream", "Cherry Cream",
-     {{"bgTop", "#fff6f9"}, {"bg", "#fdeef3"}, {"panel", "#fffcfd"}, {"panelHi", "#fff5f8"}, {"raised", "#fdeef4"},
-      {"pressed", "#fbe0ea"}, {"well", "#fcebf1"}, {"trackBg", "#f8e1ea"}, {"line", "#f2d0dd"}, {"lineSoft", "#f8e6ed"},
-      {"pink", "#fcc9da"}, {"baby", "#ffeaf1"}, {"hot", "#ec8fb2"}, {"lavender", "#f0d3e2"}}},
-    {"cherry-rose", "Cherry Rose",
-     {{"bgTop", "#fde3ee"}, {"bg", "#fad5e4"}, {"panel", "#fff4f8"}, {"panelHi", "#ffe9f1"}, {"raised", "#fddbe8"},
-      {"pressed", "#f9cadd"}, {"well", "#f8d6e4"}, {"trackBg", "#f3c6d8"}, {"line", "#eab0c7"}, {"lineSoft", "#f2cadb"},
-      {"pink", "#fbaecb"}, {"baby", "#ffd9e7"}, {"hot", "#e5709f"}, {"lavender", "#e6b3cf"}}},
-    {"cherry-dark", "Cherry Dark",
-     {{"bgTop", "#2b1724"}, {"bg", "#1e1019"}, {"panel", "#2e1a27"}, {"panelHi", "#3a2232"}, {"raised", "#432839"},
-      {"pressed", "#4f2e44"}, {"well", "#25131e"}, {"trackBg", "#432a3b"}, {"line", "#5c3752"}, {"lineSoft", "#44293b"},
-      {"shadow", "#000000"}, {"pink", "#f08cb5"}, {"baby", "#4c2b41"}, {"hot", "#ff86b5"}, {"lavender", "#70405f"},
-      {"lilac", "#da86b8"}, {"rose", "#ff6b98"}, {"plum", "#ffd9ea"}, {"text", "#f9e8f1"}, {"textSoft", "#e8c6d8"},
-      {"textDim", "#cfa3bc"}, {"textFaint", "#a97f97"}, {"roseText", "#ffa3c8"}, {"lilacText", "#eaaed2"},
-      {"onAccent", "#2a0f20"}, {"onStrong", "#22091a"}, {"thumb", "#f6dfeb"}, {"icon", "#eaa7cb"}}},
+    {"candy-pink", "Candy Pink", {}},
+    {"vanilla-cream", "Vanilla Cream",
+     {{"bgTop", "#fffaf7"}, {"bg", "#fbf1ee"}, {"panelHi", "#fffaf8"}, {"raised", "#fbf0f1"}, {"pressed", "#f8e4e8"},
+      {"well", "#faf0ef"}, {"trackBg", "#f4e2e4"}, {"line", "#ecd5d8"}, {"lineSoft", "#f5e8e9"},
+      {"pink", "#f9c8d8"}, {"baby", "#fdecf1"}, {"hot", "#ea8fb2"}, {"lavender", "#efd6e0"}}},
+    {"bubblegum", "Bubblegum",
+     {{"bgTop", "#ffe3ef"}, {"bg", "#fcd1e3"}, {"panel", "#fffafc"}, {"panelHi", "#ffeef5"}, {"raised", "#ffe2ee"},
+      {"pressed", "#fbcfe1"}, {"well", "#fbdbe8"}, {"trackBg", "#f6c4d9"}, {"line", "#eeadc8"}, {"lineSoft", "#f6cadc"},
+      {"pink", "#ffa8ca"}, {"baby", "#ffd8e8"}, {"hot", "#ec6ca0"}, {"lavender", "#eab1cf"}}},
+    {"licorice", "Licorice",
+     {{"bgTop", "#1d181b"}, {"bg", "#131012"}, {"panel", "#211b1f"}, {"panelHi", "#2a2227"}, {"raised", "#322930"},
+      {"pressed", "#3c3139"}, {"well", "#191417"}, {"trackBg", "#3a2f36"}, {"line", "#4a3c45"}, {"lineSoft", "#352b32"},
+      {"shadow", "#000000"}, {"pink", "#f5a3c3"}, {"baby", "#3e2a36"}, {"hot", "#ff8dba"}, {"lavender", "#62445a"},
+      {"lilac", "#e48dbf"}, {"rose", "#ff6b98"}, {"plum", "#ffe6f0"}, {"text", "#fbf1f5"}, {"textSoft", "#ecd5e0"},
+      {"textDim", "#cbb1bd"}, {"textFaint", "#9e8793"}, {"roseText", "#ffa3c8"}, {"lilacText", "#efb3d5"},
+      {"onAccent", "#1a1216"}, {"onStrong", "#1a1216"}, {"thumb", "#fbeef4"}, {"icon", "#f6bcd4"}}},
 };
+
+// ---- looks and themes saved before the app was called SweetCandy ----------------
+// Same files, older names: the format strings and the four built-in theme ids.
+// A look that still has an old built-in theme's own colours gets the new
+// palette of the theme that replaced it; colours someone chose stay theirs.
+const char* const kOldThemeFormat = "cherry-theme";
+const char* const kOldLookFormat = "cherry-look";
+struct OldTheme {
+  const char* oldId;
+  const char* newId;
+  const char* text;   // the old theme's own text, background, card and accent colours
+  const char* bg;
+  const char* panel;
+  const char* hot;
+};
+const OldTheme kOldThemes[] = {
+    {"cherry-blush", "candy-pink", "#4b1f3e", "#fde2ed", "#fff8fb", "#ee82ad"},
+    {"cherry-cream", "vanilla-cream", "#4b1f3e", "#fdeef3", "#fffcfd", "#ec8fb2"},
+    {"cherry-rose", "bubblegum", "#4b1f3e", "#fad5e4", "#fff4f8", "#e5709f"},
+    {"cherry-dark", "licorice", "#f9e8f1", "#1e1019", "#2e1a27", "#ff86b5"},
+};
+const OldTheme* oldTheme(const QString& id) {
+  for (const auto& t : kOldThemes)
+    if (id == QLatin1String(t.oldId)) return &t;
+  return nullptr;
+}
+QString renamedTheme(const QString& id) {
+  const OldTheme* t = oldTheme(id);
+  return t ? QString::fromLatin1(t->newId) : id;
+}
 
 double luminance(const QColor& c) {
   auto ch = [](double v) { return v <= 0.03928 ? v / 12.92 : std::pow((v + 0.055) / 1.055, 2.4); };
@@ -315,7 +345,7 @@ const QDBusArgument& operator>>(const QDBusArgument& a, PortalFilter& f) { a.beg
 
 ThemeStore::ThemeStore(QObject* parent) : QObject(parent), tokens_(new QQmlPropertyMap(this)) {
   draft_ = applied_ = committed_ = defaults();
-  base_ = appliedBase_ = committedBase_ = QStringLiteral("cherry-blush");
+  base_ = appliedBase_ = committedBase_ = QStringLiteral("candy-pink");
   bgTimer_.setSingleShot(true);
   bgTimer_.setInterval(120);
   connect(&bgTimer_, &QTimer::timeout, this, &ThemeStore::processBackground);
@@ -354,10 +384,11 @@ QVariantMap ThemeStore::spec(const QString& key) const {
 
 QVariantMap ThemeStore::validate(const QJsonObject& doc, QStringList* problems, bool* ok) {
   QVariantMap out = defaults();
-  const bool isTheme = doc.value(QStringLiteral("format")).toString() == QLatin1String("cherry-theme");
+  const QString format = doc.value(QStringLiteral("format")).toString();
+  const bool isTheme = format == QLatin1String("sweetcandy-theme") || format == QLatin1String(kOldThemeFormat);
   if (ok) *ok = isTheme;
   if (!isTheme) {
-    if (problems) *problems << QStringLiteral("This is not a Cherry theme file.");
+    if (problems) *problems << QStringLiteral("This is not a SweetCandy theme file.");
     return out;
   }
   const int version = doc.value(QStringLiteral("version")).toInt(0);
@@ -367,7 +398,7 @@ QVariantMap ThemeStore::validate(const QJsonObject& doc, QStringList* problems, 
     return out;
   }
   if (version > 1 && problems)
-    *problems << QStringLiteral("This theme was made by a newer Cherry; settings this version doesn't know are skipped.");
+    *problems << QStringLiteral("This theme was made by a newer SweetCandy; settings this version doesn't know are skipped.");
   for (const char* group : {"colors", "type", "ui", "layout", "effects", "background"}) {
     const QJsonObject g = doc.value(QLatin1String(group)).toObject();
     for (auto it = g.begin(); it != g.end(); ++it) {
@@ -378,7 +409,7 @@ QVariantMap ThemeStore::validate(const QJsonObject& doc, QStringList* problems, 
       }
       const QVariant v = check(*s, it.value().toVariant());
       if (!v.isValid()) {
-        if (problems) *problems << QStringLiteral("“%1” has a value Cherry can't use; the default is used.").arg(it.key());
+        if (problems) *problems << QStringLiteral("“%1” has a value SweetCandy can't use; the default is used.").arg(it.key());
         continue;
       }
       out.insert(it.key(), v);
@@ -388,7 +419,7 @@ QVariantMap ThemeStore::validate(const QJsonObject& doc, QStringList* problems, 
 }
 
 QJsonObject ThemeStore::toDocument(const QVariantMap& look, const QString& name) {
-  QJsonObject doc{{"format", "cherry-theme"}, {"version", 1}, {"name", name}};
+  QJsonObject doc{{"format", "sweetcandy-theme"}, {"version", 1}, {"name", name}};
   QHash<QString, QJsonObject> groups;
   for (const auto& s : kSpecs) {
     const QString k = QString::fromLatin1(s.key);
@@ -414,26 +445,41 @@ void ThemeStore::init(const QVariantMap& prefs) {
   bool loaded = false;
   if (f.open(QIODevice::ReadOnly) && f.size() < kMaxThemeFile) {
     const QJsonObject o = QJsonDocument::fromJson(f.readAll()).object();
-    if (o.value(QStringLiteral("format")).toString() == QLatin1String("cherry-look")) {
+    const QString format = o.value(QStringLiteral("format")).toString();
+    const bool older = format == QLatin1String(kOldLookFormat);
+    if (format == QLatin1String("sweetcandy-look") || older) {
       QStringList problems;
       bool ok = false;
-      const QVariantMap look = validate(o.value(QStringLiteral("look")).toObject(), &problems, &ok);
+      const QJsonObject saved = o.value(QStringLiteral("look")).toObject();
+      const QVariantMap look = validate(saved, &problems, &ok);
       if (ok) {
         applied_ = look;
-        appliedBase_ = o.value(QStringLiteral("theme")).toString();
-        if (!find(appliedBase_)) appliedBase_ = QStringLiteral("cherry-blush");
-        const QString l = o.value(QStringLiteral("light")).toString(), d = o.value(QStringLiteral("dark")).toString();
+        const QString oldBase = o.value(QStringLiteral("theme")).toString();
+        appliedBase_ = renamedTheme(oldBase);
+        if (!find(appliedBase_)) appliedBase_ = QStringLiteral("candy-pink");
+        if (const OldTheme* t = older ? oldTheme(oldBase) : nullptr) {
+          const QJsonObject c = saved.value(QStringLiteral("colors")).toObject();
+          auto is = [&c](const char* k, const char* v) { return c.value(QLatin1String(k)).toString() == QLatin1String(v); };
+          if (is("text", t->text) && is("bg", t->bg) && is("panel", t->panel) && is("hot", t->hot)) {
+            const QVariantMap fresh = find(appliedBase_)->look;
+            for (const auto& sp : kSpecs)
+              if (sp.kind == 'c' && QLatin1String(sp.group) == QLatin1String("colors"))
+                applied_[QLatin1String(sp.key)] = fresh.value(QLatin1String(sp.key));
+          }
+        }
+        const QString l = renamedTheme(o.value(QStringLiteral("light")).toString()),
+                      d = renamedTheme(o.value(QStringLiteral("dark")).toString());
         if (find(l)) lightTheme_ = l;
         if (find(d)) darkTheme_ = d;
         loaded = true;
       }
     }
   }
-  if (!loaded) {   // first start with this Cherry: keep the look the older settings gave
+  if (!loaded) {   // first start with this SweetCandy: keep the look the older settings gave
     const QString old = prefs.value(QStringLiteral("theme")).toString();
-    appliedBase_ = old == QLatin1String("sakura") ? QStringLiteral("cherry-cream")
-                 : old == QLatin1String("rose")   ? QStringLiteral("cherry-rose")
-                                                  : QStringLiteral("cherry-blush");
+    appliedBase_ = old == QLatin1String("sakura") ? QStringLiteral("vanilla-cream")
+                 : old == QLatin1String("rose")   ? QStringLiteral("bubblegum")
+                                                  : QStringLiteral("candy-pink");
     applied_ = find(appliedBase_)->look;
     if (prefs.contains(QStringLiteral("translucent")) && !prefs.value(QStringLiteral("translucent")).toBool())
       applied_[QStringLiteral("windowOpacity")] = 100;
@@ -628,8 +674,8 @@ void ThemeStore::reset() {
 
 void ThemeStore::restoreDefaults() {
   commit();
-  draft_ = find(QStringLiteral("cherry-blush"))->look;
-  base_ = QStringLiteral("cherry-blush");
+  draft_ = find(QStringLiteral("candy-pink"))->look;
+  base_ = QStringLiteral("candy-pink");
   changed();
   commit();
 }
@@ -638,7 +684,7 @@ bool ThemeStore::writeLook() {
   QDir().mkpath(QString::fromStdString(bm::configDir()));
   QSaveFile f(lookPath());
   if (!f.open(QIODevice::WriteOnly)) return false;
-  QJsonObject o{{"format", "cherry-look"}, {"version", 1}, {"theme", appliedBase_},
+  QJsonObject o{{"format", "sweetcandy-look"}, {"version", 1}, {"theme", appliedBase_},
                 {"light", lightTheme_}, {"dark", darkTheme_}, {"look", toDocument(applied_, currentName())}};
   f.write(QJsonDocument(o).toJson(QJsonDocument::Indented));
   return f.commit();
@@ -675,7 +721,7 @@ ThemeStore::Theme* ThemeStore::findMutable(const QString& id) {
 
 QString ThemeStore::currentName() const {
   const Theme* t = find(base_);
-  return t ? t->name : QStringLiteral("Cherry Blush");
+  return t ? t->name : QStringLiteral("Candy Pink");
 }
 
 bool ThemeStore::modified() const {
@@ -730,7 +776,7 @@ void ThemeStore::loadTheme(const QString& id) {
 void ThemeStore::setMode(const QString& m) {
   if (m == mode()) return;
   loadTheme(m == QLatin1String("dark") ? darkTheme_ : lightTheme_);
-  if (mode() != m) loadTheme(m == QLatin1String("dark") ? QStringLiteral("cherry-dark") : QStringLiteral("cherry-blush"));
+  if (mode() != m) loadTheme(m == QLatin1String("dark") ? QStringLiteral("licorice") : QStringLiteral("candy-pink"));
 }
 
 QString ThemeStore::uniqueName(const QString& name) const {
@@ -820,8 +866,8 @@ bool ThemeStore::deleteTheme(const QString& id) {
   const Theme* t = find(id);
   if (!t || t->builtin) return false;
   if (!QFile::remove(t->file)) return false;
-  if (lightTheme_ == id) lightTheme_ = QStringLiteral("cherry-blush");
-  if (darkTheme_ == id) darkTheme_ = QStringLiteral("cherry-dark");
+  if (lightTheme_ == id) lightTheme_ = QStringLiteral("candy-pink");
+  if (darkTheme_ == id) darkTheme_ = QStringLiteral("licorice");
   loadThemes();
   // The look stays as it is; it is just no longer a saved theme.
   if (base_ == id) base_ = committedBase_ = QString();
@@ -838,15 +884,15 @@ bool ThemeStore::deleteTheme(const QString& id) {
 QVariantMap ThemeStore::importTheme(const QString& path) {
   auto fail = [](const QString& m) { return QVariantMap{{"ok", false}, {"message", m}}; };
   QFile f(path);
-  if (!f.open(QIODevice::ReadOnly)) return fail(QStringLiteral("Cherry can't open that file."));
+  if (!f.open(QIODevice::ReadOnly)) return fail(QStringLiteral("SweetCandy can't open that file."));
   if (f.size() > kMaxThemeFile) return fail(QStringLiteral("That file is too big to be a theme."));
   QJsonParseError err{};
   const QJsonDocument d = QJsonDocument::fromJson(f.readAll(), &err);
-  if (err.error != QJsonParseError::NoError || !d.isObject()) return fail(QStringLiteral("That file isn't a Cherry theme (it isn't valid JSON)."));
+  if (err.error != QJsonParseError::NoError || !d.isObject()) return fail(QStringLiteral("That file isn't a SweetCandy theme (it isn't valid JSON)."));
   QStringList problems;
   bool ok = false;
   QVariantMap look = validate(d.object(), &problems, &ok);
-  if (!ok) return fail(problems.value(0, QStringLiteral("That file isn't a Cherry theme.")));
+  if (!ok) return fail(problems.value(0, QStringLiteral("That file isn't a SweetCandy theme.")));
 
   // a picture travels inside the file
   const QJsonObject bgGroup = d.object().value(QStringLiteral("background")).toObject();
@@ -878,7 +924,7 @@ QVariantMap ThemeStore::importTheme(const QString& path) {
   t.name = uniqueName(d.object().value(QStringLiteral("name")).toString());
   t.id = uniqueId(t.name);
   t.look = look;
-  if (!writeTheme(t)) return fail(QStringLiteral("Cherry couldn't save the theme."));
+  if (!writeTheme(t)) return fail(QStringLiteral("SweetCandy couldn't save the theme."));
   loadThemes();
   problems.removeDuplicates();
   return {{"ok", true}, {"id", t.id}, {"name", t.name},
@@ -914,9 +960,9 @@ QVariantMap ThemeStore::exportTheme(const QString& id, const QString& path) {
   QString out = path;
   if (!out.endsWith(QStringLiteral(".json"), Qt::CaseInsensitive)) out += QStringLiteral(".json");
   QSaveFile f(out);
-  if (!f.open(QIODevice::WriteOnly)) return {{"ok", false}, {"message", QStringLiteral("Cherry can't write to that place.")}};
+  if (!f.open(QIODevice::WriteOnly)) return {{"ok", false}, {"message", QStringLiteral("SweetCandy can't write to that place.")}};
   f.write(QJsonDocument(doc).toJson(QJsonDocument::Indented));
-  if (!f.commit()) return {{"ok", false}, {"message", QStringLiteral("Cherry couldn't save the file.")}};
+  if (!f.commit()) return {{"ok", false}, {"message", QStringLiteral("SweetCandy couldn't save the file.")}};
   return {{"ok", true}, {"path", out}, {"message", QStringLiteral("Saved “%1”.").arg(QFileInfo(out).fileName()) + note}};
 }
 
@@ -926,8 +972,8 @@ QVariantMap ThemeStore::importFont(const QString& path) {
   auto fail = [](const QString& m) { return QVariantMap{{"ok", false}, {"message", m}}; };
   const QFileInfo fi(path);
   const QString ext = fi.suffix().toLower();
-  if (ext != QLatin1String("ttf") && ext != QLatin1String("otf")) return fail(QStringLiteral("Cherry can use .ttf and .otf font files."));
-  if (!fi.isFile() || !fi.isReadable()) return fail(QStringLiteral("Cherry can't open that file."));
+  if (ext != QLatin1String("ttf") && ext != QLatin1String("otf")) return fail(QStringLiteral("SweetCandy can use .ttf and .otf font files."));
+  if (!fi.isFile() || !fi.isReadable()) return fail(QStringLiteral("SweetCandy can't open that file."));
   if (fi.size() > kMaxFont) return fail(QStringLiteral("That font file is too big."));
   const QString dir = dataDir() + QStringLiteral("/fonts");
   QDir().mkpath(dir);
@@ -935,13 +981,13 @@ QVariantMap ThemeStore::importFont(const QString& path) {
   name.replace(QRegularExpression(QStringLiteral("[^A-Za-z0-9._ -]")), QStringLiteral("_"));
   if (fontIds_.contains(name)) return fail(QStringLiteral("That font is already added."));
   const QString dest = dir + '/' + name;
-  if (QFile::exists(dest) || !QFile::copy(path, dest)) return fail(QStringLiteral("Cherry couldn't copy the font."));
+  if (QFile::exists(dest) || !QFile::copy(path, dest)) return fail(QStringLiteral("SweetCandy couldn't copy the font."));
   const int id = QFontDatabase::addApplicationFont(dest);
   const QStringList fams = id >= 0 ? QFontDatabase::applicationFontFamilies(id) : QStringList();
   if (fams.isEmpty()) {
     if (id >= 0) QFontDatabase::removeApplicationFont(id);
     QFile::remove(dest);
-    return fail(QStringLiteral("That file isn't a font Cherry can read."));
+    return fail(QStringLiteral("That file isn't a font SweetCandy can read."));
   }
   fontIds_.insert(name, id);
   refreshFamilies();
@@ -961,12 +1007,12 @@ bool ThemeStore::removeFont(const QString& file) {
 QVariantMap ThemeStore::setBackgroundImage(const QString& path) {
   auto fail = [](const QString& m) { return QVariantMap{{"ok", false}, {"message", m}}; };
   QFile f(path);
-  if (!f.open(QIODevice::ReadOnly)) return fail(QStringLiteral("Cherry can't open that file."));
+  if (!f.open(QIODevice::ReadOnly)) return fail(QStringLiteral("SweetCandy can't open that file."));
   if (f.size() > kMaxPicture) return fail(QStringLiteral("That picture is too big (over 64 MB)."));
   QImageReader r(path);
   const QString fmt = QString::fromLatin1(r.format()).toLower();
   const QString ext = fmt == QLatin1String("jpeg") ? QStringLiteral("jpg") : fmt;
-  if (!r.canRead() || !kPictureTypes.contains(ext)) return fail(QStringLiteral("That file isn't a picture Cherry can show (PNG, JPEG, WebP, BMP or GIF)."));
+  if (!r.canRead() || !kPictureTypes.contains(ext)) return fail(QStringLiteral("That file isn't a picture SweetCandy can show (PNG, JPEG, WebP, BMP or GIF)."));
   const QSize sz = r.size();
   if (!sz.isValid() || sz.width() > 16384 || sz.height() > 16384) return fail(QStringLiteral("That picture is too large."));
   const QByteArray bytes = f.readAll();
@@ -975,7 +1021,7 @@ QVariantMap ThemeStore::setBackgroundImage(const QString& path) {
   QDir().mkpath(dir);
   QFile out(dir + '/' + name);
   if (!out.exists() && !(out.open(QIODevice::WriteOnly) && out.write(bytes) == bytes.size()))
-    return fail(QStringLiteral("Cherry couldn't copy the picture."));
+    return fail(QStringLiteral("SweetCandy couldn't copy the picture."));
   setMany({{"bgImage", name}, {"bgMode", "image"}});
   return {{"ok", true}, {"message", QString()}};
 }
@@ -1172,7 +1218,7 @@ void ThemeStore::pickFile(const QString& purpose, bool save, const QString& sugg
                    QStringLiteral("Response"), this, SLOT(portalResponse(uint,QVariantMap)));
     emit pickFailed(pickPurpose_, QString());
   }
-  const QString token = QStringLiteral("cherry%1").arg(++pickSerial_);
+  const QString token = QStringLiteral("sweetcandy%1").arg(++pickSerial_);
   QString sender = bus.baseService().mid(1);
   sender.replace('.', '_');
   pickPurpose_ = purpose;
@@ -1192,7 +1238,7 @@ void ThemeStore::pickFile(const QString& purpose, bool save, const QString& sugg
                                            {1, "image/png"}, {1, "image/jpeg"}, {1, "image/webp"}}};
   } else {
     title = save ? QStringLiteral("Export theme") : QStringLiteral("Import a theme");
-    filter = {QStringLiteral("Cherry themes (.json)"), {{0, "*.json"}}};
+    filter = {QStringLiteral("SweetCandy themes (.json)"), {{0, "*.json"}}};
   }
   QVariantMap options{{"handle_token", token}, {"modal", true},
                       {"filters", QVariant::fromValue(QList<PortalFilter>{filter})}};
@@ -1228,7 +1274,7 @@ void ThemeStore::portalResponse(uint response, const QVariantMap& results) {
   const QStringList uris = results.value(QStringLiteral("uris")).toStringList();
   const QUrl url(uris.value(0));
   if (!url.isLocalFile()) {
-    emit pickFailed(purpose, QStringLiteral("Cherry can only use files on this computer."));
+    emit pickFailed(purpose, QStringLiteral("SweetCandy can only use files on this computer."));
     return;
   }
   emit filePicked(purpose, url.toLocalFile());

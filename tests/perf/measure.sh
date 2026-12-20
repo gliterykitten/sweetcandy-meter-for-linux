@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Measures Cherry's RAM, CPU and audio latency in a private PipeWire +
+# Measures SweetCandy's RAM, CPU and audio latency in a private PipeWire +
 # WirePlumber session (your real audio session is not touched).
 #
 #   tests/perf/measure.sh BUILD_DIR [OUT.jsonl]

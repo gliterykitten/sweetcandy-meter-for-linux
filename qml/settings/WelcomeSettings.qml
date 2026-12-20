@@ -1,13 +1,13 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Settings > Welcome: what Cherry does and where to start.
+// Settings > Welcome: what SweetCandy does and where to start.
 import QtQuick
 import "../controls"
 import ".."
 
 Page {
     id: page
-    readonly property string chatMic: { bm.revision; return bm.bCount > 1 ? "Cherry " + bm.bus(bm.aCount + 1).label : "a Cherry mic" }
-    readonly property string streamMic: { bm.revision; return bm.bCount > 0 ? "Cherry " + bm.bus(bm.aCount).label : "a Cherry mic" }
+    readonly property string chatMic: { bm.revision; return bm.bCount > 1 ? "SweetCandy " + bm.bus(bm.aCount + 1).label : "a SweetCandy mic" }
+    readonly property string streamMic: { bm.revision; return bm.bCount > 0 ? "SweetCandy " + bm.bus(bm.aCount).label : "a SweetCandy mic" }
 
     Rectangle {   // banner
         width: page.innerWidth; height: 150
@@ -23,7 +23,7 @@ Page {
             x: 28; anchors.verticalCenter: parent.verticalCenter
             width: parent.width - (branch.visible ? branch.width + 40 : 56)
             spacing: 8
-            Text { text: "Hello, and welcome to Cherry"; color: Theme.plum; font.family: Theme.display; font.pixelSize: Theme.fsPage; font.weight: Theme.wHeading }
+            Text { text: "Hello, and welcome to SweetCandy"; color: Theme.plum; font.family: Theme.display; font.pixelSize: Theme.fsPage; font.weight: Theme.wHeading }
             Text { width: parent.width; wrapMode: Text.WordWrap; lineHeight: 1.15
                    text: "Your PipeWire studio: mix your apps, make your microphone sound clean and natural, and send it to Discord and OBS. Everything here changes the sound straight away."
                    color: Theme.textSoft; font.family: Theme.font; font.weight: Theme.wBody; font.pixelSize: Theme.fs }
@@ -31,7 +31,7 @@ Page {
         Image {
             id: branch
             visible: Theme.decorations && page.innerWidth > 640
-            source: visible ? "qrc:/assets/deco/branch.svg" : ""
+            source: visible ? "qrc:/assets/deco/treats.svg" : ""
             width: 210; height: 126; sourceSize: Qt.size(420, 252)
             anchors.right: parent.right; anchors.rightMargin: 14; anchors.top: parent.top; anchors.topMargin: 8
             asynchronous: true
@@ -41,7 +41,7 @@ Page {
     Card {
         width: page.innerWidth
         title: "Quick start"; subtitle: "Three steps to a nicer voice"
-        icon: Theme.icon("cherry-line")
+        icon: Theme.icon("candy-line")
         component Step: Rectangle {
             id: st
             property int n
@@ -76,8 +76,8 @@ Page {
         Step { n: 1; title: "Pick your microphone"; action: "Microphone"; target: "microphone"
                body: "Choose the input and check its level. The natural voice chain is already on." }
         Step { n: 2; title: "Send your apps where you want them"; action: "Audio Routing"; target: "routing"
-               body: "Play music into “Cherry Music” and games into “Cherry Desktop”, or move running apps." }
-        Step { n: 3; title: "Use a Cherry mic in Discord and OBS"; action: "Audio Devices"; target: "devices"
+               body: "Play music into “SweetCandy Music” and games into “SweetCandy Desktop”, or move running apps." }
+        Step { n: 3; title: "Use a SweetCandy mic in Discord and OBS"; action: "Audio Devices"; target: "devices"
                body: "Pick “" + page.chatMic + "” as the microphone in Discord and “" + page.streamMic + "” in OBS." }
     }
 
@@ -88,7 +88,7 @@ Page {
         SettingRow { title: "Precise volume changes"; description: "Hold Shift while dragging a bar for finer steps, or use the mouse wheel. Slider Customization changes how they feel." }
         SettingRow {
             divider: false
-            title: "Where Cherry opens"; description: "Cherry starts on this page. General > Open on can start it on another page, or the one you used last."
+            title: "Where SweetCandy opens"; description: "SweetCandy starts on this page. General > Open on can start it on another page, or the one you used last."
             IconButton { readonly property string testId: "go-general"; text: "Open on…"; icon: Theme.icon("gear"); onClicked: page.navigate("general") }
         }
     }

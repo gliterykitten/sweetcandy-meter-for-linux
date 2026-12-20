@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Cherry — analysis behind the live microphone bar.
+// SweetCandy — analysis behind the live microphone bar.
 //
 // Fed 30 or 60 times a second (UI thread, see setFrameRate) with the newest samples from the
 // engine's ScopeTap (see meters.h). Produces what the bar draws:

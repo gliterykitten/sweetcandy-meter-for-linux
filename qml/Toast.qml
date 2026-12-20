@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// A short message from Cherry ("Saved profile …"), sliding up from the
+// A short message from SweetCandy ("Saved profile …"), sliding up from the
 // bottom edge. Both windows show the same message. Which kinds appear and for
 // how long is set in Settings > Notifications.
 import QtQuick

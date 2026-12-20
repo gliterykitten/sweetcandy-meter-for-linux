@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Cherry — persistent session state and profiles (JSON).
+// SweetCandy — persistent session state and profiles (JSON).
 //
 // Files (XDG):
 //   $XDG_CONFIG_HOME/bunnymix/state.json            last session, auto-saved
@@ -40,8 +40,8 @@ struct Session {
   std::array<BusMeta, kMaxBuses> buses;
   // Engine settings
   int quantum = 256;           // requested node.latency (samples at 48 kHz)
-  // Last real (non-Cherry) default devices, so "System default" stays on
-  // the headphones after the user makes Cherry Desktop the default.
+  // Last real (non-SweetCandy) default devices, so "System default" stays on
+  // the headphones after the user makes SweetCandy Desktop the default.
   std::string lastRealDefaultSink, lastRealDefaultSource;
   // UI settings
   bool welcomeSeen = false;    // first-run welcome card dismissed
@@ -63,7 +63,7 @@ bool sessionFromJson(const std::string& json, Session& out, std::string* error =
 
 std::string configDir();
 /// Before the rename, settings lived in $XDG_CONFIG_HOME/dummymix. If the
-/// Cherry directory does not exist yet and the old one does, copy it over
+/// SweetCandy directory does not exist yet and the old one does, copy it over
 /// (the old directory is left untouched). Returns true if it copied.
 bool migrateLegacyConfigDir(std::string* from = nullptr);
 std::string statePath();

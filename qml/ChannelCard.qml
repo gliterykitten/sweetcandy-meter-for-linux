@@ -51,7 +51,7 @@ Rectangle {
                 Text {
                     width: parent.width; elide: Text.ElideRight
                     text: card.hw ? "Hardware input " + (card.si + 1)
-                                  : "Apps play into “Cherry " + card.s.label + "”"
+                                  : "Apps play into “SweetCandy " + card.s.label + "”"
                     color: card.hw ? Theme.roseText : Theme.lilacText
                     font.family: Theme.labelFont; font.pixelSize: Theme.fsTiny; font.weight: Theme.wStrong
                 }

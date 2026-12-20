@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Sliders, end to end: real mouse and keyboard input on the real GUI (Xvfb +
-xdotool), checked against the real audio coming out of Cherry.
+xdotool), checked against the real audio coming out of SweetCandy.
 
 A steady 440 Hz tone (-23.0 dBFS RMS) plays into a PipeWire microphone. The
 microphone channel's voice chain is switched off in the saved settings, so
-the only thing between the tone and Cherry Stream Mic (bus B1) is the
+the only thing between the tone and SweetCandy Stream Mic (bus B1) is the
 channel's volume and balance. The test records Stream Mic continuously
 (timestamped, one PipeWire quantum at a time) and checks:
 
@@ -169,7 +169,7 @@ def main():
     player = rec = None
     try:
         ok = h.wait_for(lambda: any(b.startswith("bunnymix.vmic1:") for a, b in h.links(h.dump())), timeout=15)
-        check(bool(ok), "GUI started, Cherry Stream Mic exists")
+        check(bool(ok), "GUI started, SweetCandy Stream Mic exists")
         player = subprocess.Popen(["pw-cat", "--playback", str(work / "tone.wav"), "-P",
                                    "{ node.name = tone_src node.autoconnect = false }"],
                                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -180,7 +180,7 @@ def main():
         rec = Recorder("bunnymix.vmic1", work)
         name = "Microphone page volume"
         h.wait_for(lambda: name in gui.sliders, timeout=8)
-        win = (xdo("search", "--onlyvisible", "--name", "^Cherry$").split() or [""])[0]
+        win = (xdo("search", "--onlyvisible", "--name", "^SweetCandy$").split() or [""])[0]
         time.sleep(2)
         check(name in gui.sliders, f"the Microphone page volume slider is on screen {gui.sliders.get(name)}")
         x0, x1, y = gui.sliders[name]

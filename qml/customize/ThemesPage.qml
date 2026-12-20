@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Customize > Themes: light or dark, every theme (Cherry's and yours) as a
+// Customize > Themes: light or dark, every theme (SweetCandy's and yours) as a
 // little window in its own colours, and everything you can do with themes:
 // save, rename, duplicate, delete, import and export.
 import QtQuick
@@ -107,7 +107,7 @@ Page {
                             Image { visible: tile.on; source: Theme.icon("check"); width: 14; height: 14; sourceSize: Qt.size(28, 28)
                                     anchors.verticalCenter: parent.verticalCenter }
                         }
-                        Text { text: (tile.modelData.builtin ? "Cherry's" : "Yours") + " · " + (tile.modelData.base === "dark" ? "dark" : "light")
+                        Text { text: (tile.modelData.builtin ? "SweetCandy's" : "Yours") + " · " + (tile.modelData.base === "dark" ? "dark" : "light")
                                      + (tile.on && Studio.modified ? " · edited" : "")
                                color: Theme.textDim; font.family: Theme.labelFont; font.pixelSize: Theme.fsSmall; font.weight: Theme.wLabel }
                     }
@@ -125,8 +125,8 @@ Page {
         width: page.innerWidth
         title: page.current ? page.current.name : "Unsaved theme"
         subtitle: !page.current ? "This look isn't saved as a theme yet"
-                : page.current.builtin ? (Studio.modified ? "Cherry's theme, with your changes. Save them as a theme of your own."
-                                                          : "One of Cherry's themes. Copy it to make it your own.")
+                : page.current.builtin ? (Studio.modified ? "SweetCandy's theme, with your changes. Save them as a theme of your own."
+                                                          : "One of SweetCandy's themes. Copy it to make it your own.")
                 : (Studio.modified ? "Your theme, with changes that aren't saved in it yet" : "Your theme")
         icon: Theme.icon("save")
         SettingRow {
@@ -148,14 +148,14 @@ Page {
                     const n = nameField.text.trim().length && (!page.current || nameField.text.trim() !== page.current.name)
                               ? nameField.text : (page.current ? page.current.name : "My theme")
                     const id = Studio.saveTheme(n)
-                    bm.say(id.length ? "Saved “" + Studio.currentName + "”." : "Cherry couldn't save the theme.")
+                    bm.say(id.length ? "Saved “" + Studio.currentName + "”." : "SweetCandy couldn't save the theme.")
                 }
             }
             IconButton {
                 readonly property string testId: "theme-save"
                 visible: page.mine && Studio.modified
                 text: "Save changes"; icon: Theme.icon("save"); primary: true
-                onClicked: bm.say(Studio.saveToCurrent() ? "Saved." : "Cherry couldn't save the theme.")
+                onClicked: bm.say(Studio.saveToCurrent() ? "Saved." : "SweetCandy couldn't save the theme.")
             }
             IconButton {
                 readonly property string testId: "theme-rename"
@@ -183,10 +183,10 @@ Page {
                 }
             }
             IconButton {
-                readonly property string testId: "theme-restore-cherry"
-                text: "Original Cherry theme"; icon: Theme.icon("cherry-line")
-                tip: "Preview Cherry Blush; Apply keeps it"
-                onClicked: Studio.loadTheme("cherry-blush")
+                readonly property string testId: "theme-restore-original"
+                text: "Original SweetCandy theme"; icon: Theme.icon("candy-line")
+                tip: "Preview Candy Pink; Apply keeps it"
+                onClicked: Studio.loadTheme("candy-pink")
             }
         }
     }

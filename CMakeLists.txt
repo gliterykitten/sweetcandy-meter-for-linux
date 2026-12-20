@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 cmake_minimum_required(VERSION 3.21)
-project(bunnymix VERSION 1.2.1 LANGUAGES C CXX)
+project(bunnymix VERSION 1.3.0 LANGUAGES C CXX)
 # Shown in the app next to the version number; empty for a stable release.
 set(BM_RELEASE_LABEL "" CACHE STRING "Pre-release label shown after the version (empty for a stable release)")
 if(BM_RELEASE_LABEL)
@@ -95,13 +95,13 @@ if(BM_BUILD_GUI)
   target_compile_options(bunnymix PRIVATE ${BM_WARNINGS})
   target_compile_definitions(bunnymix PRIVATE BM_VERSION="${BM_DISPLAY_VERSION}")
   install(TARGETS bunnymix RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
-  # Cherry is the app's name; the binary keeps its old name so scripts and
-  # saved autostart entries go on working, and `cherry` is a link to it.
-  install(CODE "file(CREATE_LINK bunnymix \"\$ENV{DESTDIR}${CMAKE_INSTALL_FULL_BINDIR}/cherry\" SYMBOLIC)")
-  install(FILES packaging/cherry.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
-  install(FILES assets/icons/cherry.svg DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps)
+  # SweetCandy is the app's name; the binary keeps its old name so scripts and
+  # saved autostart entries go on working, and `sweetcandy` is a link to it.
+  install(CODE "file(CREATE_LINK bunnymix \"\$ENV{DESTDIR}${CMAKE_INSTALL_FULL_BINDIR}/sweetcandy\" SYMBOLIC)")
+  install(FILES packaging/sweetcandy.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
+  install(FILES assets/icons/sweetcandy.svg DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps)
   foreach(px 16 24 32 48 64 128 256 512)   # for launchers that do not draw SVG icons
-    install(FILES packaging/icons/${px}x${px}/cherry.png DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/${px}x${px}/apps)
+    install(FILES packaging/icons/${px}x${px}/sweetcandy.png DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/${px}x${px}/apps)
   endforeach()
 endif()
 
@@ -132,7 +132,7 @@ if(BM_BUILD_TESTS)
   add_test(NAME scope COMMAND test_scope)
 
   if(BM_BUILD_GUI)
-    add_executable(test_controller tests/test_controller.cpp src/app/controller.cpp src/app/controller.h)
+    add_executable(test_controller tests/test_controller.cpp src/app/controller.cpp src/app/controller.h tests/test_icon.qrc)
     target_include_directories(test_controller PRIVATE tests src)
     target_link_libraries(test_controller PRIVATE bm_engine Qt6::Core Qt6::Gui Qt6::Qml)
     target_compile_definitions(test_controller PRIVATE BM_VERSION="${BM_DISPLAY_VERSION}")

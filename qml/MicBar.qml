@@ -28,7 +28,7 @@ Rectangle {
         return bm.micActive ? "live" : "quiet"
     }
     readonly property string stateText: ({
-        off: bm.anotherInstance ? "Shown in the Cherry that owns the devices" : "Engine starting…",
+        off: bm.anotherInstance ? "Shown in the SweetCandy that owns the devices" : "Engine starting…",
         none: "No microphone chosen",
         missing: "Microphone not connected",
         muted: "Muted · nobody hears you",

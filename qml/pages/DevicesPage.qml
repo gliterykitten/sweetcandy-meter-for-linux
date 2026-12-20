@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Devices: real hardware, Cherry's own virtual devices, and the engine.
+// Devices: real hardware, SweetCandy's own virtual devices, and the engine.
 import QtQuick
 import "../controls"
 import ".."
@@ -21,7 +21,7 @@ Page {
         columns: page.n; spacing: Theme.gap; width: page.innerWidth
         Card {
             width: page.colWidth(page.n)
-            title: "Microphones & inputs"; subtitle: "Real devices Cherry listens to"
+            title: "Microphones & inputs"; subtitle: "Real devices SweetCandy listens to"
             icon: Theme.icon("mic")
             Repeater {
                 model: bm.hwCount
@@ -59,16 +59,16 @@ Page {
 
     Card {
         width: page.innerWidth
-        title: "Cherry virtual devices"; icon: Theme.icon("devices"); accent: Theme.lavender
+        title: "SweetCandy virtual devices"; icon: Theme.icon("devices"); accent: Theme.lavender
         subtitle: "These appear in every app's sound settings. Rename them here."
         headerRight: IconButton { visible: bm.needsRestart; primary: true; icon: Theme.icon("refresh"); text: "Apply new names"
                                   onClicked: bm.restartEngine() }
         SettingRow {
             width: parent.width
-            title: "Use " + (bm.defaultMicName || "Cherry Microphone") + " as the default microphone"
+            title: "Use " + (bm.defaultMicName || "SweetCandy Microphone") + " as the default microphone"
             description: bm.defaultMicState === "default" ? "On: it is your system's default input, so Discord, OBS, browsers and games use your processed voice."
-                       : bm.defaultMicState === "ready" ? "Another input is the default right now. Cherry makes it the default again the next time it starts."
-                       : bm.defaultMicState === "starting" ? "Starting " + (bm.defaultMicName || "Cherry Microphone") + "…"
+                       : bm.defaultMicState === "ready" ? "Another input is the default right now. SweetCandy makes it the default again the next time it starts."
+                       : bm.defaultMicState === "starting" ? "Starting " + (bm.defaultMicName || "SweetCandy Microphone") + "…"
                        : "Off: apps use your system's own default input."
             Switch { readonly property string testId: "defaultMic"
                      checked: bm.prefs.defaultMic; onToggled: (v) => bm.setPref("defaultMic", v) }
@@ -87,7 +87,7 @@ Page {
                         required property int index
                         readonly property var s: { bm.revision; return bm.strip(bm.hwCount + index) }
                         width: parent.width; height: 40; radius: Theme.r(12); color: Theme.alpha(Theme.lavender, 0.22); border.color: Theme.lineSoft
-                        Text { id: pre; x: 12; anchors.verticalCenter: parent.verticalCenter; text: "Cherry"
+                        Text { id: pre; x: 12; anchors.verticalCenter: parent.verticalCenter; text: "SweetCandy"
                                color: Theme.textDim; font.family: Theme.font; font.weight: Theme.wBody; font.pixelSize: Theme.fs }
                         TextInput { anchors.left: pre.right; anchors.leftMargin: 5; anchors.right: parent.right; anchors.rightMargin: 12
                                     anchors.verticalCenter: parent.verticalCenter; text: s.label; maximumLength: 24; clip: true; selectByMouse: true
@@ -107,7 +107,7 @@ Page {
                         required property int index
                         readonly property var b: { bm.revision; return bm.bus(bm.aCount + index) }
                         width: parent.width; height: 40; radius: Theme.r(12); color: Theme.alpha(Theme.lavender, 0.22); border.color: Theme.lineSoft
-                        Text { id: pre2; x: 12; anchors.verticalCenter: parent.verticalCenter; text: "Cherry"
+                        Text { id: pre2; x: 12; anchors.verticalCenter: parent.verticalCenter; text: "SweetCandy"
                                color: Theme.textDim; font.family: Theme.font; font.weight: Theme.wBody; font.pixelSize: Theme.fs }
                         TextInput { anchors.left: pre2.right; anchors.leftMargin: 5; anchors.right: parent.right; anchors.rightMargin: 12
                                     anchors.verticalCenter: parent.verticalCenter; text: b.label; maximumLength: 24; clip: true; selectByMouse: true

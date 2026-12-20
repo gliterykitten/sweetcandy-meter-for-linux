@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Cherry — bridge between the QML UI and the engine.
+// SweetCandy — bridge between the QML UI and the engine.
 //
 // The controller owns the authoritative Session (what you see is what is
 // saved). Every UI edit updates the Session, publishes the parameters to the
@@ -85,16 +85,16 @@ class Controller : public QObject {
   Q_PROPERTY(QVariantList recordingApps READ recordingApps NOTIFY devicesChanged)
   Q_PROPERTY(QVariantList playbackTargets READ playbackTargets NOTIFY devicesChanged)
   Q_PROPERTY(QVariantList recordingTargets READ recordingTargets NOTIFY devicesChanged)
-  // Cherry Microphone (the virtual mic that becomes the system's default
+  // SweetCandy Microphone (the virtual mic that becomes the system's default
   // input): its device description, and "off" | "starting" | "ready" (exists,
   // another input is the default) | "default".
   Q_PROPERTY(QString defaultMicName READ defaultMicName NOTIFY devicesChanged)
   Q_PROPERTY(QString defaultMicState READ defaultMicState NOTIFY devicesChanged)
 
   Q_PROPERTY(bool welcomeSeen READ welcomeSeen WRITE setWelcomeSeen NOTIFY uiChanged)
-  // False while no Cherry window can be seen (main window hidden or
+  // False while no SweetCandy window can be seen (main window hidden or
   // minimised and the settings window closed or minimised): meters stop
-  // updating and decorative animations pause, so a background Cherry costs
+  // updating and decorative animations pause, so a background SweetCandy costs
   // only the DSP.
   Q_PROPERTY(bool uiActive READ uiActive WRITE setUiActive NOTIFY uiActiveChanged)
   // The settings window reports whether it can be seen (see uiActive).
@@ -107,13 +107,13 @@ class Controller : public QObject {
   Q_PROPERTY(QString homeDir READ homeDir CONSTANT)   // for "~/" in typed paths
   // Launch at login: a desktop entry in ~/.config/autostart (XDG autostart).
   Q_PROPERTY(bool autostart READ autostart WRITE setAutostart NOTIFY autostartChanged)
-  // Running from an AppImage ($APPIMAGE), and whether Cherry has put itself
-  // in the app menu (~/.local/share/applications/cherry.desktop).
+  // Running from an AppImage ($APPIMAGE), and whether SweetCandy has put itself
+  // in the app menu (~/.local/share/applications/sweetcandy.desktop).
   Q_PROPERTY(bool appImage READ appImage CONSTANT)
   Q_PROPERTY(bool menuEntry READ menuEntry NOTIFY menuEntryChanged)
   // The renderer this run uses ("gpu" | "software" | "environment").
   Q_PROPERTY(QString renderer READ renderer CONSTANT)
-  // The Performance > Renderer setting as it was when Cherry started (a
+  // The Performance > Renderer setting as it was when SweetCandy started (a
   // change needs a restart).
   Q_PROPERTY(QString rendererChoiceAtStart READ rendererChoiceAtStart CONSTANT)
   Q_PROPERTY(QString uiSizeAtStart READ uiSizeAtStart CONSTANT)
@@ -214,16 +214,19 @@ class Controller : public QObject {
   /// Memory housekeeping (set by main.cpp): runs 2 s after the last page switch,
   /// so pages that are no longer shown do not stay in memory.
   void setTrimHook(std::function<void()> hook);
+  /// Menu entry and launch-at-login files from before the app was renamed.
+  static void migrateMenuEntry();
+  void migrateAutostart();
   /// Called by the UI each time a page has been built.
   Q_INVOKABLE void pageShown() { trimTimer_.start(); }
   int requestedQuantum() const { return s_.quantum; }
   /// Buffer size (64..2048 samples, power of two); restarts the engine.
   Q_INVOKABLE bool setQuantum(int samples);
-  /// Starts a new Cherry and quits this one (after a renderer change).
+  /// Starts a new SweetCandy and quits this one (after a renderer change).
   Q_INVOKABLE void restartApp();
   /// This process's resident memory in MB (Linux /proc), for the settings.
   Q_INVOKABLE double memoryMb() const;
-  /// CPU used by Cherry (all threads) since the previous call, in % of one core.
+  /// CPU used by SweetCandy (all threads) since the previous call, in % of one core.
   Q_INVOKABLE double cpuPercent();
   /// Shows a sample notification, as the notification settings would.
   Q_INVOKABLE void testNotification();
@@ -327,7 +330,7 @@ class Controller : public QObject {
 
  private:
   void startEngine();
-  /// After PipeWire went away or a Cherry device was removed: start the
+  /// After PipeWire went away or a SweetCandy device was removed: start the
   /// engine again, waiting 1 s, then up to 30 s between tries.
   void recoverEngine();
   void changed(bool publish = true);

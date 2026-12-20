@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Cherry — per-strip processing chain.
+// SweetCandy — per-strip processing chain.
 //
 // Ten built-in modules in a user-defined order. The order is part of the
 // parameters, so reordering is real-time safe: the audio thread simply walks

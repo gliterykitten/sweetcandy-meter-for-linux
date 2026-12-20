@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Cherry design tokens. Every colour, font, size and shape the pages use comes
+// SweetCandy design tokens. Every colour, font, size and shape the pages use comes
 // from here, and every value here comes from the look in Studio (the theme
 // store, src/app/theme_store.cpp): change a token in Customize and the
 // window follows at once. `t` has one property per token, so a change only
 // re-evaluates what uses it. The names (pink, hot, lavender, lilac …) are
-// roles, not literal colours: in Cherry Dark or a theme of your own they can
+// roles, not literal colours: in Licorice or a theme of your own they can
 // be anything.
 pragma Singleton
 import QtQml
@@ -73,7 +73,7 @@ QtObject {
     // ---- window
     readonly property real windowAlpha: t.windowOpacity / 100
     readonly property real panelAlpha: t.panelOpacity / 100
-    readonly property bool decorations: t.decorations        // small pencil cherries and sprigs
+    readonly property bool decorations: t.decorations        // small candies and lollipops
     readonly property bool wash: t.wash                      // the soft colour glow at the top
 
     // ---- type (px). Four roles, each with its own family and weight:

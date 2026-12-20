@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds and installs the Cherry Arch package from this source tree.
+# Builds and installs the SweetCandy Arch package from this source tree.
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
 root="$(cd "$here/../.." && pwd)"

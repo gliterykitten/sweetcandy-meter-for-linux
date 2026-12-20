@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Runs every Cherry test: unit tests, the speech noise-suppression
+# Runs every SweetCandy test: unit tests, the speech noise-suppression
 # benchmark, and end-to-end tests against a private PipeWire daemon:
 # one without a session manager, two with WirePlumber (like a desktop):
 # routing, devices being unplugged and plugged back in, and the live
@@ -44,7 +44,7 @@ if command -v wireplumber >/dev/null 2>&1; then
   python3 "$root/tests/e2e/run_e2e_reconnect.py" "$build" "$work/e2e-rc" || status=1
   source "$root/tests/e2e/pwenv.sh" stop
 
-  echo "== background: Cherry Microphone as the default input, tray, close to tray, recovery (sway + WirePlumber)"
+  echo "== background: SweetCandy Microphone as the default input, tray, close to tray, recovery (sway + WirePlumber)"
   export BM_PWENV_DIR="$work/pwenv-bg"
   # shellcheck source=/dev/null
   source "$root/tests/e2e/pwenv.sh" start --wireplumber

@@ -45,7 +45,7 @@ Rectangle {
                 }
                 Text {
                     width: parent.width; elide: Text.ElideRight
-                    text: card.isA ? "Output to a speaker or headset" : "Apps record from “Cherry " + card.b.label + "”"
+                    text: card.isA ? "Output to a speaker or headset" : "Apps record from “SweetCandy " + card.b.label + "”"
                     color: card.isA ? Theme.roseText : Theme.lilacText
                     font.family: Theme.labelFont; font.pixelSize: Theme.fsTiny; font.weight: Theme.wStrong
                 }

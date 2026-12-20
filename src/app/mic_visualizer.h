@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Cherry — the drawing of the live microphone bar.
+// SweetCandy — the drawing of the live microphone bar.
 //
 // Paints what Controller::scope() holds (real samples from the engine): a
 // scrolling voice envelope ("wave") or spectrum bands ("spectrum"). Repaints

@@ -15,7 +15,7 @@ labels: bug
 2.
 
 **System**
-- Cherry version (General → About):
+- SweetCandy version (General → About):
 - Installed as: AppImage / Arch package / built from source
 - Distro and desktop (for example CachyOS, Hyprland):
 - PipeWire version (`pipewire --version`):

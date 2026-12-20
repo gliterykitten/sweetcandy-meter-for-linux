@@ -30,7 +30,7 @@ Page {
             Tag { text: cr.hw ? "MIC" : "APP"; width: 40; anchors.verticalCenter: parent.verticalCenter
                   tint: cr.hw ? Theme.pink : Theme.lavender; textColor: cr.hw ? Theme.roseText : Theme.lilacText }
             NameField { anchors.verticalCenter: parent.verticalCenter; width: 200
-                        prefix: cr.hw ? "" : "Cherry"; value: cr.s.label || ""
+                        prefix: cr.hw ? "" : "SweetCandy"; value: cr.s.label || ""
                         onEdited: (t) => bm.setStripLabel(cr.ix, t) }
             Item { width: parent.width - 40 - 200 - pills.width - 30; height: 1 }
             Row {
@@ -48,7 +48,7 @@ Page {
             onPicked: (name) => bm.setStripTarget(cr.ix, name)
         }
         Text { visible: !cr.hw; width: parent.width; wrapMode: Text.WordWrap
-               text: "Apps play into “Cherry " + cr.s.label + "”. Pick it as the output in an app, or move apps in Audio Routing."
+               text: "Apps play into “SweetCandy " + cr.s.label + "”. Pick it as the output in an app, or move apps in Audio Routing."
                color: Theme.textDim; font.family: Theme.labelFont; font.weight: Theme.wLabel; font.pixelSize: Theme.fsSmall }
         HMeter { width: parent.width; height: 5; readonly property QtObject mp: bm.meterPoint(false, cr.ix, cr.hw ? 2 : 0); value: mp ? mp.value : 0 }
         Rectangle { width: parent.width; height: 1; color: Theme.lineSoft }

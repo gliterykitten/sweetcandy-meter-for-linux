@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Per-application routing: send Discord/Firefox/games to a Cherry input,
-// and point OBS/Discord microphones at a Cherry virtual mic.
+// Per-application routing: send Discord/Firefox/games to a SweetCandy input,
+// and point OBS/Discord microphones at a SweetCandy virtual mic.
 import QtQuick
 import "."
 import "controls"
@@ -73,7 +73,7 @@ Item {
             Image {
                 id: sleepy
                 visible: Theme.decorations
-                source: visible && sec.apps.length === 0 ? "qrc:/assets/deco/cherries.svg" : ""
+                source: visible && sec.apps.length === 0 ? "qrc:/assets/deco/candies.svg" : ""
                 width: visible ? 36 : 0; height: 36; sourceSize: Qt.size(72, 72)
                 rotation: -8
                 anchors.left: parent.left; anchors.leftMargin: 16; anchors.verticalCenter: parent.verticalCenter
@@ -92,22 +92,22 @@ Item {
         spacing: 22
         Section {
             title: "Playing"
-            hint: "Send each app to a Cherry app channel — e.g. Discord → Voice Chat, Spotify → Music, games → Desktop."
+            hint: "Send each app to a SweetCandy app channel — e.g. Discord → Voice Chat, Spotify → Music, games → Desktop."
             apps: bm.playbackApps
             targets: bm.playbackTargets
             emptyText: "No apps are playing sound right now. Start some music and it hops in here."
         }
         Section {
             title: "Recording"
-            hint: "Point apps that use a microphone at a Cherry virtual mic — e.g. OBS → Stream Mic. Cherry Microphone is the default input, so most apps use it on their own."
+            hint: "Point apps that use a microphone at a SweetCandy virtual mic — e.g. OBS → Stream Mic. SweetCandy Microphone is the default input, so most apps use it on their own."
             apps: bm.recordingApps
             targets: bm.recordingTargets
-            emptyText: "Nothing is listening to a microphone right now. Open Discord or OBS and pick a Cherry mic."
+            emptyText: "Nothing is listening to a microphone right now. Open Discord or OBS and pick a SweetCandy mic."
         }
         Text {
             width: parent.width
             wrapMode: Text.WordWrap
-            text: "Moving apps uses your session manager (WirePlumber), the same way pavucontrol does. You can also pick “Cherry …” devices directly in each app's own audio settings."
+            text: "Moving apps uses your session manager (WirePlumber), the same way pavucontrol does. You can also pick “SweetCandy …” devices directly in each app's own audio settings."
             color: Theme.textDim
             font.family: Theme.labelFont; font.weight: Theme.wLabel; font.pixelSize: Theme.fsTiny
         }

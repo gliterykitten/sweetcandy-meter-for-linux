@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Cherry — single-instance guard.
+// SweetCandy — single-instance guard.
 //
 // The GUI and the headless engine both create the same virtual devices
 // (bunnymix.vin1 ...). Two copies would fight over them, so whichever starts

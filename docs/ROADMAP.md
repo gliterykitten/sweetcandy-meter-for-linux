@@ -1,4 +1,4 @@
-# Cherry roadmap
+# SweetCandy roadmap
 
 These are the things I'd like to add next. There are no dates; they get done when they're done.
 

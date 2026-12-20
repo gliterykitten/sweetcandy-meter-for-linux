@@ -56,7 +56,7 @@ Page {
         }
         SettingRow {
             divider: false
-            title: "Restart the engine"; description: "Recreates Cherry's virtual devices, e.g. after renaming them. Apps reconnect by themselves."
+            title: "Restart the engine"; description: "Recreates SweetCandy's virtual devices, e.g. after renaming them. Apps reconnect by themselves."
             IconButton { enabled: !bm.anotherInstance; opacity: enabled ? 1 : Theme.disabledOpacity
                          icon: Theme.icon("refresh"); text: "Restart engine"; onClicked: bm.restartEngine() }
         }

@@ -40,12 +40,12 @@ Rectangle {
                      enabled: Studio.canUndo; opacity: enabled ? 1 : Theme.disabledOpacity; onClicked: Studio.undo() }
         IconButton { readonly property string testId: "studio-redo"; icon: Theme.icon("redo"); tip: "Redo (Ctrl+Shift+Z)"
                      enabled: Studio.canRedo; opacity: enabled ? 1 : Theme.disabledOpacity; onClicked: Studio.redo() }
-        IconButton { readonly property string testId: "studio-defaults"; text: "Restore defaults"; tip: "Cherry Blush, as Cherry comes"
+        IconButton { readonly property string testId: "studio-defaults"; text: "Restore defaults"; tip: "Candy Pink, as SweetCandy comes"
                      onClicked: Studio.restoreDefaults() }
         IconButton { readonly property string testId: "studio-reset"; text: "Reset"; tip: "Back to the look that's applied"
                      enabled: Studio.dirty; opacity: enabled ? 1 : Theme.disabledOpacity; onClicked: Studio.reset() }
         IconButton { readonly property string testId: "studio-apply"; text: "Apply"; icon: Theme.icon("check"); primary: true
                      enabled: Studio.dirty; opacity: enabled ? 1 : Theme.disabledOpacity
-                     onClicked: { if (!Studio.apply()) bm.say("Cherry couldn't save your look.") } }
+                     onClicked: { if (!Studio.apply()) bm.say("SweetCandy couldn't save your look.") } }
     }
 }

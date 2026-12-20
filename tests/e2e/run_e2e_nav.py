@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Navigation, end to end: the real Cherry window in a virtual X display (Xvfb),
+"""Navigation, end to end: the real SweetCandy window in a virtual X display (Xvfb),
 driven with real mouse clicks and key presses (xdotool).
 
-Cherry is one window. Its sidebar lists five groups (General, Customize,
+SweetCandy is one window. Its sidebar lists five groups (General, Customize,
 Audio, Mixer, Application), each open with its pages under it, and it opens on General ->
 Welcome. Each group is clicked: it must be marked and the right side must show
 one of its pages; then every page is clicked and checked. Then: a group
@@ -11,7 +11,7 @@ reopening on the page last used in it, folding and unfolding a group (the
 others stay open), the About row, the buttons on Welcome and About that move
 to another page, keyboard switching, search, real clicks on controls changing
 the stored settings, Escape not closing the window, and Ctrl+, opening
-General. Then the window size and position are changed and Cherry is started
+General. Then the window size and position are changed and SweetCandy is started
 again: it must come back the same size, in the same place; with "Open on: the
 page used last" it must open on that page. Last, the window is started at its
 minimum size (900x600) and it is all clicked again. The app reports the layout
@@ -47,7 +47,7 @@ GROUPS = {"general": ["welcome", "overview", "general"],
           "mixer": ["mixer", "channels", "outputs", "routing", "sliders"],
           "application": ["performance", "notifications", "about"]}
 GROUP_OF = {c: g for g, cs in GROUPS.items() for c in cs}
-WINDOW = "^Cherry$"
+WINDOW = "^SweetCandy$"
 
 
 def check(cond, msg):
@@ -275,26 +275,26 @@ def controls_work(app, sw, display):
     """Real clicks on settings controls change the stored app settings."""
     # Customize > Themes: a picked theme is only a preview until Apply
     open_category(app, sw, display, "themes")
-    studio_click(app, sw, display, "theme-cherry-dark")
-    check(look(app).get("theme", "cherry-blush") == "cherry-blush", "picking Cherry Dark writes nothing before Apply")
+    studio_click(app, sw, display, "theme-licorice")
+    check(look(app).get("theme", "candy-pink") == "candy-pink", "picking Licorice writes nothing before Apply")
     studio_click(app, sw, display, "studio-apply")
-    check(bool(wait_for(lambda: look(app).get("theme") == "cherry-dark", 4)),
+    check(bool(wait_for(lambda: look(app).get("theme") == "licorice", 4)),
           f"Apply stores the theme (look.json: {look(app).get('theme')})")
-    studio_click(app, sw, display, "theme-cherry-rose")
+    studio_click(app, sw, display, "theme-bubblegum")
     studio_click(app, sw, display, "studio-reset")
     studio_click(app, sw, display, "studio-defaults")
     studio_click(app, sw, display, "studio-apply")
-    check(bool(wait_for(lambda: look(app).get("theme") == "cherry-blush", 4)),
-          f"Restore defaults + Apply goes back to Cherry Blush (look.json: {look(app).get('theme')})")
+    check(bool(wait_for(lambda: look(app).get("theme") == "candy-pink", 4)),
+          f"Restore defaults + Apply goes back to Candy Pink (look.json: {look(app).get('theme')})")
     open_category(app, sw, display, "notifications")
     click_control(app, sw, display, "notifyApps", "notifyApps", "false")
     click_control(app, sw, display, "notifyApps", "notifyApps", "<default>")
-    # Devices > "Use Cherry Microphone as the default microphone": the choice
+    # Devices > "Use SweetCandy Microphone as the default microphone": the choice
     # WirePlumber keeps follows the switch.
     open_category(app, sw, display, "devices")
     click_control(app, sw, display, "defaultMic", "defaultMic", "false")
     check(bool(wait_for(lambda: configured_source() != "bunnymix.vmic1", 4)),
-          f"switched off, Cherry Microphone is no longer the configured default input ({configured_source()})")
+          f"switched off, SweetCandy Microphone is no longer the configured default input ({configured_source()})")
     click_control(app, sw, display, "defaultMic", "defaultMic", "<default>")
     check(bool(wait_for(lambda: configured_source() == "bunnymix.vmic1", 4)),
           f"switched on, it is the configured default input again ({configured_source()})")
@@ -391,7 +391,7 @@ def tree_through(app, sw, display, label, controls=False):
     """Click every group and every page, then the rest."""
     first = wait_for(lambda: app.sshown and app.sshown[0], 6)
     check(bool(first) and first[:3] == ("welcome", "WelcomeSettings", "general"),
-          f"{label}: Cherry opens on General -> Welcome ({first and first[:3]})")
+          f"{label}: SweetCandy opens on General -> Welcome ({first and first[:3]})")
     snap = wait_for(lambda: len(app.snap.get("groups", {})) == len(GROUPS) and app.snap, 6)
     check(bool(snap), f"{label}: the sidebar lists every group ({sorted(app.snap.get('groups', {}))})")
     if not snap:
@@ -504,12 +504,12 @@ def main():
     app = App(build, work, display)
     try:
         win = find_window(display)
-        check(bool(win), "the Cherry window opens")
+        check(bool(win), "the SweetCandy window opens")
         geo = wait_for(lambda: geometry(win, display), 4)
         check(bool(geo) and geo[2:] == (1280, 820), f"first start: the window is 1280x820 ({geo})")
-        check(xdo("getwindowname", win, display=display).strip() == "Cherry", "the window title is Cherry")
+        check(xdo("getwindowname", win, display=display).strip() == "SweetCandy", "the window title is SweetCandy")
         check(len(xdo("search", "--onlyvisible", "--name", ".", display=display).split()) == 1,
-              "Cherry shows one window, nothing else")
+              "SweetCandy shows one window, nothing else")
         subprocess.run(["import", "-display", display, "-window", "root", str(work / "nav-start.png")], capture_output=True)
         tree_through(app, win, display, "1280x820", controls=True)
         check(app.p.poll() is None, "GUI still running")

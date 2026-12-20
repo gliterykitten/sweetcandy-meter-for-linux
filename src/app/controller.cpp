@@ -462,7 +462,7 @@ const std::vector<PrefSpec>& prefSpecs() {
       {"translucent", 'b', "true", {}},
       {"motion", 'c', "full", {"full", "reduced", "off"}},
       // general
-      // the page Cherry opens on ("last": the page open when it was closed)
+      // the page SweetCandy opens on ("last": the page open when it was closed)
       {"startPage", 'c', "welcome", {"welcome", "overview", "mixer", "microphone", "noise", "equalizer", "effects",
                                      "routing", "devices", "last"}},
       {"settingsPage", 'w', "welcome", {}},   // the page open last
@@ -477,7 +477,7 @@ const std::vector<PrefSpec>& prefSpecs() {
       {"meterRate", 'c', "smooth", {"fluid", "smooth", "balanced", "light"}},
       {"micBar", 'b', "true", {}},
       {"renderer", 'c', "auto", {"auto", "gpu", "software"}},
-      // audio: make Cherry Microphone the system's default input
+      // audio: make SweetCandy Microphone the system's default input
       {"defaultMic", 'b', "true", {}},
       // notifications
       {"notifyProfiles", 'b', "true", {}},
@@ -517,7 +517,7 @@ bool valid(const PrefSpec& p, const std::string& v) {
 
 void Controller::rebuildPrefs() {
   prefsCache_.clear();
-  // start pages saved before Cherry had one window
+  // start pages saved before SweetCandy had one window
   if (auto it = s_.prefs.find("startPage"); it != s_.prefs.end()) {
     static const std::map<std::string, std::string> renamed = {
         {"home", "overview"}, {"mic", "microphone"}, {"eq", "equalizer"}, {"apps", "routing"}};
@@ -577,7 +577,7 @@ bool Controller::setPref(const QString& key, const QVariant& value) {
 }
 
 void Controller::resetPrefs() {
-  // Keep keys this version does not know (from a newer Cherry).
+  // Keep keys this version does not know (from a newer SweetCandy).
   for (const auto& p : prefSpecs()) s_.prefs.erase(p.key);
   rebuildPrefs();
   emit prefsChanged();
@@ -586,7 +586,7 @@ void Controller::resetPrefs() {
 }
 
 namespace {
-/// The program to start Cherry again: inside an AppImage the running binary is
+/// The program to start SweetCandy again: inside an AppImage the running binary is
 /// in a temporary mount that disappears, so use the AppImage file itself.
 QString selfExecutable() {
   const QString appimage = qEnvironmentVariable("APPIMAGE");
@@ -614,10 +614,10 @@ void Controller::setAutostart(bool on) {
     if (f.open(QIODevice::WriteOnly | QIODevice::Text)) {
       f.write(QStringLiteral("[Desktop Entry]\n"
                              "Type=Application\n"
-                             "Name=Cherry\n"
+                             "Name=SweetCandy\n"
                              "Comment=PipeWire mixer and voice studio\n"
                              "Exec=%1 --minimized\n"
-                             "Icon=cherry\n"
+                             "Icon=sweetcandy\n"
                              "Terminal=false\n"
                              "X-GNOME-Autostart-enabled=true\n")
                   .arg(exe)
@@ -633,21 +633,48 @@ void Controller::setAutostart(bool on) {
 
 bool Controller::appImage() { return !qEnvironmentVariable("APPIMAGE").isEmpty(); }
 
+// Launcher files written before the app was called SweetCandy: the menu entry
+// (cherry.desktop, marked X-Cherry-Generated) and its icon go, and an AppImage
+// adds its new entry in their place; a launch-at-login entry with the old name
+// is written again, pointing at this program.
+void Controller::migrateMenuEntry() {
+  const QString data = QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation);
+  const QString oldEntry = data + QStringLiteral("/applications/cherry.desktop");
+  QFile e(oldEntry);
+  if (!e.open(QIODevice::ReadOnly)) return;
+  const bool ours = e.readAll().contains("X-Cherry-Generated=true");
+  e.close();
+  if (!ours) return;
+  QFile::remove(oldEntry);
+  QFile::remove(data + QStringLiteral("/icons/hicolor/scalable/apps/cherry.svg"));
+  if (appImage() && !QFileInfo::exists(menuEntryPath())) writeMenuEntry();
+}
+
+void Controller::migrateAutostart() {
+  QFile a(autostartPath());
+  if (!a.open(QIODevice::ReadOnly)) return;
+  const bool older = a.readAll().contains("\nName=Cherry\n");
+  a.close();
+  if (!older) return;
+  QFile::remove(autostartPath());
+  setAutostart(true);
+}
+
 QString Controller::menuEntryPath() {
   return QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) +
-         QStringLiteral("/applications/cherry.desktop");
+         QStringLiteral("/applications/sweetcandy.desktop");
 }
 
 bool Controller::menuEntry() const { return QFileInfo::exists(menuEntryPath()); }
 
 bool Controller::writeMenuEntry(QString* error) {
   const QString data = QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation);
-  const QString icon = data + QStringLiteral("/icons/hicolor/scalable/apps/cherry.svg");
+  const QString icon = data + QStringLiteral("/icons/hicolor/scalable/apps/sweetcandy.svg");
   const QString path = menuEntryPath();
   QDir().mkpath(QFileInfo(icon).absolutePath());
   QDir().mkpath(QFileInfo(path).absolutePath());
   QFile::remove(icon);
-  if (!QFile::copy(QStringLiteral(":/assets/icons/cherry.svg"), icon)) {
+  if (!QFile::copy(QStringLiteral(":/assets/icons/sweetcandy.svg"), icon)) {
     if (error) *error = icon;
     return false;
   }
@@ -662,17 +689,17 @@ bool Controller::writeMenuEntry(QString* error) {
   }
   f.write(QStringLiteral("[Desktop Entry]\n"
                          "Type=Application\n"
-                         "Name=Cherry\n"
+                         "Name=SweetCandy\n"
                          "GenericName=Audio Mixer & Voice Studio\n"
                          "Comment=PipeWire mixer with noise reduction, voice processing and virtual microphones\n"
                          "Exec=%1\n"
-                         "Icon=cherry\n"
+                         "Icon=sweetcandy\n"
                          "Terminal=false\n"
                          "StartupNotify=true\n"
                          "Categories=AudioVideo;Audio;Mixer;\n"
                          "Keywords=mixer;pipewire;microphone;noise;equalizer;virtual;obs;discord;voice;\n"
-                         "StartupWMClass=cherry\n"
-                         "X-Cherry-Generated=true\n")
+                         "StartupWMClass=sweetcandy\n"
+                         "X-SweetCandy-Generated=true\n")
               .arg(exe)
               .toUtf8());
   if (!f.commit()) {
@@ -685,7 +712,7 @@ bool Controller::writeMenuEntry(QString* error) {
 void Controller::setMenuEntry(bool on) {
   if (on) {
     QString err;
-    if (writeMenuEntry(&err)) showToast(tr("Cherry is in the app menu"));
+    if (writeMenuEntry(&err)) showToast(tr("SweetCandy is in the app menu"));
     else showToast(tr("Could not write %1").arg(err));
   } else {
     QFile::remove(menuEntryPath());
@@ -716,7 +743,7 @@ void Controller::restartApp() {
   env.insert(QStringLiteral("BM_WAIT_FOR_LOCK"), QStringLiteral("1"));
   p.setProcessEnvironment(env);
   if (p.startDetached()) QCoreApplication::exit(0);   // quit() would only hide the window
-  else showToast(tr("Could not restart Cherry"));
+  else showToast(tr("Could not restart SweetCandy"));
 }
 
 double Controller::memoryMb() const {
@@ -739,7 +766,7 @@ double Controller::cpuPercent() {
   return pct;
 }
 
-void Controller::testNotification() { showToast(tr("This is how Cherry lets you know something happened")); }
+void Controller::testNotification() { showToast(tr("This is how SweetCandy lets you know something happened")); }
 
 void Controller::setSelectedStrip(int i) {
   i = std::clamp(i, 0, std::max(0, s_.layout.strips() - 1));
@@ -991,8 +1018,8 @@ void Controller::refreshDevices() {
   if (!engine_) return;
   recoverEngine();
   const auto devs = engine_->devices();
-  // Label "System default" with the device Cherry really uses: when the
-  // session default is a Cherry device, that is the last real default.
+  // Label "System default" with the device SweetCandy really uses: when the
+  // session default is a SweetCandy device, that is the last real default.
   const std::string defSink = engine_->effectiveDefaultName(false), defSrc = engine_->effectiveDefaultName(true);
   // Remember the last real defaults across restarts.
   for (const bool source : {false, true}) {
@@ -1083,7 +1110,7 @@ void Controller::refreshDevices() {
   const std::string micShown = b ? bm::virtualMicNodeName(b > 1 ? 1 : 0) : std::string();
   defaultMicName_ = descOf(micShown);
   if (defaultMicName_.isEmpty() && b)
-    defaultMicName_ = QStringLiteral("Cherry ") + q(s_.buses[s_.layout.aBuses + (b > 1 ? 1 : 0)].label);
+    defaultMicName_ = QStringLiteral("SweetCandy ") + q(s_.buses[s_.layout.aBuses + (b > 1 ? 1 : 0)].label);
   if (micNode.empty()) defaultMicState_ = QStringLiteral("off");
   else if (descOf(micNode).isEmpty()) defaultMicState_ = QStringLiteral("starting");
   else if (engine_->defaultSourceName() == micNode) defaultMicState_ = QStringLiteral("default");

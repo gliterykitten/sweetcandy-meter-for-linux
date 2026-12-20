@@ -51,7 +51,7 @@ BM_TEST(default_never_resolves_to_bunnymix) {
   BM_CHECK(pickDefaultDevice(n, "bunnymix.vin1", "", false) != "bunnymix.vin1", "sink");
   BM_CHECK(pickDefaultDevice(n, "bunnymix.vmic1", "", true) != "bunnymix.vmic1", "source");
   BM_CHECK(pickDefaultDevice(n, "bunnymix.vin1", "bunnymix.vin2", false) != "bunnymix.vin2",
-           "a remembered Cherry name is never used either");
+           "a remembered SweetCandy name is never used either");
   BM_CHECK(isBunnyMixNodeName("bunnymix.engine") && !isBunnyMixNodeName("alsa_output.bunnymix"), "name test");
 }
 
@@ -86,7 +86,7 @@ BM_TEST(default_handles_wrong_kind_and_empty_graph) {
   BM_CHECK(pickDefaultDevice(n, "Firefox", "", false) == kHeadset, "an app stream is not a device");
   BM_CHECK(pickDefaultDevice({}, kHeadset, kHeadset, false).empty(), "no devices -> nothing");
   std::vector<DefaultCandidate> onlyOurs = {{60, "bunnymix.vin1", "Audio/Sink", 200}};
-  BM_CHECK(pickDefaultDevice(onlyOurs, "bunnymix.vin1", "", false).empty(), "only Cherry devices -> nothing");
+  BM_CHECK(pickDefaultDevice(onlyOurs, "bunnymix.vin1", "", false).empty(), "only SweetCandy devices -> nothing");
 }
 
 BM_TEST(session_remembers_last_real_defaults) {
@@ -118,7 +118,7 @@ BM_TEST(legacy_dummymix_config_is_copied_once) {
   BM_CHECK(listProfiles().size() == 1 && listProfiles()[0] == "Stream", "profiles carried over");
   BM_CHECK(fs::exists(home / "dummymix" / "state.json"), "old directory left in place");
 
-  // Second start: Cherry settings exist now, nothing is copied again.
+  // Second start: SweetCandy settings exist now, nothing is copied again.
   t.params.strip[0].gainDb = 3.0f;
   BM_CHECK(saveSessionFile(t, statePath()), "save new state");
   BM_CHECK(!migrateLegacyConfigDir(), "no second migration");

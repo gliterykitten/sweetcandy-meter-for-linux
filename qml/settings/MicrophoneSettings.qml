@@ -57,7 +57,7 @@ Page {
         title: "Live microphone bar"; subtitle: "Real samples from your microphone, nothing simulated"
         icon: Theme.icon("wave")
         SettingRow {
-            title: "Show the bar"; description: "Along the bottom of the main window. Turned off, Cherry also stops analysing the samples for it."
+            title: "Show the bar"; description: "Along the bottom of the main window. Turned off, SweetCandy also stops analysing the samples for it."
             Switch { checked: bm.prefs.micBar; onToggled: (v) => bm.setPref("micBar", v) }
         }
         SettingRow {

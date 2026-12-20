@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Ink-and-watercolour brushes for Cherry's artwork, on top of pencil.Sketch.
+"""Ink-and-watercolour brushes for SweetCandy's artwork, on top of pencil.Sketch.
 
 The output is still plain SVG Tiny 1.2 (paths, fills, opacity), so Qt SVG
 renders it everywhere. The hand-drawn look comes from geometry:

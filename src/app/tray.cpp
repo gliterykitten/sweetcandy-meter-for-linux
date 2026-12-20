@@ -19,8 +19,8 @@
 
 namespace {
 const QString kWatcher = QStringLiteral("org.kde.StatusNotifierWatcher");
-const QString kInstanceService = QStringLiteral("io.github.gliterykitten.Cherry");
-const QString kInstancePath = QStringLiteral("/io/github/gliterykitten/Cherry");
+const QString kInstanceService = QStringLiteral("io.github.gliterykitten.SweetCandy");
+const QString kInstancePath = QStringLiteral("/io/github/gliterykitten/SweetCandy");
 }  // namespace
 
 // ---------------------------------------------------------------- D-Bus types
@@ -98,7 +98,7 @@ QDBusArgument& operator<<(QDBusArgument& a, const MenuLayout& m) {
   return a;
 }
 const QDBusArgument& operator>>(const QDBusArgument& a, MenuLayout& m) {
-  // Cherry only sends layouts; read the id and properties for completeness.
+  // SweetCandy only sends layouts; read the id and properties for completeness.
   a.beginStructure();
   a >> m.id >> m.props;
   a.beginArray();
@@ -221,14 +221,14 @@ class MenuAdaptor : public QDBusAbstractAdaptor {
     };
     switch (id) {
       case kRoot: m[QStringLiteral("children-display")] = QStringLiteral("submenu"); break;
-      case kShow: item(QStringLiteral("Show Cherry")); break;
-      case kHide: item(QStringLiteral("Hide Cherry")); break;
+      case kShow: item(QStringLiteral("Show SweetCandy")); break;
+      case kHide: item(QStringLiteral("Hide SweetCandy")); break;
       case kAutostart:
         item(QStringLiteral("Start with System"));
         m[QStringLiteral("toggle-type")] = QStringLiteral("checkmark");
         m[QStringLiteral("toggle-state")] = tray_->autostart_ ? 1 : 0;
         break;
-      case kQuit: item(QStringLiteral("Quit Cherry")); break;
+      case kQuit: item(QStringLiteral("Quit SweetCandy")); break;
       case kSep1:
       case kSep2: m[QStringLiteral("type")] = QStringLiteral("separator"); break;
       default: break;
@@ -262,13 +262,13 @@ class ItemAdaptor : public QDBusAbstractAdaptor {
 
  public:
   ItemAdaptor(QObject* obj, Tray* tray) : QDBusAbstractAdaptor(obj), tray_(tray) {
-    // A bar looks the icon up by name when Cherry is installed (the package,
+    // A bar looks the icon up by name when SweetCandy is installed (the package,
     // or the AppImage's "App menu" entry), else it draws these pixels.
     if (!QStandardPaths::locate(QStandardPaths::GenericDataLocation,
-                                QStringLiteral("icons/hicolor/scalable/apps/cherry.svg"))
+                                QStringLiteral("icons/hicolor/scalable/apps/sweetcandy.svg"))
              .isEmpty())
-      iconName_ = QStringLiteral("cherry");
-    const QIcon icon(QStringLiteral(":/assets/icons/cherry.svg"));
+      iconName_ = QStringLiteral("sweetcandy");
+    const QIcon icon(QStringLiteral(":/assets/icons/sweetcandy.svg"));
     for (int s : {16, 22, 24, 32, 48, 64}) {
       const QImage img = icon.pixmap(QSize(s, s)).toImage().convertToFormat(QImage::Format_ARGB32);
       if (img.isNull()) continue;
@@ -285,15 +285,15 @@ class ItemAdaptor : public QDBusAbstractAdaptor {
     }
   }
   QString category() const { return QStringLiteral("ApplicationStatus"); }
-  QString id() const { return QStringLiteral("cherry"); }
-  QString title() const { return QStringLiteral("Cherry"); }
+  QString id() const { return QStringLiteral("sweetcandy"); }
+  QString title() const { return QStringLiteral("SweetCandy"); }
   QString status() const { return QStringLiteral("Active"); }
   int windowId() const { return 0; }
   QString iconName() const { return iconName_; }
   IconPixmapList iconPixmap() const { return pixmaps_; }
   IconPixmapList noPixmap() const { return {}; }
   QString empty() const { return {}; }
-  ToolTip toolTip() const { return {QString(), {}, QStringLiteral("Cherry"), QString()}; }
+  ToolTip toolTip() const { return {QString(), {}, QStringLiteral("SweetCandy"), QString()}; }
   bool itemIsMenu() const { return false; }
   QDBusObjectPath menu() const { return QDBusObjectPath(QStringLiteral("/MenuBar")); }
 
@@ -320,7 +320,7 @@ class ItemAdaptor : public QDBusAbstractAdaptor {
 // ---------------------------------------------------------------- single instance
 class AppAdaptor : public QDBusAbstractAdaptor {
   Q_OBJECT
-  Q_CLASSINFO("D-Bus Interface", "io.github.gliterykitten.Cherry")
+  Q_CLASSINFO("D-Bus Interface", "io.github.gliterykitten.SweetCandy")
  public:
   AppAdaptor(QObject* obj, Tray* tray) : QDBusAbstractAdaptor(obj), tray_(tray) {}
  public slots:
@@ -366,7 +366,7 @@ bool Tray::start() {
   service_ = QStringLiteral("org.kde.StatusNotifierItem-%1-1").arg(QCoreApplication::applicationPid());
   bus.registerService(service_);
 
-  // A bar can start (or restart) after Cherry: register whenever a watcher appears.
+  // A bar can start (or restart) after SweetCandy: register whenever a watcher appears.
   watcher_ = new QDBusServiceWatcher(kWatcher, bus, QDBusServiceWatcher::WatchForOwnerChange, this);
   connect(watcher_, &QDBusServiceWatcher::serviceOwnerChanged, this,
           [this](const QString&, const QString&, const QString& newOwner) {

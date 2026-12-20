@@ -1,12 +1,12 @@
 [Desktop Entry]
 Type=Application
-Name=Cherry
+Name=SweetCandy
 GenericName=Audio Mixer & Voice Studio
 Comment=PipeWire mixer with noise reduction, voice processing and virtual microphones
 Exec=bunnymix
-Icon=cherry
+Icon=sweetcandy
 Terminal=false
 StartupNotify=true
 Categories=AudioVideo;Audio;Mixer;
 Keywords=mixer;pipewire;microphone;noise;equalizer;virtual;obs;discord;voice;
-StartupWMClass=cherry
+StartupWMClass=sweetcandy

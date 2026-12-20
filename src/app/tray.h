@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Cherry — system tray icon (StatusNotifierItem + dbusmenu over D-Bus) and
+// SweetCandy — system tray icon (StatusNotifierItem + dbusmenu over D-Bus) and
 // the single-instance "show the window" call.
 //
 // StatusNotifierItem is what waybar's tray, KDE Plasma, and GNOME's
 // AppIndicator extension show. The icon registers with the
 // org.kde.StatusNotifierWatcher whenever one appears (a bar started after
-// Cherry still gets the icon). Without any tray the window can still be
-// brought back: starting Cherry again calls Activate on the running one.
+// SweetCandy still gets the icon). Without any tray the window can still be
+// brought back: starting SweetCandy again calls Activate on the running one.
 #pragma once
 
 #include <QDBusObjectPath>
@@ -27,7 +27,7 @@ class Tray : public QObject {
   /// The "Start with System" check mark.
   void setAutostart(bool on);
 
-  /// Asks the running Cherry to show its window. True if one answered.
+  /// Asks the running SweetCandy to show its window. True if one answered.
   static bool activateRunningInstance();
 
  signals:

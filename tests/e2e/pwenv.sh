@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Starts a private, throw-away PipeWire daemon (own XDG_RUNTIME_DIR, no sound
-# card needed) so Cherry can be tested end to end on CI, in a container, or
+# card needed) so SweetCandy can be tested end to end on CI, in a container, or
 # on your desktop without touching your real audio session.
 #
 #   source tests/e2e/pwenv.sh start                # exports XDG_RUNTIME_DIR etc.
 #   source tests/e2e/pwenv.sh start --wireplumber  # ... plus a WirePlumber session manager
 #   source tests/e2e/pwenv.sh stop                 # stops ONLY the processes it started
 #
-# Without --wireplumber no session manager runs: Cherry configures and links
+# Without --wireplumber no session manager runs: SweetCandy configures and links
 # its own ports, and the test harness does the same for its helper streams.
 # With --wireplumber the graph behaves like a desktop session (WirePlumber
 # picks defaults, links apps, configures device ports). Bluetooth monitoring is

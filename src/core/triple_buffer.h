@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Cherry — lock-free single-producer / single-consumer triple buffer.
+// SweetCandy — lock-free single-producer / single-consumer triple buffer.
 //
 // The UI thread publishes complete parameter snapshots; the audio thread picks
 // up the newest one at the start of each cycle. Neither side ever blocks or

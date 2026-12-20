@@ -125,8 +125,8 @@ struct PwEngine::Impl {
   std::string configuredSource;  // default.configured.audio.source (what WirePlumber saves)
   bool sourceClaimed = false;    // defaultSourceNode written since the metadata appeared
   bool tearingDown = false;
-  // Last real (non-Cherry) defaults: where "System default" keeps pointing
-  // after the user makes a Cherry device the session default.
+  // Last real (non-SweetCandy) defaults: where "System default" keeps pointing
+  // after the user makes a SweetCandy device the session default.
   std::string lastRealSink, lastRealSource;
   std::vector<std::string> stripTargets, busTargets;
   uint32_t engineNode = SPA_ID_INVALID;
@@ -275,7 +275,7 @@ struct PwEngine::Impl {
 
   /// The user's choice of default input, as wpctl set-default writes it.
   /// WirePlumber saves it and selects the device whenever it exists, so the
-  /// choice survives reboots, and apps fall back to a real mic while Cherry
+  /// choice survives reboots, and apps fall back to a real mic while SweetCandy
   /// is not running.
   void writeConfiguredSource(const std::string& name) {
     if (!metadata) return;
@@ -520,8 +520,8 @@ struct PwEngine::Impl {
                         (n != d->nodes.end() && std::any_of(d->ownedNodes.begin(), d->ownedNodes.end(),
                                                             [&](const auto& on) { return on->name == n->second.name; }));
       if (mine) {
-        // Someone removed a Cherry device: the app restarts the engine.
-        d->setError("a Cherry device was removed");
+        // Someone removed a SweetCandy device: the app restarts the engine.
+        d->setError("a SweetCandy device was removed");
         d->state = EngineState::Error;
       }
     }
@@ -629,8 +629,8 @@ struct PwEngine::Impl {
   bool createFilter() {
     pw_properties* props = pw_properties_new(
         PW_KEY_MEDIA_TYPE, "Audio", PW_KEY_MEDIA_CATEGORY, "Filter", PW_KEY_MEDIA_ROLE, "DSP", PW_KEY_NODE_NAME,
-        "bunnymix.engine", PW_KEY_NODE_DESCRIPTION, "Cherry Engine", PW_KEY_NODE_ALWAYS_PROCESS, "true",
-        PW_KEY_NODE_WANT_DRIVER, "true", PW_KEY_NODE_RATE, "1/48000", PW_KEY_APP_NAME, "Cherry",
+        "bunnymix.engine", PW_KEY_NODE_DESCRIPTION, "SweetCandy Engine", PW_KEY_NODE_ALWAYS_PROCESS, "true",
+        PW_KEY_NODE_WANT_DRIVER, "true", PW_KEY_NODE_RATE, "1/48000", PW_KEY_APP_NAME, "SweetCandy",
         PW_KEY_APP_ICON_NAME, "bunnymix", nullptr);
     pw_properties_setf(props, PW_KEY_NODE_LATENCY, "%d/48000", cfg.quantum);
 
@@ -659,7 +659,7 @@ struct PwEngine::Impl {
       return e;
     }();
 
-    filter = pw_filter_new(core, "Cherry Engine", props);  // takes ownership of props
+    filter = pw_filter_new(core, "SweetCandy Engine", props);  // takes ownership of props
     if (!filter) return false;
     pw_filter_add_listener(filter, &filterListener, &fev, this);
 
@@ -808,12 +808,12 @@ bool PwEngine::start(const EngineConfig& cfgIn, std::string* error) {
   for (int v = 0; v < l.virtualInputs; ++v) {
     const std::string label =
         v < int(d->cfg.virtualInputLabels.size()) ? d->cfg.virtualInputLabels[v] : "Input " + std::to_string(v + 1);
-    ok &= d->createVirtualNode(virtualInputNodeName(v), "Cherry " + label, "Audio/Sink");
+    ok &= d->createVirtualNode(virtualInputNodeName(v), "SweetCandy " + label, "Audio/Sink");
   }
   for (int b = 0; b < l.bBuses; ++b) {
     const std::string label =
         b < int(d->cfg.virtualMicLabels.size()) ? d->cfg.virtualMicLabels[b] : "Mic B" + std::to_string(b + 1);
-    ok &= d->createVirtualNode(virtualMicNodeName(b), "Cherry " + label, "Audio/Source/Virtual");
+    ok &= d->createVirtualNode(virtualMicNodeName(b), "SweetCandy " + label, "Audio/Source/Virtual");
   }
   ok &= d->createFilter();
   // Every global that exists now is announced before this round-trip
@@ -826,7 +826,7 @@ bool PwEngine::start(const EngineConfig& cfgIn, std::string* error) {
   pw_loop_update_timer(pw_thread_loop_get_loop(d->tloop), d->timer, &value, &interval, false);
   pw_thread_loop_unlock(d->tloop);
 
-  if (!ok) return fail("cannot create Cherry nodes (missing PipeWire adapter/null-sink support?)");
+  if (!ok) return fail("cannot create SweetCandy nodes (missing PipeWire adapter/null-sink support?)");
   return true;
 }
 

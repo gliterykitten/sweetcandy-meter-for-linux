@@ -1,16 +1,16 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Cherry — what "System default" means for a strip input or an A bus.
+// SweetCandy — what "System default" means for a strip input or an A bus.
 //
 // The session manager (WirePlumber) keeps one default sink and one default
-// source. Cherry can never use one of its own devices for "System default"
+// source. SweetCandy can never use one of its own devices for "System default"
 // (that would feed the mix back into itself), but users are told to make
-// "Cherry Desktop" their default output, so that case is the normal one.
+// "SweetCandy Desktop" their default output, so that case is the normal one.
 //
 // Choice, in order:
-//   1. the session manager's default, if it is a real (non-Cherry) device
+//   1. the session manager's default, if it is a real (non-SweetCandy) device
 //      that exists now;
 //   2. the last real device that was the default, if it still exists — when
-//      the user switches the default to Cherry Desktop, A1 stays on the
+//      the user switches the default to SweetCandy Desktop, A1 stays on the
 //      headphones they were just using;
 //   3. the real device with the highest priority.session, which is how
 //      WirePlumber itself ranks devices (analog/USB above HDMI). For sources,
@@ -33,7 +33,7 @@ struct DefaultCandidate {
   int priority = 0;        // priority.session
 };
 
-/// True for node names Cherry itself creates ("bunnymix.*").
+/// True for node names SweetCandy itself creates ("bunnymix.*").
 bool isBunnyMixNodeName(const std::string& name);
 
 /// Can this node serve as the default for this direction?

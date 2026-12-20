@@ -15,19 +15,19 @@ Page {
         title: "See-through"; icon: Theme.icon("drop")
         TokenSlider {
             key: "windowOpacity"; title: "Window opacity"; unit: " %"
-            description: "Below 100 % a compositor that supports it (KDE Plasma, Hyprland) can blur your desktop behind Cherry."
+            description: "Below 100 % a compositor that supports it (KDE Plasma, Hyprland) can blur your desktop behind SweetCandy."
         }
         TokenSlider {
             key: "panelOpacity"; title: "Card opacity"; unit: " %"; divider: false
-            description: "Lets the background show through the cards. Cherry warns you if text gets hard to read."
+            description: "Lets the background show through the cards. SweetCandy warns you if text gets hard to read."
         }
     }
 
     Card {
         width: page.innerWidth
-        title: "Decorations"; icon: Theme.icon("cherry-line")
-        TokenSwitch { key: "decorations"; title: "Cherry decorations"
-                      description: "Small hand-drawn cherries, branches and leaves beside titles and on the home page." }
+        title: "Decorations"; icon: Theme.icon("candy-line")
+        TokenSwitch { key: "decorations"; title: "SweetCandy decorations"
+                      description: "Small hand-drawn candies, lollipops and sprinkles beside titles and on the home page." }
         TokenSwitch { key: "wash"; title: "Colour glow"; divider: false
                       description: "A soft glow of the primary colour in the top corner of the window." }
     }

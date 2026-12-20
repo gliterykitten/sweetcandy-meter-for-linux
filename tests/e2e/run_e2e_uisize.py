@@ -53,7 +53,7 @@ def main() -> int:
     got = shot(build, work, "user-env", "largest", {"QT_SCALE_FACTOR": "1"})
     check(got == (1280, 820), f"a QT_SCALE_FACTOR from the user wins over the setting (got {got})")
     got = shot(build, work, "restart", "normal", {"QT_SCALE_FACTOR": "1.25", "BM_UI_SCALE": "1"})
-    check(got == (1280, 820), f"after \"Restart Cherry\" the new setting applies, not the inherited factor (got {got})")
+    check(got == (1280, 820), f"after \"Restart SweetCandy\" the new setting applies, not the inherited factor (got {got})")
     print(f"\n{fails} failure(s)")
     return 1 if fails else 0
 

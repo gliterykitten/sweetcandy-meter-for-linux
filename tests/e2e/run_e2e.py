@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""End-to-end test of the Cherry engine against a real PipeWire daemon.
+"""End-to-end test of the SweetCandy engine against a real PipeWire daemon.
 
 Needs a running PipeWire (tests/e2e/pwenv.sh starts a private one). Creates
 fake "hardware" (a speaker sink and a USB-mic source), starts
@@ -11,7 +11,7 @@ devices with pw-cat, records the virtual microphones / speakers, and checks:
   2. Desktop (virtual input 1) -> A1 speakers + B3 stream mix, at the right level
   3. routing isolation: desktop audio never reaches the mic buses B1/B2
   4. mic (hardware input 1) -> processed voice on B1 and B2, denoised
-  5. "@default" output falls back to a real sink, never a Cherry node
+  5. "@default" output falls back to a real sink, never a SweetCandy node
   6. DSP load / overruns reported by the engine
 
 Usage: run_e2e.py BUILD_DIR WORK_DIR
@@ -247,7 +247,7 @@ def main():
               "A1 '@default' fell back to a real sink (fake_speakers)")
         check(("bunnymix.engine:out_B1_FR", "bunnymix.vmic1:input_FR") in L, "B1 -> Stream Mic")
         check(not any(b.startswith("bunnymix.v") and a.startswith("bunnymix.engine:out_A") for a, b in L),
-              "no A-bus is linked into a Cherry device (no feedback loop)")
+              "no A-bus is linked into a SweetCandy device (no feedback loop)")
 
         # Test material.
         t = np.arange(int(3.0 * FS)) / FS

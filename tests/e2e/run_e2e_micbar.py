@@ -39,7 +39,7 @@ TRACE = re.compile(r"scope strip=(\d+) point=(\d) level=(-?[\d.]+) peak=(-?[\d.]
 
 
 class Gui:
-    """The real Cherry GUI (Overview, where the mic bar shows), offscreen, with its bar trace collected live."""
+    """The real SweetCandy GUI (Overview, where the mic bar shows), offscreen, with its bar trace collected live."""
 
     def __init__(self, build, work, processed):
         cfg = Path(os.environ["XDG_CONFIG_HOME"]) / "bunnymix"

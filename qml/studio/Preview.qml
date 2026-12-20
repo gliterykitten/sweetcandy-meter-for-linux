@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// A live sample of the look, made of Cherry's real controls, so it shows
+// A live sample of the look, made of SweetCandy's real controls, so it shows
 // exactly what every page will look like. Nothing here moves on its own.
 import QtQuick
 import BunnyMix 1.0
@@ -8,7 +8,7 @@ import ".."
 
 Card {
     id: pv
-    title: "Preview"; subtitle: Studio.dirty ? "This is how Cherry looks with your changes" : "This is how Cherry looks now"
+    title: "Preview"; subtitle: Studio.dirty ? "This is how SweetCandy looks with your changes" : "This is how SweetCandy looks now"
     icon: Theme.icon("sparkle")
     property real demo: 0.62
     property bool on: true

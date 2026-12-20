@@ -123,14 +123,14 @@ Rectangle {
                     onClicked: { sel.picked(modelData.name); pop.close() }
                 }
             }
-            Column {   // empty state: a little cherry instead of an empty box
+            Column {   // empty state: a little candy instead of an empty box
                 visible: sel.model.length === 0
                 anchors.centerIn: parent
                 spacing: 6
                 Image {
                     anchors.horizontalCenter: parent.horizontalCenter
                     visible: Theme.decorations
-                    source: visible && pop.visible && sel.model.length === 0 ? "qrc:/assets/deco/cherries.svg" : ""
+                    source: visible && pop.visible && sel.model.length === 0 ? "qrc:/assets/deco/candies.svg" : ""
                     width: 44; height: 44; sourceSize: Qt.size(88, 88)
                     rotation: -8
                 }

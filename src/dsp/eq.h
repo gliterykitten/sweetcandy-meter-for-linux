@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Cherry — biquad filters, high-pass and 5-band parametric EQ.
+// SweetCandy — biquad filters, high-pass and 5-band parametric EQ.
 //
 // Coefficients follow Robert Bristow-Johnson's "Audio EQ Cookbook". Filter state
 // and coefficients are double precision: a float high-pass at 80 Hz / 48 kHz is

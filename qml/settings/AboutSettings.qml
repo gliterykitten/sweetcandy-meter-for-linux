@@ -11,14 +11,16 @@ Page {
         width: page.innerWidth
         Row {
             spacing: 18
-            Image { source: "qrc:/assets/icons/cherry.svg"; width: 64; height: 64; sourceSize: Qt.size(128, 128)
+            Image { source: "qrc:/assets/icons/sweetcandy.svg"; width: 64; height: 64; sourceSize: Qt.size(128, 128)
                     anchors.verticalCenter: parent.verticalCenter }
             Column {
                 anchors.verticalCenter: parent.verticalCenter
                 spacing: 4
-                Text { text: "Cherry"; color: Theme.plum; font.family: Theme.display; font.pixelSize: Theme.fsHero; font.weight: Theme.wHeading }
+                Text { text: "SweetCandy"; color: Theme.plum; font.family: Theme.display; font.pixelSize: Theme.fsHero; font.weight: Theme.wHeading }
                 Text { text: "Version " + bm.version + "  ·  PipeWire mixer and voice studio for Linux"
                        color: Theme.roseText; font.family: Theme.labelFont; font.pixelSize: Theme.fsSmall + 1; font.weight: Theme.wStrong }
+                Text { text: "Made by gliterykitten"
+                       color: Theme.textSoft; font.family: Theme.labelFont; font.pixelSize: Theme.fsSmall + 1; font.weight: Theme.wLabel }
             }
         }
         Text {
@@ -43,15 +45,15 @@ Page {
     Card {
         width: page.innerWidth
         title: "Credits and licenses"; icon: Theme.icon("heart")
-        SettingRow { title: "Cherry"; description: "Free software under the GNU GPL v3 or later." }
+        SettingRow { title: "SweetCandy"; description: "Made by gliterykitten. Free software under the GNU GPL v3 or later." }
         SettingRow { title: "RNNoise"; description: "AI noise suppression, Xiph.Org Foundation (BSD-3-Clause)." }
         SettingRow { title: "Rubik"; description: "Typeface by Hubert and Fischer, the Rubik Project Authors (SIL Open Font License 1.1)." }
         SettingRow { title: "Qt and PipeWire"; description: "The Qt Company (LGPL v3) and the PipeWire project (MIT)." }
-        SettingRow { divider: false; title: "Artwork"; description: "The app icon, line icons and cherry decorations are original Cherry artwork." }
+        SettingRow { divider: false; title: "Artwork"; description: "The app icon, line icons and candy decorations are original SweetCandy artwork." }
     }
 
     Row {
         spacing: 10
-        IconButton { readonly property string testId: "go-welcome"; icon: Theme.icon("cherry-line"); text: "Back to Welcome"; onClicked: page.navigate("welcome") }
+        IconButton { readonly property string testId: "go-welcome"; icon: Theme.icon("candy-line"); text: "Back to Welcome"; onClicked: page.navigate("welcome") }
     }
 }

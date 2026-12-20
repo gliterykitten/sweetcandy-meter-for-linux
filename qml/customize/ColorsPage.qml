@@ -11,7 +11,7 @@ Page {
     id: page
     readonly property int n: Math.max(1, Math.min(3, Math.floor((innerWidth - 2 * Theme.pad + 8) / 238)))
     readonly property var groups: [
-        { title: "Accents", sub: "The colours that make Cherry Cherry", icon: "drop", items: [
+        { title: "Accents", sub: "The colours that make SweetCandy SweetCandy", icon: "drop", items: [
             { k: "pink", t: "Primary", h: "Filled buttons, selected items, slider tracks' glow" },
             { k: "hot", t: "Accent", h: "Meters, dots, arcs and focus" },
             { k: "baby", t: "Primary, pale", h: "Selection and soft tints" },

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Cherry's one window. The sidebar on the left is a tree of four groups
+// SweetCandy's one window. The sidebar on the left is a tree of four groups
 // (General, Audio, Mixer, Application); each group is an expandable list of
-// its pages, and the selected page is shown on the right. Cherry opens on
+// its pages, and the selected page is shown on the right. SweetCandy opens on
 // General > Welcome (General > Open on can change that). Only the page on
 // screen exists (Loader): hidden pages cost no memory or updates. The live
 // microphone bar runs along the bottom on the pages about sound.
@@ -15,7 +15,7 @@ import "studio"
 
 Window {
     id: win
-    title: "Cherry"
+    title: "SweetCandy"
     // Logical pixels: with Interface size above 100 % the window is bigger on
     // screen, so it is capped to the screen's free area.
     readonly property int freeW: Screen.desktopAvailableWidth > 400 ? Screen.desktopAvailableWidth - 40 : 1280
@@ -100,14 +100,14 @@ Window {
     readonly property var sections: [
         { id: "general", hint: "Welcome, overview, startup", title: "General", name: "General", icon: "gear",
           sub: "Getting started, your studio at a glance, startup", items: [
-            { id: "welcome", text: "Welcome", icon: "cherry-line", file: "settings/WelcomeSettings",
+            { id: "welcome", text: "Welcome", icon: "candy-line", file: "settings/WelcomeSettings",
               sub: "A quick start for your studio", keys: "intro start help tour" },
             { id: "overview", text: "Overview", icon: "home", file: "pages/HomePage",
               sub: "Your studio at a glance", keys: "home dashboard quick volumes virtual mics apps playing" },
             { id: "general", text: "General", icon: "gear", file: "settings/GeneralSettings",
               sub: "Startup, profiles and resetting things", keys: "login autostart start page profile save load reset" } ] },
         { id: "customize", hint: "Fonts, colours, themes", title: "Customize", name: "Customize", icon: "palette",
-          sub: "Make Cherry look the way you like", items: [
+          sub: "Make SweetCandy look the way you like", items: [
             { id: "typography", text: "Typography", icon: "type", file: "customize/TypographyPage",
               sub: "Fonts, sizes and weights", keys: "font text size weight heading label button import" },
             { id: "colors", text: "Colors", icon: "drop", file: "customize/ColorsPage",
@@ -127,7 +127,7 @@ Window {
         { id: "audio", hint: "Devices, mic and voice", title: "Audio", name: "Audio", icon: "mic",
           sub: "Devices, your microphone and the voice chain", items: [
             { id: "devices", text: "Audio Devices", icon: "devices", file: "pages/DevicesPage",
-              sub: "Hardware, Cherry's virtual devices and the engine", keys: "hardware speakers headset virtual rename" },
+              sub: "Hardware, SweetCandy's virtual devices and the engine", keys: "hardware speakers headset virtual rename" },
             { id: "microphone", text: "Microphone", icon: "mic", file: "settings/MicrophoneSettings",
               sub: "Your input, its level and the live microphone bar", keys: "input gain volume mute mono bar wave spectrum" },
             { id: "processing", text: "Audio Processing", icon: "chain", file: "settings/ProcessingSettings",
@@ -151,9 +151,9 @@ Window {
             { id: "sliders", text: "Slider Customization", icon: "tune", file: "settings/SliderSettings",
               sub: "How the volume bars look and feel", keys: "slider bar wheel step fine shift double click bubble" } ] },
         { id: "application", hint: "Speed, alerts and about", title: "Application", name: "Application", icon: "gauge",
-          sub: "Performance, notifications and about Cherry", items: [
+          sub: "Performance, notifications and about SweetCandy", items: [
             { id: "performance", text: "Performance", icon: "gauge", file: "settings/PerformanceSettings",
-              sub: "Renderer, meter rate and what Cherry uses", keys: "cpu memory gpu renderer software meters" },
+              sub: "Renderer, meter rate and what SweetCandy uses", keys: "cpu memory gpu renderer software meters" },
             { id: "notifications", text: "Notifications", icon: "bell", file: "settings/NotificationSettings",
               sub: "Which messages pop up, and for how long", keys: "toast message popup" },
             { id: "about", text: "About", icon: "info", file: "settings/AboutSettings",
@@ -326,13 +326,13 @@ Window {
                 id: brand
                 x: 12; y: 12
                 width: side.width - 24; height: Math.max(26, brandText.implicitHeight)
-                Image { id: logo; source: "qrc:/assets/icons/cherry.svg"; width: 24; height: 24; sourceSize: Qt.size(48, 48)
+                Image { id: logo; source: "qrc:/assets/icons/sweetcandy.svg"; width: 24; height: 24; sourceSize: Qt.size(48, 48)
                         anchors.verticalCenter: parent.verticalCenter }
                 Column {
                     id: brandText
                     anchors.left: logo.right; anchors.leftMargin: 7; anchors.verticalCenter: parent.verticalCenter
                     spacing: -1
-                    Text { text: "Cherry"; color: Theme.plum; font.family: Theme.display; font.pixelSize: Theme.fsTitle
+                    Text { text: "SweetCandy"; color: Theme.plum; font.family: Theme.display; font.pixelSize: Theme.fsTitle
                            font.weight: Theme.wHeading }
                     Text { text: "Voice studio"; color: Theme.roseText; font.family: Theme.labelFont; font.pixelSize: Theme.fsTiny
                            font.weight: Theme.wMedium }
@@ -600,19 +600,24 @@ Window {
                             source: Theme.icon("info"); width: 13; height: 13; sourceSize: Qt.size(26, 26) }
                     Text {
                         anchors.left: aic.right; anchors.leftMargin: 8; anchors.verticalCenter: parent.verticalCenter
-                        text: "About Cherry"
+                        id: aboutText
+                        anchors.right: ver.visible ? ver.left : parent.right; anchors.rightMargin: 6; elide: Text.ElideRight
+                        text: "About SweetCandy"
                         color: aboutRow.on ? Theme.roseText : Theme.textSoft
                         font.family: Theme.labelFont; font.pixelSize: Theme.fsSmall; font.weight: aboutRow.on ? Theme.wStrong : Theme.wLabel
                     }
                     Text {
-                        anchors.right: parent.right; anchors.rightMargin: 6; anchors.verticalCenter: parent.verticalCenter
+                        id: ver
+                        // the version, when the sidebar is wide enough for it (About shows it too)
+                        visible: aic.width + aboutText.implicitWidth + implicitWidth + 36 <= aboutRow.width
+                        anchors.right: parent.right; anchors.rightMargin: 8; anchors.verticalCenter: parent.verticalCenter
                         text: "v" + bm.version; color: Theme.textFaint
                         font.family: Theme.labelFont; font.weight: Theme.wLabel; font.pixelSize: Theme.fsTiny
                     }
                     MouseArea { id: ama; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
                                 onClicked: win.current = "about" }
                     Accessible.role: Accessible.Button
-                    Accessible.name: "About Cherry"
+                    Accessible.name: "About SweetCandy"
                 }
             }
         }
@@ -655,17 +660,17 @@ Window {
                         elide: Text.ElideRight
                         color: Theme.plum; font.family: Theme.display; font.pixelSize: Theme.fsTitle; font.weight: Theme.wHeading
                     }
-                    Image {   // a small cherry beside the title
-                        id: cherry
+                    Image {   // a small candy beside the title
+                        id: candy
                         visible: Theme.decorations
-                        source: visible ? "qrc:/assets/deco/cherries.svg" : ""
+                        source: visible ? "qrc:/assets/deco/candies.svg" : ""
                         width: 14; height: 14; sourceSize: Qt.size(28, 28)
                         anchors.left: pageTitle.right; anchors.leftMargin: 5
                         anchors.bottom: pageTitle.baseline; anchors.bottomMargin: -2
                         rotation: 10
                     }
                     Text {
-                        anchors.left: Theme.decorations ? cherry.right : pageTitle.right; anchors.leftMargin: 12
+                        anchors.left: Theme.decorations ? candy.right : pageTitle.right; anchors.leftMargin: 12
                         anchors.right: tools.left; anchors.rightMargin: 12; anchors.baseline: crumb.baseline
                         text: (win.byId[win.shown] || {}).sub || ""
                         elide: Text.ElideRight

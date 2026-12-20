@@ -29,7 +29,7 @@ Page {
             Tag { text: orow.b.name || ""; width: 40; anchors.verticalCenter: parent.verticalCenter
                   tint: orow.b.isA ? Theme.pink : Theme.lavender; textColor: orow.b.isA ? Theme.roseText : Theme.lilacText }
             NameField { anchors.verticalCenter: parent.verticalCenter; width: 200
-                        prefix: orow.b.isA ? "" : "Cherry"; value: orow.b.label || ""
+                        prefix: orow.b.isA ? "" : "SweetCandy"; value: orow.b.label || ""
                         onEdited: (t) => bm.setBusLabel(orow.ix, t) }
             Item { width: parent.width - 40 - 200 - opills.width - 30; height: 1 }
             Row {
@@ -47,7 +47,7 @@ Page {
             onPicked: (name) => bm.setBusTarget(orow.ix, name)
         }
         Text { visible: !orow.b.isA; width: parent.width; wrapMode: Text.WordWrap
-               text: "A virtual microphone: pick “Cherry " + orow.b.label + "” as the microphone in Discord, OBS or any recording app."
+               text: "A virtual microphone: pick “SweetCandy " + orow.b.label + "” as the microphone in Discord, OBS or any recording app."
                color: Theme.textDim; font.family: Theme.labelFont; font.weight: Theme.wLabel; font.pixelSize: Theme.fsSmall }
         SettingRow {
             divider: false

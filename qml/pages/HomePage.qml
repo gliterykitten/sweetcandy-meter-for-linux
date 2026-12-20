@@ -34,7 +34,7 @@ Page {
             Text {
                 width: parent.width; wrapMode: Text.WordWrap
                 text: bm.engineState === "running" ? "Your studio is ready. Talk and watch the bar below: it listens to your microphone live."
-                      : bm.engineState === "busy" ? "The background Cherry service owns your devices right now."
+                      : bm.engineState === "busy" ? "The background SweetCandy service owns your devices right now."
                       : "Getting your studio ready…"
                 color: Theme.textSoft; font.family: Theme.font; font.weight: Theme.wBody; font.pixelSize: Theme.fs
             }
@@ -54,10 +54,10 @@ Page {
                 IconButton { icon: Theme.icon("route"); text: "Route my apps"; onClicked: home.navigate("routing") }
             }
         }
-        Image {   // a cherry branch, drawn in ink and watercolour (Settings > Appearance > Decorations)
+        Image {   // sweets drawn in ink (Customize > Effects > Decorations)
             id: art
             visible: Theme.decorations && home.innerWidth > 900
-            source: visible ? "qrc:/assets/deco/branch.svg" : ""
+            source: visible ? "qrc:/assets/deco/treats.svg" : ""
             width: 210; height: 126; sourceSize: Qt.size(420, 252)
             fillMode: Image.PreserveAspectFit
             asynchronous: true
@@ -102,7 +102,7 @@ Page {
         Card {
             width: home.colWidth(grid.n)
             title: "Your virtual mics"; subtitle: "Pick these as the microphone in Discord or OBS"
-            decor: Theme.decorations ? "qrc:/assets/deco/sprig.svg" : ""
+            decor: Theme.decorations ? "qrc:/assets/deco/lollipop.svg" : ""
             icon: Theme.icon("route"); accent: Theme.lavender
             Repeater {
                 model: bm.bCount
@@ -114,7 +114,7 @@ Page {
                     Tag { id: nm; text: b.name; anchors.verticalCenter: parent.verticalCenter; width: 36 }
                     Text { anchors.left: nm.right; anchors.leftMargin: 10; anchors.verticalCenter: parent.verticalCenter
                            anchors.verticalCenterOffset: -7
-                           text: "Cherry " + b.label; color: Theme.text
+                           text: "SweetCandy " + b.label; color: Theme.text
                            font.family: Theme.font; font.pixelSize: Theme.fs; font.weight: Theme.wStrong }
                     HMeter { anchors.left: nm.right; anchors.leftMargin: 10; anchors.right: parent.right
                              anchors.verticalCenter: parent.verticalCenter; anchors.verticalCenterOffset: 10; height: 4
@@ -147,7 +147,7 @@ Page {
             Row {
                 visible: bm.playbackApps.length === 0
                 spacing: 12
-                Image { visible: Theme.decorations; source: visible ? "qrc:/assets/deco/cherries.svg" : ""
+                Image { visible: Theme.decorations; source: visible ? "qrc:/assets/deco/candies.svg" : ""
                         width: 34; height: 34; sourceSize: Qt.size(68, 68); rotation: -8; anchors.verticalCenter: parent.verticalCenter }
                 Text { width: 220; wrapMode: Text.WordWrap; anchors.verticalCenter: parent.verticalCenter
                        text: "Nothing is playing yet. Start some music and it hops in here."

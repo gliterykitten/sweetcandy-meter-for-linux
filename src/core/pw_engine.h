@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Cherry — PipeWire audio engine.
+// SweetCandy — PipeWire audio engine.
 //
 // Architecture (see docs/ARCHITECTURE.md):
 //
@@ -42,7 +42,7 @@ struct DeviceInfo {
   int outPorts = 0;         // audio ports we could capture from
   int inPorts = 0;          // audio ports we could play into
   uint32_t linkedTo = 0;    // streams: id of the node they currently feed / read from
-  bool ours = false;        // created by Cherry
+  bool ours = false;        // created by SweetCandy
 };
 
 struct EngineConfig {
@@ -90,7 +90,7 @@ class PwEngine {
   std::vector<DeviceInfo> devices() const;
   std::string defaultSinkName() const;
   std::string defaultSourceName() const;
-  /// The device "System default" really uses right now (never a Cherry node).
+  /// The device "System default" really uses right now (never a SweetCandy node).
   std::string effectiveDefaultName(bool source) const;
   /// Last real device that was the session default (to persist across runs).
   std::string lastRealDefaultName(bool source) const;

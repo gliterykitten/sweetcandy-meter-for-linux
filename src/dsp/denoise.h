@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Cherry — AI noise suppression (RNNoise 0.2, Xiph.Org, BSD-3-Clause).
+// SweetCandy — AI noise suppression (RNNoise 0.2, Xiph.Org, BSD-3-Clause).
 //
 // RNNoise runs a recurrent neural network on fixed 480-sample frames at
 // 48 kHz. PipeWire quanta are arbitrary (64..8192), so this wrapper re-frames

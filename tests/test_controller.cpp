@@ -4,6 +4,7 @@
 #include <QCoreApplication>
 #include <QDir>
 #include <QFile>
+#include <QFileInfo>
 #include <QTemporaryDir>
 
 #include "app/controller.h"
@@ -221,6 +222,48 @@ BM_TEST(meter_points_are_shared_and_checked) {
            "out of range gives nothing");
   BM_CHECK(a->property("value").toDouble() == 0 && a->property("peak").toDouble() == 0, "silent meter reads 0");
   BM_CHECK(k.micReadout() == -60, "mic number starts quiet, got %d", k.micReadout());
+}
+
+BM_TEST(launchers_from_before_the_rename) {
+  QTemporaryDir data;
+  qputenv("XDG_DATA_HOME", data.path().toUtf8());
+  auto write = [](const QString& path, const QByteArray& text) {
+    QDir().mkpath(QFileInfo(path).absolutePath());
+    QFile f(path);
+    f.open(QIODevice::WriteOnly);
+    f.write(text);
+  };
+  const QString oldEntry = data.path() + "/applications/cherry.desktop";
+  const QString oldIcon = data.path() + "/icons/hicolor/scalable/apps/cherry.svg";
+  // a menu entry someone wrote by hand is left alone
+  write(oldEntry, "[Desktop Entry]\nName=Cherry\nExec=cherry\n");
+  Controller::migrateMenuEntry();
+  BM_CHECK(QFile::exists(oldEntry), "a hand-made entry stays");
+  // the old app's own entry and icon go; the AppImage writes its new entry
+  write(oldEntry, "[Desktop Entry]\nName=Cherry\nX-Cherry-Generated=true\n");
+  write(oldIcon, "<svg/>");
+  write(data.path() + "/SweetCandy.AppImage", "x");
+  qputenv("APPIMAGE", (data.path() + "/SweetCandy.AppImage").toUtf8());
+  Controller::migrateMenuEntry();
+  qunsetenv("APPIMAGE");
+  BM_CHECK(!QFile::exists(oldEntry) && !QFile::exists(oldIcon), "old entry and icon removed");
+  QFile e(Controller::menuEntryPath());
+  BM_CHECK(Controller::menuEntryPath().endsWith("/applications/sweetcandy.desktop") && e.open(QIODevice::ReadOnly), "new entry");
+  const QByteArray entry = e.readAll();
+  BM_CHECK(entry.contains("Name=SweetCandy\n") && entry.contains("Icon=sweetcandy\n") && entry.contains("X-SweetCandy-Generated=true") &&
+               entry.contains("SweetCandy.AppImage"),
+           "entry: %s", entry.constData());
+  // launch at login written under the old name is written again
+  write(Controller::autostartPath(), "[Desktop Entry]\nType=Application\nName=Cherry\nExec=/old/Cherry.AppImage --minimized\nIcon=cherry\n");
+  Controller k(true);
+  k.migrateAutostart();
+  QFile a(Controller::autostartPath());
+  BM_CHECK(a.open(QIODevice::ReadOnly), "autostart still on");
+  const QByteArray at = a.readAll();
+  BM_CHECK(at.contains("Name=SweetCandy\n") && at.contains("Icon=sweetcandy\n") && at.contains("--minimized") && !at.contains("Cherry"),
+           "autostart: %s", at.constData());
+  k.setAutostart(false);
+  qunsetenv("XDG_DATA_HOME");
 }
 
 int main(int argc, char** argv) {

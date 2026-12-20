@@ -27,15 +27,15 @@ quantum 256, no sound card and no GPU.
 | Path | Delay | Comes from |
 |---|---|---|
 | Player linked directly to recorder (tool self-check) | 0 samples | — |
-| Into a sink, out of its monitor, **no Cherry** (control) | 256 samples = 5.33 ms | one PipeWire quantum at the sink boundary |
-| Desktop input → engine → A1 → headset monitor | 256 samples = 5.33 ms | the same quantum: **Cherry adds 0 samples** |
+| Into a sink, out of its monitor, **no SweetCandy** (control) | 256 samples = 5.33 ms | one PipeWire quantum at the sink boundary |
+| Desktop input → engine → A1 → headset monitor | 256 samples = 5.33 ms | the same quantum: **SweetCandy adds 0 samples** |
 | Desktop input → engine → virtual mic B3 | 72 samples = 1.50 ms | bus limiter look-ahead |
 | Mic → full default voice chain → virtual mic B1 | 1582 samples = 32.96 ms | AI Denoise 1440 samples (10 ms RNNoise framing + 20 ms model delay), plus gate/limiter look-ahead |
 
 All results: 6/6 windows agree, 0 gaps. The RNNoise model delay was also checked offline: a lag of 960 samples
 gives a correlation of 0.992 with the input.
 
-Cherry does not add buffering of its own. The only delay is the algorithmic
+SweetCandy does not add buffering of its own. The only delay is the algorithmic
 look-ahead the processors need. A device boundary costs one quantum, as it
 does for any PipeWire app, so a lower quantum (`pw-metadata -n settings 0 clock.force-quantum 128`)
 lowers it. Zero latency is not possible. To lower the mic path, turn off AI Denoise

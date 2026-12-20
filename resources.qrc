@@ -55,7 +55,7 @@
   <file>assets/icons/app.svg</file>
   <file>assets/icons/chevron.svg</file>
   <file>assets/icons/close.svg</file>
-  <file>assets/icons/cherry.svg</file>
+  <file>assets/icons/sweetcandy.svg</file>
   <file>assets/icons/headphones.svg</file>
   <file>assets/icons/heart.svg</file>
   <file>assets/icons/left.svg</file>
@@ -70,8 +70,8 @@
   <file>assets/icons/speaker.svg</file>
   <file>assets/icons/trash.svg</file>
   <file>assets/icons/wave.svg</file>
-  <file>assets/deco/cherries.svg</file>
-  <file>assets/deco/sprig.svg</file>
+  <file>assets/deco/candies.svg</file>
+  <file>assets/deco/lollipop.svg</file>
   <file>assets/fonts/Rubik-Bold.ttf</file>
   <file>assets/fonts/Rubik-Medium.ttf</file>
   <file>assets/fonts/Rubik-Regular.ttf</file>
@@ -117,8 +117,8 @@
   <file>assets/icons/tune.svg</file>
   <file>assets/icons/search.svg</file>
   <file>assets/icons/chain.svg</file>
-  <file>assets/icons/cherry-line.svg</file>
+  <file>assets/icons/candy-line.svg</file>
   <file>assets/icons/check.svg</file>
-  <file>assets/deco/branch.svg</file>
+  <file>assets/deco/treats.svg</file>
 </qresource>
 </RCC>

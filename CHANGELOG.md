@@ -1,6 +1,13 @@
 # Changelog
 
-New versions of Cherry are listed here. Versions follow [Semantic Versioning](https://semver.org/).
+New versions of SweetCandy are listed here. Versions follow [Semantic Versioning](https://semver.org/).
+
+## [1.3.0] - 2026-12-20
+
+- **SweetCandy.** A new name and a new look: soft pastel pink, white cards and soft black text and icons, a striped candy for the app icon, and candies, lollipops and sprinkles for decoration.
+- **New themes.** Candy Pink, Vanilla Cream, Bubblegum and Licorice, a soft black dark theme.
+- Your settings, profiles, saved themes and pictures stay as they are. A look that used the old built-in colours moves to the new ones; colours you picked yourself are kept.
+- The app menu entry and Start with System switch to the new name on their own. The command and the window app id are now `sweetcandy`, so Hyprland window rules use `class:^(sweetcandy)$`.
 
 ## [1.2.1] - 2026-12-19
 
@@ -13,10 +20,10 @@ New versions of Cherry are listed here. Versions follow [Semantic Versioning](ht
 
 ## [1.2.0] - 2026-12-19
 
-- **Customize.** A new group in the sidebar for everything about how Cherry looks. Changes show up live, the bar at the bottom has Undo, Redo, Reset and Restore defaults, and nothing is kept until you click Apply.
+- **Customize.** A new group in the sidebar for everything about how SweetCandy looks. Changes show up live, the bar at the bottom has Undo, Redo, Reset and Restore defaults, and nothing is kept until you click Apply.
 - **Typography.** Pick a font, size and weight for body text, headings, buttons and labels, from your system or from a font file you add.
 - **Colors.** Every colour in the window, including slider fills, meters, focus rings and the faded look of switched-off settings. A readability check warns when text gets hard to read.
-- **Themes.** Cherry Blush, Cream, Rose and a new Cherry Dark, plus your own. Save, rename, duplicate, delete, switch between light and dark, and share a theme as one file.
+- **Themes.** Candy Pink, Vanilla Cream, Bubblegum and Licorice, plus your own. Save, rename, duplicate, delete, switch between light and dark, and share a theme as one file.
 - **Backgrounds.** A solid colour, a gradient or your own picture, with fit, position, opacity, blur and a layer that keeps text readable.
 - **UI Appearance, Layout and Effects.** Corner roundness, borders, shadows, spacing, control sizes, button and slider styles, sidebar and card widths, transparency and animations.
 - **Presets** for a quick start: Compact, Roomy, Large text, Sharp, Soft, Minimal and Calm.
@@ -24,21 +31,21 @@ New versions of Cherry are listed here. Versions follow [Semantic Versioning](ht
 
 ## [1.1.0] - 2026-12-19
 
-- **Cherry Microphone is your default input.** Cherry makes its processed mic the system's default input, so Discord, OBS, browsers and games use your clean voice without picking a device. WirePlumber keeps the choice across reboots, and apps go back to your real mic while Cherry isn't running. Cherry's own Microphone channel keeps listening to your real mic, so it never records itself. Turn it off under Audio → Audio Devices.
-- **Tray icon.** A cherry in your system tray with Show Cherry, Hide Cherry, Start with System and Quit Cherry. Clicking it brings the window back.
-- **Closing hides.** Closing the window (or Super+Q on Hyprland) hides Cherry and the audio keeps running. Opening Cherry again from the app menu shows the same window. Quit from the tray or with Ctrl+Q.
-- **Comes back on its own.** If PipeWire or WirePlumber restarts, Cherry reconnects and its devices come back, with no need to restart it.
-- **Start with System** starts Cherry hidden in the tray.
-- B1 is now Cherry Microphone and B2 is Stream Mic.
+- **SweetCandy Microphone is your default input.** SweetCandy makes its processed mic the system's default input, so Discord, OBS, browsers and games use your clean voice without picking a device. WirePlumber keeps the choice across reboots, and apps go back to your real mic while SweetCandy isn't running. SweetCandy's own Microphone channel keeps listening to your real mic, so it never records itself. Turn it off under Audio → Audio Devices.
+- **Tray icon.** A candy in your system tray with Show SweetCandy, Hide SweetCandy, Start with System and Quit SweetCandy. Clicking it brings the window back.
+- **Closing hides.** Closing the window (or Super+Q on Hyprland) hides SweetCandy and the audio keeps running. Opening SweetCandy again from the app menu shows the same window. Quit from the tray or with Ctrl+Q.
+- **Comes back on its own.** If PipeWire or WirePlumber restarts, SweetCandy reconnects and its devices come back, with no need to restart it.
+- **Start with System** starts SweetCandy hidden in the tray.
+- B1 is now SweetCandy Microphone and B2 is Stream Mic.
 
 ## [1.0.3] - 2026-12-13
 
-The first release of Cherry. Here's what's in it:
+The first release of SweetCandy. Here's what's in it:
 
 - **A mixer for PipeWire.** Volume, balance, mute, solo and mono on every channel, level meters, and A/B buttons to send each channel wherever you want.
-- **Virtual devices.** Inputs your apps can play into (Cherry Desktop, Music, Voice Chat) and microphones OBS and Discord can record from (Stream Mic, Chat Mic, Stream Desktop).
+- **Virtual devices.** Inputs your apps can play into (SweetCandy Desktop, Music, Voice Chat) and microphones OBS and Discord can record from (Stream Mic, Chat Mic, Stream Desktop).
 - **A clean voice.** AI noise removal (RNNoise), high-pass, noise gate, expander, auto gain, a 5-band EQ, de-esser, compressor, reverb and limiter, in any order, on any channel. Three presets to start with: Natural, Broadcast and Noisy room.
-- **App routing.** Move any app's sound to any Cherry channel.
+- **App routing.** Move any app's sound to any SweetCandy channel.
 - **Profiles**, so you can switch between setups like "Streaming" and "Calls" in one click.
 - **Plug and unplug freely.** Devices reconnect on their own when you plug them back in.
 - **A live mic bar** that shows your voice as a wave or a spectrum, before or after the voice chain.

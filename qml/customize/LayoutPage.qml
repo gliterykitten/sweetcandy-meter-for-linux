@@ -29,7 +29,7 @@ Page {
     Card {
         width: page.innerWidth
         title: "Interface size"; icon: Theme.icon("app")
-        subtitle: "Saved at once, used when Cherry starts"
+        subtitle: "Saved at once, used when SweetCandy starts"
         SettingRow {
             divider: false
             title: "Size of everything"
@@ -44,10 +44,10 @@ Page {
             width: parent.width; height: 50; radius: Theme.r(14)
             color: Theme.alpha(Theme.pink, 0.45); border.color: Theme.alpha(Theme.hot, 0.5)
             Text { x: 16; anchors.verticalCenter: parent.verticalCenter; width: parent.width - rb.width - 44; wrapMode: Text.WordWrap
-                   text: "The new size is used after Cherry restarts."
+                   text: "The new size is used after SweetCandy restarts."
                    color: Theme.text; font.family: Theme.labelFont; font.pixelSize: Theme.fsSmall + 1; font.weight: Theme.wStrong }
             IconButton { id: rb; anchors.right: parent.right; anchors.rightMargin: 10; anchors.verticalCenter: parent.verticalCenter
-                         primary: true; icon: Theme.icon("refresh"); text: "Restart Cherry"; onClicked: bm.restartApp() }
+                         primary: true; icon: Theme.icon("refresh"); text: "Restart SweetCandy"; onClicked: bm.restartApp() }
         }
     }
 }

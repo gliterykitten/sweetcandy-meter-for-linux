@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""End-to-end test of Cherry inside a desktop-like session: PipeWire plus
+"""End-to-end test of SweetCandy inside a desktop-like session: PipeWire plus
 the WirePlumber session manager, as on CachyOS / Arch.
 
 Needs a private PipeWire with WirePlumber (tests/e2e/pwenv.sh start
@@ -12,10 +12,10 @@ and mic with higher priorities), starts bunnymix-engine and checks:
      follow them, and WirePlumber adds no links of its own to the engine
   2. an application stream is auto-linked by WirePlumber, and moving it with
      the metadata keys PwEngine::moveStream() writes makes WirePlumber re-link
-     it into a Cherry virtual input
+     it into a SweetCandy virtual input
   3. the moved app's audio comes out of A1 (the headset) through the engine,
      at the right level
-  4. after the system default output becomes "Cherry Desktop", A1 stays on
+  4. after the system default output becomes "SweetCandy Desktop", A1 stays on
      the headset (it used to fall back to the first-listed sink, HDMI)
   5. when the engine exits, its devices and links are gone and WirePlumber
      moves the default back to real hardware
@@ -177,9 +177,9 @@ def main():
         eng_in = [b for a, b in L if b.startswith("bunnymix.engine:in_")]
         check(len(eng_in) == len(set(eng_in)), f"every engine input has exactly one link ({len(eng_in)} links)")
         check(not any(a.startswith("bunnymix.engine:out_A") and b.startswith("bunnymix.") for a, b in L),
-              "no A bus feeds a Cherry device (no feedback loop)")
+              "no A bus feeds a SweetCandy device (no feedback loop)")
 
-        print("== an app, auto-linked by WirePlumber, moved into Cherry Music")
+        print("== an app, auto-linked by WirePlumber, moved into SweetCandy Music")
         t = np.arange(int(4.0 * FS)) / FS
         tone = 0.25 * np.sin(2 * np.pi * 997 * t)  # -12 dBFS
         wavfile.write(work / "tone.wav", FS, np.stack([tone, tone], 1).astype(np.float32))
@@ -248,18 +248,18 @@ def main():
             lvl = float(np.median(lvls)) if lvls else tone_level_db(seg, 997)
             check(abs(lvl + 12.04) < 0.5, f"tone on the headset at {lvl:.2f} dBFS (want -12.04)")
         else:
-            check(False, "tone reached the headset through Cherry Music -> A1")
+            check(False, "tone reached the headset through SweetCandy Music -> A1")
 
-        print("== system default output = Cherry Desktop")
+        print("== system default output = SweetCandy Desktop")
         vin1 = node(dump(), "bunnymix.vin1")
         subprocess.run(["wpctl", "set-default", str(vin1["id"]) if vin1 else "0"], capture_output=True)
         wait_for(lambda: defaults(dump()).get("default.audio.sink") == "bunnymix.vin1", timeout=4)
-        check(defaults(dump()).get("default.audio.sink") == "bunnymix.vin1", "WirePlumber default sink is Cherry Desktop")
+        check(defaults(dump()).get("default.audio.sink") == "bunnymix.vin1", "WirePlumber default sink is SweetCandy Desktop")
         time.sleep(1.0)
         a1 = sorted({b.split(":")[0] for a_, b in links(dump()) if a_.startswith("bunnymix.engine:out_A1")})
         check(a1 == ["fake_headset"], f"A1 'System default' stays on the headset (got {a1})")
         # A different media.role: WirePlumber remembers devices per role first
-        # (pw-cat streams are role "Music", which was moved to Cherry Music
+        # (pw-cat streams are role "Music", which was moved to SweetCandy Music
         # above), so this is an app it has never seen.
         app3 = subprocess.Popen(["pw-cat", "--playback", str(work / "quiet.wav"), "-P",
                                  "{ node.name = fake_player application.name = FakePlayer media.role = Game }"],
@@ -281,8 +281,8 @@ def main():
     d = dump()
     left = [o["info"]["props"].get("node.name") for o in objs(d, "Node")
             if str(o["info"]["props"].get("node.name", "")).startswith("bunnymix.")]
-    check(not left, f"no Cherry nodes left ({left})")
-    check(not any("bunnymix." in a or "bunnymix." in b for a, b in links(d)), "no Cherry links left")
+    check(not left, f"no SweetCandy nodes left ({left})")
+    check(not any("bunnymix." in a or "bunnymix." in b for a, b in links(d)), "no SweetCandy links left")
     back = wait_for(lambda: defaults(dump()).get("default.audio.sink") == "fake_headset", timeout=4)
     check(bool(back), f"WirePlumber moved the default back to {defaults(dump()).get('default.audio.sink')}")
 

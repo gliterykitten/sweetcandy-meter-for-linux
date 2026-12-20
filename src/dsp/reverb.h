@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Cherry — room reverb (Schroeder–Moorer topology, the "Freeverb" family:
+// SweetCandy — room reverb (Schroeder–Moorer topology, the "Freeverb" family:
 // 8 damped parallel combs + 4 series all-passes per channel). Light on CPU and
 // plenty good for voice effects. Memory is allocated in prepare() only.
 #pragma once

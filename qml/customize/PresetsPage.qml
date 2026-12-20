@@ -11,7 +11,7 @@ import ".."
 Page {
     id: page
     readonly property var presets: [
-        { id: "cherry", name: "Cherry", d: "Cherry's own balance of space, shape and type.",
+        { id: "sweetcandy", name: "SweetCandy", d: "SweetCandy's own balance of space, shape and type.",
           v: { radius: 12, border: 1, shadowStrength: 100, density: "regular", controlSize: "regular", buttonStyle: "soft",
                sliderSize: "regular", bodySize: 13, labelSize: 12, buttonSize: 12, headingScale: 100, motion: "full",
                decorations: true, wash: true } },
@@ -83,9 +83,9 @@ Page {
         title: "Start over"; icon: Theme.icon("refresh")
         SettingRow {
             divider: false
-            title: "Cherry's original look"
-            description: "Cherry Blush with every setting as Cherry comes, colours and fonts included. A preview until you apply it."
-            IconButton { readonly property string testId: "preset-original"; text: "Restore defaults"; icon: Theme.icon("cherry-line")
+            title: "SweetCandy's original look"
+            description: "Candy Pink with every setting as SweetCandy comes, colours and fonts included. A preview until you apply it."
+            IconButton { readonly property string testId: "preset-original"; text: "Restore defaults"; icon: Theme.icon("candy-line")
                          onClicked: Studio.restoreDefaults() }
         }
     }

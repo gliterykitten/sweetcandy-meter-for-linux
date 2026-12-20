@@ -152,7 +152,7 @@ def main():
         time.sleep(1.5)
         check(eng.poll() is None, "engine still running")
         a1 = sorted({b.split(":")[0] for a, b in h.links(h.dump()) if a.startswith("bunnymix.engine:out_A1")})
-        check(not any(t.startswith("bunnymix.") for t in a1), f"A1 does not fall back to a Cherry device ({a1})")
+        check(not any(t.startswith("bunnymix.") for t in a1), f"A1 does not fall back to a SweetCandy device ({a1})")
 
         print("== plug the headset back in")
         h.make_device("usb_headset", "Audio/Sink", 1109)

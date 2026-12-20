@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Cherry — the real-time mixing core.
+// SweetCandy — the real-time mixing core.
 //
 // Deliberately independent of PipeWire: it consumes plain float buffers, so
 // the whole signal path (chains, faders, solo/mute, routing, bus processing)

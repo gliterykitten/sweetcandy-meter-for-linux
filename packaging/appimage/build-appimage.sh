@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Builds Cherry-<version>-x86_64.AppImage with linuxdeploy and its Qt plugin.
+# Builds SweetCandy-<version>-x86_64.AppImage with linuxdeploy and its Qt plugin.
 #
 #   packaging/appimage/build-appimage.sh [OUT_DIR]
 #   BM_RELEASE_LABEL=rc1 packaging/appimage/build-appimage.sh   (pre-release label)
@@ -15,7 +15,7 @@
 #
 # Qt, rnnoise and the other libraries come inside the AppImage. PipeWire's
 # client library does not: it must match the PipeWire running on the computer,
-# so the system's copy is used (every desktop that can run Cherry has it).
+# so the system's copy is used (every desktop that can run SweetCandy has it).
 set -euo pipefail
 root="$(cd "$(dirname "$0")/../.." && pwd)"
 out="$(realpath -m "${1:-$root}")"
@@ -64,18 +64,18 @@ export EXTRA_QT_MODULES="svg;waylandcompositor"
 export EXTRA_QT_PLUGINS="svg;wayland-shell-integration;wayland-decoration-client;wayland-graphics-integration-client"
 export EXTRA_PLATFORM_PLUGINS="libqwayland-egl.so;libqwayland-generic.so"
 export QMAKE="${QMAKE:-$(command -v qmake6 || echo "$qtbin/qmake")}"
-export LDAI_OUTPUT="Cherry-$version-x86_64.AppImage" OUTPUT="Cherry-$version-x86_64.AppImage"
+export LDAI_OUTPUT="SweetCandy-$version-x86_64.AppImage" OUTPUT="SweetCandy-$version-x86_64.AppImage"
 export LINUXDEPLOY_OUTPUT_VERSION="$version"
 cd "$out"
 "$tools/linuxdeploy-x86_64.AppImage" --appdir "$appdir" \
   --executable "$appdir/usr/bin/bunnymix" --executable "$appdir/usr/bin/bunnymix-engine" \
-  --desktop-file "$appdir/usr/share/applications/cherry.desktop" \
-  --icon-file "$appdir/usr/share/icons/hicolor/256x256/apps/cherry.png" \
+  --desktop-file "$appdir/usr/share/applications/sweetcandy.desktop" \
+  --icon-file "$appdir/usr/share/icons/hicolor/256x256/apps/sweetcandy.png" \
   --exclude-library 'libpipewire-0.3.so*' \
   --plugin qt
 # The AppImage's own icon (.DirIcon) must be a PNG.
-rm -f "${appdir:?}/cherry.svg"
-cp "$appdir/usr/share/icons/hicolor/256x256/apps/cherry.png" "$appdir/cherry.png"
-ln -sf cherry.png "$appdir/.DirIcon"
+rm -f "${appdir:?}/sweetcandy.svg"
+cp "$appdir/usr/share/icons/hicolor/256x256/apps/sweetcandy.png" "$appdir/sweetcandy.png"
+ln -sf sweetcandy.png "$appdir/.DirIcon"
 "$tools/linuxdeploy-x86_64.AppImage" --appdir "$appdir" --output appimage
-echo "Built $out/Cherry-$version-x86_64.AppImage"
+echo "Built $out/SweetCandy-$version-x86_64.AppImage"

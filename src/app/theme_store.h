@@ -1,18 +1,18 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Cherry's look: every design token (colours, type, shape, layout, effects,
+// SweetCandy's look: every design token (colours, type, shape, layout, effects,
 // background) in one validated set, with a live preview and saved themes.
 //
-// There are two copies of the look. The applied one is what Cherry starts
+// There are two copies of the look. The applied one is what SweetCandy starts
 // with (look.json). The draft is what the window shows: every control in the
 // Customization pages changes the draft at once, and nothing is written until
 // Apply. Undo and redo step through the draft's history; Reset goes back to
-// the applied look; Restore Defaults loads Cherry Blush into the draft.
+// the applied look; Restore Defaults loads Candy Pink into the draft.
 //
 // QML reads the draft through `tokens`, a property map with one property per
 // token, so a change to one colour only re-evaluates the bindings that use
 // that colour. Theme.qml maps the tokens onto the names the pages use.
 //
-// Themes are JSON files ("format": "cherry-theme", "version": 1) in
+// Themes are JSON files ("format": "sweetcandy-theme", "version": 1) in
 // ~/.config/bunnymix/themes. Built-in themes cannot be changed. Imported
 // files, fonts and pictures are checked before anything uses them; a bad
 // value falls back to the default for that token and is reported.
@@ -88,7 +88,7 @@ class ThemeStore : public QObject {
   Q_INVOKABLE void undo();
   Q_INVOKABLE void redo();
   Q_INVOKABLE void reset();             // back to the applied look
-  Q_INVOKABLE void restoreDefaults();   // Cherry Blush, as shipped
+  Q_INVOKABLE void restoreDefaults();   // Candy Pink, as shipped
   Q_INVOKABLE bool apply();             // the draft becomes the applied look (look.json)
   Q_INVOKABLE QVariantMap spec(const QString& key) const;   // {kind, min, max, options, def, link, group}
   Q_INVOKABLE QVariant value(const QString& key) const;     // effective value (automatic resolved)
@@ -134,7 +134,7 @@ class ThemeStore : public QObject {
   static QString lookPath();
   /// Checks a theme document and returns the full set of token values
   /// (defaults for missing or bad ones). Problems are listed in `problems`;
-  /// `ok` is false when the document is not a Cherry theme at all.
+  /// `ok` is false when the document is not a SweetCandy theme at all.
   static QVariantMap validate(const QJsonObject& doc, QStringList* problems, bool* ok);
   static QJsonObject toDocument(const QVariantMap& look, const QString& name);
   static QVariantMap defaults();
@@ -186,7 +186,7 @@ class ThemeStore : public QObject {
   QQmlPropertyMap* tokens_ = nullptr;
   QVariantMap draft_, applied_, committed_;
   QString base_, appliedBase_, committedBase_;
-  QString lightTheme_ = QStringLiteral("cherry-blush"), darkTheme_ = QStringLiteral("cherry-dark");
+  QString lightTheme_ = QStringLiteral("candy-pink"), darkTheme_ = QStringLiteral("licorice");
   QVector<Step> undo_, redo_;
   QVector<Theme> themes_;
   QStringList families_;

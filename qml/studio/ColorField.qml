@@ -163,7 +163,7 @@ Rectangle {
                 IconButton {
                     visible: cf.spec.link.length === 0
                     text: "Default"
-                    tip: "Cherry Blush's colour"
+                    tip: "Candy Pink's colour"
                     onClicked: { Studio.setNow(cf.key, cf.spec.def); pop.load() }
                 }
                 IconButton { text: "Done"; primary: true; onClicked: pop.close() }

@@ -53,12 +53,12 @@ Rectangle {
             radius: Theme.r(14); color: Theme.panel; border.color: Theme.line
             SoftShadow { radius: parent.radius; lift: 6; strength: 2.2 }
         }
-        // the first rows: "same as body" (for other roles) and Cherry's own font
+        // the first rows: "same as body" (for other roles) and SweetCandy's own font
         readonly property var model: {
             const q = search.text.trim().toLowerCase()
             const out = []
             if (ff.linked && !q.length) out.push({ name: "", label: "Same as body text" })
-            if (!q.length) out.push({ name: "Rubik", label: "Rubik · Cherry's font" })
+            if (!q.length) out.push({ name: "Rubik", label: "Rubik · SweetCandy's font" })
             for (const f of Studio.fontFamilies)
                 if (!q.length || f.toLowerCase().indexOf(q) >= 0) out.push({ name: f, label: f })
             return out

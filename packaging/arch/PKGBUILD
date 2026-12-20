@@ -1,15 +1,15 @@
-# Maintainer: Ruby <rubythedoll>
-# Cherry — PipeWire mixer & voice studio for Arch Linux / CachyOS.
+# Maintainer: gliterykitten
+# SweetCandy — PipeWire mixer & voice studio for Arch Linux / CachyOS.
 #
 # Build from a source tarball next to this file:
 #   ./build-package.sh          (makes the tarball from the repo, then runs makepkg -si)
 
 pkgname=bunnymix
-pkgver=1.2.1
+pkgver=1.3.0
 pkgrel=1
-pkgdesc="Cherry: a PipeWire mixer and voice studio with noise reduction, EQ and virtual microphones"
+pkgdesc="SweetCandy: a PipeWire mixer and voice studio with noise reduction, EQ and virtual microphones"
 arch=('x86_64' 'aarch64')
-url="https://rubythedoll.netlify.app/"
+url="https://github.com/gliterykitten/cherry-mix"
 license=('GPL-3.0-or-later')
 depends=('pipewire' 'rnnoise' 'qt6-base' 'qt6-declarative' 'qt6-svg' 'gcc-libs' 'glibc')
 makedepends=('cmake' 'ninja' 'nlohmann-json' 'pkgconf')

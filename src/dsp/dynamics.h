@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Cherry — dynamics processors.
+// SweetCandy — dynamics processors.
 //
 // Gate, downward expander, compressor, look-ahead limiter, de-esser and
 // automatic gain control. All stages are stereo-linked (one gain for both

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Cherry — lock-free meter/telemetry block shared by the audio thread
+// SweetCandy — lock-free meter/telemetry block shared by the audio thread
 // (writer) and the UI (reader).
 //
 // Peaks are "max since last read": the audio thread raises them, the UI takes

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Cherry — application entry point.
+// SweetCandy — application entry point.
 #include <QCommandLineParser>
 #include <QFontDatabase>
 #include <QGuiApplication>
@@ -61,7 +61,7 @@ class ExposureWatch : public QObject {
 }  // namespace
 
 namespace {
-/// "auto" is Qt's software renderer. Cherry's window is flat 2D, and the
+/// "auto" is Qt's software renderer. SweetCandy's window is flat 2D, and the
 /// software renderer only repaints what changed (see docs/ARCHITECTURE.md).
 /// It also works the same on every machine: Qt's OpenGL path left some
 /// setups (GPU drivers on Wayland) with a blank white window. "gpu" stays
@@ -103,10 +103,10 @@ QString earlyRenderer(int argc, char** argv) {
   return pickRenderer(wanted);
 }
 
-/// With the software renderer Cherry never draws with OpenGL, but Qt's Wayland
+/// With the software renderer SweetCandy never draws with OpenGL, but Qt's Wayland
 /// and X11 plugins still open EGL/GLX at startup, which loads the GPU driver
 /// (Mesa, and with it LLVM): tens of MB that are never used. Skip that.
-/// BM_NO_GL marks variables we set ourselves, so "Restart Cherry" after
+/// BM_NO_GL marks variables we set ourselves, so "Restart SweetCandy" after
 /// switching to GPU drops them again; a value the user set is left alone.
 void skipGlWhenSoftware(const QString& rend) {
   const bool ours = !qEnvironmentVariableIsEmpty("BM_NO_GL");
@@ -146,16 +146,16 @@ const char* uiScaleFor(const std::string& size) {
 }  // namespace
 
 int main(int argc, char** argv) {
-  // At most two malloc arenas: Cherry's GUI threads allocate little, and the
+  // At most two malloc arenas: SweetCandy's GUI threads allocate little, and the
   // default (8 per core) keeps freed memory spread over many arenas. The audio
   // thread does not allocate, so this costs nothing there.
   mallopt(M_ARENA_MAX, 2);
-  // X11 window class "cherry" (as StartupWMClass in cherry.desktop), whatever the
-  // binary is called: bunnymix, the cherry link, or AppRun inside the AppImage.
-  if (qEnvironmentVariableIsEmpty("RESOURCE_NAME")) qputenv("RESOURCE_NAME", "cherry");
+  // X11 window class "sweetcandy" (as StartupWMClass in sweetcandy.desktop), whatever the
+  // binary is called: bunnymix, the sweetcandy link, or AppRun inside the AppImage.
+  if (qEnvironmentVariableIsEmpty("RESOURCE_NAME")) qputenv("RESOURCE_NAME", "sweetcandy");
   // Interface size: scale the whole UI (text, controls and spacing together, so
   // nothing gets clipped). A QT_SCALE_FACTOR set by the user wins; one we set
-  // ourselves (BM_UI_SCALE marks it, e.g. inherited across "Restart Cherry")
+  // ourselves (BM_UI_SCALE marks it, e.g. inherited across "Restart SweetCandy")
   // is recomputed from the pref.
   const std::string uiSize = savedUiSize();
   if (qEnvironmentVariableIsEmpty("QT_SCALE_FACTOR") || !qEnvironmentVariableIsEmpty("BM_UI_SCALE")) {
@@ -165,17 +165,17 @@ int main(int argc, char** argv) {
   skipGlWhenSoftware(earlyRenderer(argc, argv));
   previousHandler = qInstallMessageHandler(quietHandler);
   QGuiApplication app(argc, argv);
-  // The app is called Cherry; "bunnymix" stays as the internal name (binary,
+  // The app is called SweetCandy; "bunnymix" stays as the internal name (binary,
   // config folder, PipeWire node names), so existing setups keep working.
-  QGuiApplication::setApplicationName("Cherry");
-  QGuiApplication::setApplicationDisplayName("Cherry");
+  QGuiApplication::setApplicationName("SweetCandy");
+  QGuiApplication::setApplicationDisplayName("SweetCandy");
   QGuiApplication::setOrganizationName("bunnymix");
-  QGuiApplication::setDesktopFileName("cherry");    // Wayland app id: matches cherry.desktop
+  QGuiApplication::setDesktopFileName("sweetcandy");    // Wayland app id: matches sweetcandy.desktop
   QGuiApplication::setApplicationVersion(BM_VERSION);
-  QGuiApplication::setWindowIcon(QIcon(":/assets/icons/cherry.svg"));
+  QGuiApplication::setWindowIcon(QIcon(":/assets/icons/sweetcandy.svg"));
 
   QCommandLineParser cli;
-  cli.setApplicationDescription("Cherry — PipeWire mixer & voice studio");
+  cli.setApplicationDescription("SweetCandy — PipeWire mixer & voice studio");
   cli.addHelpOption();
   cli.addVersionOption();
   QCommandLineOption shot("screenshot", "Render the window to FILE after a delay and quit (docs/tests).", "file");
@@ -193,17 +193,18 @@ int main(int argc, char** argv) {
                               "Renderer: auto | gpu | software (default: the Performance setting, or $BM_RENDERER).",
                               "name");
   QCommandLineOption menuEntry("install-menu-entry",
-                               "Add Cherry to the app menu (for the AppImage: the entry starts this file) and quit.");
+                               "Add SweetCandy to the app menu (for the AppImage: the entry starts this file) and quit.");
   cli.addOptions({shot, delay, size, page, select, settingsPage, minimized, renderer, menuEntry});
   cli.process(app);
 
+  Controller::migrateMenuEntry();
   if (cli.isSet(menuEntry)) {
     QString err;
     if (!Controller::writeMenuEntry(&err)) {
-      std::fprintf(stderr, "cherry: could not write %s\n", qPrintable(err));
+      std::fprintf(stderr, "sweetcandy: could not write %s\n", qPrintable(err));
       return 1;
     }
-    std::printf("Cherry is in the app menu: %s\n", qPrintable(Controller::menuEntryPath()));
+    std::printf("SweetCandy is in the app menu: %s\n", qPrintable(Controller::menuEntryPath()));
     return 0;
   }
   // An AppImage moved since it added itself to the menu: point the entry at it again.
@@ -212,7 +213,7 @@ int main(int argc, char** argv) {
     if (f.open(QIODevice::ReadOnly)) {
       const QString text = QString::fromUtf8(f.readAll());
       f.close();
-      if (text.contains(QStringLiteral("X-Cherry-Generated=true")) &&
+      if (text.contains(QStringLiteral("X-SweetCandy-Generated=true")) &&
           !text.contains(QStringLiteral("Exec=") + qEnvironmentVariable("APPIMAGE")))
         Controller::writeMenuEntry();
     }
@@ -237,10 +238,11 @@ int main(int argc, char** argv) {
     }
   }
   qunsetenv("BM_WAIT_FOR_LOCK");
-  // Cherry is already running (maybe hidden in the tray): show that window.
+  // SweetCandy is already running (maybe hidden in the tray): show that window.
   if (another && !cli.isSet(shot) && Tray::activateRunningInstance()) return 0;
 
   Controller controller(another);
+  controller.migrateAutostart();
   if (cli.isSet(select)) controller.setSelectedStrip(cli.value(select).toInt() - 1);
 
   // Renderer: --renderer, else $BM_RENDERER, else the Performance setting.
@@ -251,10 +253,10 @@ int main(int argc, char** argv) {
   if (rend == QLatin1String("software")) QQuickWindow::setGraphicsApi(QSGRendererInterface::Software);
   controller.setRenderer(rend, controller.pref(QStringLiteral("renderer")).toString());
   controller.setUiSizeAtStart(QString::fromStdString(uiSize));
-  qInfo("cherry: renderer %s", qPrintable(rend));
+  qInfo("sweetcandy: renderer %s", qPrintable(rend));
 
   // Start page: --page (or --settings-page), else General > Open on.
-  // "last" is the page that was open when Cherry was closed.
+  // "last" is the page that was open when SweetCandy was closed.
   QString start = cli.isSet(page) ? cli.value(page) : cli.value(settingsPage);
   if (start.isEmpty()) start = controller.pref(QStringLiteral("startPage")).toString();
   if (start == QLatin1String("last")) start = controller.pref(QStringLiteral("settingsPage")).toString();
@@ -272,7 +274,7 @@ int main(int argc, char** argv) {
   engine.rootContext()->setContextProperty("startPage", start);
   engine.rootContext()->setContextProperty("keepGeometry", keepGeometry);
   // Closing the window hides it; the audio keeps running. Quit from the tray
-  // or with Ctrl+Q. (Not for screenshots, nor when another Cherry owns the
+  // or with Ctrl+Q. (Not for screenshots, nor when another SweetCandy owns the
   // engine: then there is nothing to keep running.)
   engine.rootContext()->setContextProperty("hideOnClose", !cli.isSet(shot) && !another);
   engine.rootContext()->setContextProperty("startHidden", cli.isSet(minimized) && !cli.isSet(shot) && !another);

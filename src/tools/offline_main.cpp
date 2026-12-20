@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// bunnymix-offline — run a WAV file through a Cherry voice chain.
+// bunnymix-offline — run a WAV file through a SweetCandy voice chain.
 //
 // Uses exactly the same DSP code as the live engine. Handy for auditioning
 // settings on a recording and for the automated quality tests.

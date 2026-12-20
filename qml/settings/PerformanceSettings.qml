@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Settings > Performance: renderer, meter rate, the live bar, and what
-// Cherry is using right now.
+// SweetCandy is using right now.
 import QtQuick
 import "../controls"
 import ".."
@@ -60,10 +60,10 @@ Page {
             width: parent.width; height: 50; radius: Theme.r(14)
             color: Theme.alpha(Theme.pink, 0.45); border.color: Theme.alpha(Theme.hot, 0.5)
             Text { x: 16; anchors.verticalCenter: parent.verticalCenter; width: parent.width - rb.width - 44; wrapMode: Text.WordWrap
-                   text: "The new renderer is used after Cherry restarts."
+                   text: "The new renderer is used after SweetCandy restarts."
                    color: Theme.text; font.family: Theme.labelFont; font.pixelSize: Theme.fsSmall + 1; font.weight: Theme.wStrong }
             IconButton { id: rb; anchors.right: parent.right; anchors.rightMargin: 10; anchors.verticalCenter: parent.verticalCenter
-                         primary: true; icon: Theme.icon("refresh"); text: "Restart Cherry"; onClicked: bm.restartApp() }
+                         primary: true; icon: Theme.icon("refresh"); text: "Restart SweetCandy"; onClicked: bm.restartApp() }
         }
         SettingRow {
             title: "Meter updates"
@@ -87,7 +87,7 @@ Page {
         title: "Always on"; icon: Theme.icon("heart")
         Text {
             width: parent.width; wrapMode: Text.WordWrap; lineHeight: 1.15
-            text: "Cherry already stops drawing while its windows are hidden or minimised, and goes quiet when nothing on screen changes. None of these settings touch the audio itself: the engine, its buffer and its latency stay the same."
+            text: "SweetCandy already stops drawing while its windows are hidden or minimised, and goes quiet when nothing on screen changes. None of these settings touch the audio itself: the engine, its buffer and its latency stay the same."
             color: Theme.textSoft; font.family: Theme.font; font.weight: Theme.wBody; font.pixelSize: Theme.fs
         }
     }

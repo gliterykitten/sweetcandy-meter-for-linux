@@ -12,7 +12,7 @@ Page {
         subtitle: "AI Denoise removes steady and clattery noise (it adds 30 ms of delay). The gate and expander handle the pauses between words."
         Row {
             spacing: Theme.gap
-            Image { visible: Theme.decorations; source: visible ? "qrc:/assets/deco/cherries.svg" : ""; width: 28; height: 28
+            Image { visible: Theme.decorations; source: visible ? "qrc:/assets/deco/candies.svg" : ""; width: 28; height: 28
                     sourceSize: Qt.size(56, 56); anchors.verticalCenter: parent.verticalCenter; rotation: 10 }
             Text { width: page.innerWidth - 100; wrapMode: Text.WordWrap; anchors.verticalCenter: parent.verticalCenter
                    text: "Tip: switch the live bar at the bottom to “Clean” to see exactly what the noise removal leaves of your microphone."

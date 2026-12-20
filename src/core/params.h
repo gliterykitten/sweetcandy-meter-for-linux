@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Cherry — mixer parameter model (plain data, copyable, RT-readable).
+// SweetCandy — mixer parameter model (plain data, copyable, RT-readable).
 //
 // Layout (how many strips/buses exist) is fixed while the engine runs: it
 // decides the PipeWire ports and virtual devices. Everything else can change

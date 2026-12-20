@@ -20,14 +20,14 @@ Page {
         title: "Startup"; icon: Theme.icon("power")
         SettingRow {
             title: "Launch at login"
-            description: "Starts Cherry in the tray when you log in, so Cherry Microphone and your other virtual devices are always there."
+            description: "Starts SweetCandy in the tray when you log in, so SweetCandy Microphone and your other virtual devices are always there."
             Switch { checked: bm.autostart; onToggled: (v) => bm.autostart = v }
         }
-        SettingRow {   // only for the AppImage: an installed Cherry is in the menu already
+        SettingRow {   // only for the AppImage: an installed SweetCandy is in the menu already
             visible: bm.appImage
             title: "App menu"
-            description: bm.menuEntry ? "Cherry is in your app launcher. Keep the AppImage where it is, or open it once after moving it."
-                                      : "Add Cherry to your app launcher, with its icon, so it opens without a terminal."
+            description: bm.menuEntry ? "SweetCandy is in your app launcher. Keep the AppImage where it is, or open it once after moving it."
+                                      : "Add SweetCandy to your app launcher, with its icon, so it opens without a terminal."
             IconButton { readonly property string testId: "menuEntry"
                          icon: bm.menuEntry ? Theme.icon("trash") : Theme.icon("plus")
                          text: bm.menuEntry ? "Remove" : "Add to app menu"
@@ -35,7 +35,7 @@ Page {
         }
         SettingRow {
             divider: false
-            title: "Open on"; description: "The page Cherry shows when it starts."
+            title: "Open on"; description: "The page SweetCandy shows when it starts."
             Select { width: 200; height: 28; model: page.startPages; value: bm.prefs.startPage
                      onPicked: (n) => bm.setPref("startPage", n) }
         }

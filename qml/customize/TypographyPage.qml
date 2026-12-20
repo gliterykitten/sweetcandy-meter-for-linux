@@ -22,7 +22,7 @@ Page {
 
             Card {
                 width: mainCol.width
-                title: "Body text"; subtitle: "Most of what you read in Cherry"; icon: Theme.icon("type")
+                title: "Body text"; subtitle: "Most of what you read in SweetCandy"; icon: Theme.icon("type")
                 SettingRow { title: "Font"; FontField { key: "bodyFamily" } }
                 TokenSlider { key: "bodySize"; title: "Size"; unit: " px"; description: "Headings grow with it." }
                 TokenChoice { key: "bodyWeight"; title: "Weight"; labels: page.weights; divider: false
@@ -53,11 +53,11 @@ Page {
             Card {
                 width: mainCol.width
                 title: "Your fonts"; icon: Theme.icon("plus")
-                subtitle: "Fonts installed on your computer are already in the lists. Add a .ttf or .otf file to use it only in Cherry."
+                subtitle: "Fonts installed on your computer are already in the lists. Add a .ttf or .otf file to use it only in SweetCandy."
                 SettingRow {
                     divider: Studio.importedFonts.length > 0
                     title: "Add a font"
-                    description: "Cherry keeps its own copy, so the file can move afterwards."
+                    description: "SweetCandy keeps its own copy, so the file can move afterwards."
                     FilePick {
                         purpose: "font"; testId: "font-add"
                         text: "Add font…"; icon: Theme.icon("plus")

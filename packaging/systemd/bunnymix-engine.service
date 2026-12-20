@@ -1,5 +1,5 @@
 [Unit]
-Description=Cherry audio engine (headless)
+Description=SweetCandy audio engine (headless)
 Documentation=file:///usr/share/doc/bunnymix/README.md
 After=pipewire.service wireplumber.service
 Requires=pipewire.service
