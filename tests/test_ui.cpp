@@ -2,7 +2,7 @@
 // The real window, without a screen or an audio engine: every page in light
 // and dark, odd sizes, and every option of the look. Nothing may be cut off or
 // overlap, every option has to show, and nothing may stay behind when it is
-// set back. Parts run side by side: test_ui pages | sizes | looks1..3 [folder for pictures]
+// set back. Parts run side by side: test_ui pages | sizes | scaled | looks1..3 [folder for pictures]
 #include <QDir>
 #include <QFontDatabase>
 #include <QGuiApplication>
@@ -252,6 +252,41 @@ static void looks(Ui& ui, int share, const QString& tmp) {
   ui.settle(300); ui.shot("after a hundred changes"); ui.inspect();
 }
 
+// At 125 % see-through boxes must stay one flat colour: the selected row of the
+// sidebar, on every page (so at every fraction of a pixel), looked at near its right end.
+static void scaled(Ui& ui) {
+  const double d = ui.win->effectiveDevicePixelRatio();
+  expect(d == 1.25, "the window isn't at 125 %");
+  int seen = 0;
+  for (const int radius : {7, 12, 16, 20, 24}) {
+    ui.look.loadTheme("licorice");
+    ui.look.setMany({{"radius", radius}, {"motion", "off"}});
+    for (const auto& p : kPages) {
+      ui.go(p);
+      const QImage img = ui.shot(QString("125 % radius %1 %2").arg(radius).arg(p));
+      ui.inspect();
+      QQuickItem* row = nullptr;
+      QList<QQuickItem*> todo{ui.win->contentItem()};
+      while (!row && !todo.isEmpty()) {
+        auto* i = todo.takeFirst();
+        if (!i->isVisible()) continue;
+        if (i->property("categoryId").toString() == p) row = i;
+        todo += i->childItems();
+      }
+      if (!row) continue;                                    // About has its own row
+      const QRectF r = row->mapRectToScene(QRectF(row->width() - 30, 3, 26, row->height() - 6));
+      if (r.bottom() > ui.win->height() - 60) continue;      // scrolled out of sight
+      const QRect px(qCeil(r.x() * d), qCeil(r.y() * d), int(r.width() * d), int(r.height() * d));
+      const QColor flat = img.pixelColor(px.left(), px.center().y() + 4);
+      int lines = 0;
+      for (int y = px.top(); y < px.bottom(); ++y) for (int x = px.left(); x < px.right(); ++x) lines += img.pixelColor(x, y).lightness() > flat.lightness() + 12;
+      expect(!lines, QString("%1 pixels of lines in the selected row").arg(lines));
+      ++seen;
+    }
+  }
+  expect(seen > 50, QString("only %1 selected rows looked at").arg(seen));
+}
+
 static void frames() {
   for (const char* kind : {"none", "line", "double", "stitched", "pearls", "lace", "ribbon", "glow"})
     for (const QSize size : {QSize(3, 3), QSize(30, 20), QSize(400, 120)}) {
@@ -275,7 +310,7 @@ static void frames() {
 int main(int argc, char** argv) {
   QTemporaryDir home;
   for (const char* v : {"XDG_CONFIG_HOME", "XDG_DATA_HOME", "XDG_CACHE_HOME"}) qputenv(v, home.path().toUtf8() + "/" + QByteArray(v).mid(4, 4));
-  qputenv("QT_SCALE_FACTOR", "1");
+  qputenv("QT_SCALE_FACTOR", argc > 1 && !qstrcmp(argv[1], "scaled") ? "1.25" : "1");
   QQuickWindow::setGraphicsApi(QSGRendererInterface::Software);
   QGuiApplication app(argc, argv);
   QCoreApplication::setApplicationName(QStringLiteral("bunnymix"));
@@ -291,8 +326,9 @@ int main(int argc, char** argv) {
     ui.settle(300);
     if (part == "pages") { frames(); pages(ui); }
     else if (part == "sizes") sizes(ui);
+    else if (part == "scaled") scaled(ui);
     else if (part.startsWith("looks")) looks(ui, part.right(1).toInt() - 1, home.path());
-    else { printf("test_ui pages | sizes | looks1 | looks2 | looks3\n"); return 2; }
+    else { printf("test_ui pages | sizes | scaled | looks1 | looks2 | looks3\n"); return 2; }
   }
   printf("%s: %d failure(s)\n", qPrintable(part), failures);
   return failures ? 1 : 0;

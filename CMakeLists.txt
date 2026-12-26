@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 cmake_minimum_required(VERSION 3.21)
-project(bunnymix VERSION 1.4.0 LANGUAGES C CXX)
+project(bunnymix VERSION 1.4.1 LANGUAGES C CXX)
 # Shown in the app next to the version number; empty for a stable release.
 set(BM_RELEASE_LABEL "" CACHE STRING "Pre-release label shown after the version (empty for a stable release)")
 if(BM_RELEASE_LABEL)
@@ -153,7 +153,7 @@ if(BM_BUILD_TESTS)
     target_include_directories(test_ui PRIVATE src)
     target_link_libraries(test_ui PRIVATE bm_engine Qt6::Core Qt6::Gui Qt6::Qml Qt6::Quick Qt6::DBus Qt6::Test)
     target_compile_definitions(test_ui PRIVATE BM_VERSION="${BM_DISPLAY_VERSION}")
-    foreach(part pages sizes looks1 looks2 looks3)
+    foreach(part pages sizes scaled looks1 looks2 looks3)
       add_test(NAME ui-${part} COMMAND test_ui ${part})
       set_tests_properties(ui-${part} PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
     endforeach()

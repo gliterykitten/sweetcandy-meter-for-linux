@@ -2,6 +2,10 @@
 
 New versions of SweetCandy are listed here. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.4.1] - 2026-12-26
+
+- Rounded corners are clean at every interface size: no thin lines or notches in see-through boxes.
+
 ## [1.4.0] - 2026-12-26
 
 - **Six more themes.** Strawberry Milk, Cotton Candy, Sakura and Ballet Ribbon, and two dark ones, Midnight Berry and Cherry Cola.

@@ -15,7 +15,7 @@ Item {
     readonly property real k: strength * Theme.shadowStrength
     Rectangle {
         anchors.fill: parent; anchors.margins: -1; anchors.topMargin: sh.lift - 1; anchors.bottomMargin: -sh.lift - 2
-        radius: sh.radius + 2
+        radius: Theme.clean(sh.radius + 2)
         color: Theme.alpha(Theme.shadow, 0.035 * sh.k)
     }
     Rectangle {

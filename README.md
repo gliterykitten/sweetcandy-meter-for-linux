@@ -66,22 +66,22 @@ All you need is a Linux desktop with **PipeWire**. If you're on Arch, CachyOS, F
 
 ### The easy way: AppImage (works on any distro)
 
-**1. Download** [`SweetCandy-1.4.0-x86_64.AppImage`](https://github.com/gliterykitten/cherry-mix/raw/download/SweetCandy-1.4.0-x86_64.AppImage) (also on the [Releases](https://github.com/gliterykitten/cherry-mix/releases) page), or in a terminal:
+**1. Download** [`SweetCandy-1.4.1-x86_64.AppImage`](https://github.com/gliterykitten/cherry-mix/raw/download/SweetCandy-1.4.1-x86_64.AppImage) (also on the [Releases](https://github.com/gliterykitten/cherry-mix/releases) page), or in a terminal:
 
 ```bash
-curl -LO https://github.com/gliterykitten/cherry-mix/raw/download/SweetCandy-1.4.0-x86_64.AppImage
+curl -LO https://github.com/gliterykitten/cherry-mix/raw/download/SweetCandy-1.4.1-x86_64.AppImage
 ```
 
 **2. Make it executable:**
 
 ```bash
-chmod +x SweetCandy-1.4.0-x86_64.AppImage
+chmod +x SweetCandy-1.4.1-x86_64.AppImage
 ```
 
 **3. Add it to your app menu and start it:**
 
 ```bash
-./SweetCandy-1.4.0-x86_64.AppImage --install-menu-entry
+./SweetCandy-1.4.1-x86_64.AppImage --install-menu-entry
 ```
 
 That's it. SweetCandy is now in your app launcher like any other app. You can add or remove the menu entry later from inside SweetCandy too (**General → General → App menu**). If you ever move the AppImage somewhere else, just open it once from its new spot and the menu entry will follow.
@@ -194,7 +194,7 @@ windowrulev2 = opacity 0.98 0.96, class:^(sweetcandy)$ # optional: with blur beh
 
 Closing SweetCandy's window (the close button, or Super+Q on Hyprland) only hides it: your mic processing and virtual devices keep running. To bring it back, click the candy in your tray, or just open SweetCandy again from the app menu. To really quit, use **Quit SweetCandy** in the tray menu or press **Ctrl+Q** in the window.
 
-The tray icon shows up in any bar with a system tray: waybar's `tray` module, KDE Plasma, or GNOME with the AppIndicator extension. **Start with System** (in the tray menu, or **General → General → Launch at login**) starts SweetCandy hidden in the tray when you log in. It uses the standard autostart folder (`~/.config/autostart`), which KDE, GNOME and Hyprland with uwsm read. If SweetCandy doesn't start at login on Hyprland, add it to your Hyprland config's startup commands (`exec-once`), with `--minimized` after the program, for example `sweetcandy --minimized` or `~/SweetCandy-1.4.0-x86_64.AppImage --minimized`.
+The tray icon shows up in any bar with a system tray: waybar's `tray` module, KDE Plasma, or GNOME with the AppIndicator extension. **Start with System** (in the tray menu, or **General → General → Launch at login**) starts SweetCandy hidden in the tray when you log in. It uses the standard autostart folder (`~/.config/autostart`), which KDE, GNOME and Hyprland with uwsm read. If SweetCandy doesn't start at login on Hyprland, add it to your Hyprland config's startup commands (`exec-once`), with `--minimized` after the program, for example `sweetcandy --minimized` or `~/SweetCandy-1.4.1-x86_64.AppImage --minimized`.
 
 ### Run it without the window
 

@@ -314,6 +314,7 @@ Window {
     Item {
         id: root
         anchors.fill: parent
+        Binding { target: Theme; property: "scale"; value: root.Screen.devicePixelRatio }
         Background { objectName: "probe"; readonly property int ms: Theme.normal; anchors.fill: parent }
 
         // ============================== sidebar: a tree of the four groups

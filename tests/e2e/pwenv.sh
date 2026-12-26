@@ -45,6 +45,8 @@ pwenv_start() {
     # Never start a second session manager in the same private session (two
     # WirePlumbers fight over every device and link).
     if ! { [ -f "$BM_PWENV_DIR/wireplumber.pid" ] && kill -0 "$(cat "$BM_PWENV_DIR/wireplumber.pid")" 2>/dev/null; }; then
+      # forget the default devices and where apps played in an earlier run
+      rm -f "${BM_PWENV_DIR:?}"/home/.local/state/wireplumber/{restore-stream,default-nodes}
       wireplumber > "$BM_PWENV_DIR/wireplumber.log" 2>&1 &
       echo $! >> "$BM_PWENV_DIR/pids"
       echo $! > "$BM_PWENV_DIR/wireplumber.pid"

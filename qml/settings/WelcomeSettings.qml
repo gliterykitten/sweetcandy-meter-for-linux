@@ -11,7 +11,7 @@ Page {
 
     Rectangle {   // banner
         width: page.innerWidth; height: 150
-        radius: Theme.radius + 4
+        radius: Theme.clean(Theme.radius + 4)
         gradient: Gradient {
             orientation: Gradient.Horizontal
             GradientStop { position: 0; color: Theme.baby }

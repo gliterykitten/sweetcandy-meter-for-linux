@@ -102,9 +102,24 @@ QtObject {
     readonly property int fsMicro: Math.max(9, t.labelSize - 1)       // the smallest labels
 
     // ---- shape & spacing
-    readonly property int radius: t.radius
+    // A corner that isn't a whole number of screen pixels makes the software renderer
+    // draw the pieces of a box unevenly: a notch in its edge, or lines across a
+    // see-through box. Those corners take the nearest size that is even. "most" is how
+    // far off a pixel a corner may be: the cards keep more of the sizes of their slider.
+    property real scale: 1             // screen pixels per pixel, set by the window
+    function clean(n, most) {
+        const even = (v) => v >= 0 && v * scale % 1 < (most || 0.2)
+        const whole = Math.floor(n)
+        if (even(whole)) return n
+        for (let k = 1; k < 4; ++k) {
+            if (even(whole + k)) return whole + k
+            if (even(whole - k)) return whole - k
+        }
+        return n
+    }
+    readonly property int radius: clean(t.radius, 0.49)
     readonly property int radiusSmall: r(8)
-    function r(n) { return n * radius / 12 }      // a corner drawn as n px in the default look
+    function r(n) { return clean(n * t.radius / 12) }      // a corner drawn as n px in the default look
     readonly property int border: t.border
     // text on a coloured fill: whichever of the two inks reads better on it
     function inkOn(c) { return Studio.contrast(String(onAccent), String(c)) >= Studio.contrast(String(text), String(c)) ? onAccent : text }

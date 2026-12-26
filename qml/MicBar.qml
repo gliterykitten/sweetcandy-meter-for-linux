@@ -41,7 +41,7 @@ Rectangle {
 
     readonly property int reach: Theme.framePad(false)
     height: Theme.micBarHeight + 2 * reach
-    radius: Theme.radius + 2
+    radius: Theme.clean(Theme.radius + 2)
     color: Theme.panel
     border.color: bar.state === "live" ? Theme.alpha(Theme.hot, 0.55) : Theme.lineSoft
     Behavior on border.color { ColorAnimation { duration: Theme.normal } }
