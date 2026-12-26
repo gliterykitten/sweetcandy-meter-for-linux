@@ -2,14 +2,14 @@ Dress up your mixer: ten themes, frames for your cards, sweet patterns behind th
 
 ## Install
 
-Download **SweetCandy-1.4.0-x86_64.AppImage** below, then:
+Download **SweetCandy-1.4.1-x86_64.AppImage** below, then:
 
 ```bash
-chmod +x SweetCandy-1.4.0-x86_64.AppImage
+chmod +x SweetCandy-1.4.1-x86_64.AppImage
 ```
 
 ```bash
-./SweetCandy-1.4.0-x86_64.AppImage --install-menu-entry
+./SweetCandy-1.4.1-x86_64.AppImage --install-menu-entry
 ```
 
 Already have SweetCandy? Quit it from the tray first, delete the old AppImage and run the two lines above. Your settings, profiles and themes stay.
