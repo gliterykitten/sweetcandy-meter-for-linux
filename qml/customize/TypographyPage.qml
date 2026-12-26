@@ -21,6 +21,7 @@ Page {
             spacing: Theme.gap
 
             Card {
+                main: true
                 width: mainCol.width
                 title: "Body text"; subtitle: "Most of what you read in SweetCandy"; icon: Theme.icon("type")
                 SettingRow { title: "Font"; FontField { key: "bodyFamily" } }

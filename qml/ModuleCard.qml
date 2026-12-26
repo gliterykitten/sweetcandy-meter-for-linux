@@ -92,12 +92,15 @@ Rectangle {
     radius: Theme.radius
     color: on ? Theme.panel : Theme.alpha(Theme.panelHi, 0.6)
     border.color: on ? Theme.alpha(accent, 0.55) : Theme.lineSoft
+    border.width: Theme.ornate(false) ? 0 : 1
+    readonly property int pad: 10 + Theme.framePad(false)
+    Frame { fill: mc.color }
     Behavior on color { ColorAnimation { duration: Theme.normal } }
     Behavior on border.color { ColorAnimation { duration: Theme.normal } }
 
     Column {
         anchors.fill: parent
-        anchors.margins: 10
+        anchors.margins: mc.pad
         spacing: 8
         Item {
             width: parent.width; height: 20
@@ -210,8 +213,8 @@ Rectangle {
     Rectangle {
         visible: mc.vizKind.length > 0
         anchors.left: parent.left; anchors.right: parent.right; anchors.bottom: parent.bottom
-        anchors.margins: 10
-        height: Math.max(40, parent.height - 170)
+        anchors.margins: mc.pad
+        height: Math.max(40, parent.height - 150 - 2 * mc.pad)
         radius: Theme.r(10)
         color: Theme.alpha(Theme.well, 0.55)
         Canvas {

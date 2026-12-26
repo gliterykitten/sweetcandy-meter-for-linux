@@ -20,6 +20,7 @@ Page {
     Grid {
         columns: page.n; spacing: Theme.gap; width: page.innerWidth
         Card {
+            main: true
             width: page.colWidth(page.n)
             title: "Microphones & inputs"; subtitle: "Real devices SweetCandy listens to"
             icon: Theme.icon("mic")

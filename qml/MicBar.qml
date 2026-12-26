@@ -39,18 +39,21 @@ Rectangle {
                                        : (state === "muted" || state === "missing" ? Theme.rose
                                        : (state === "quiet" ? Theme.lilac : Theme.textFaint))
 
-    height: Theme.micBarHeight
+    readonly property int reach: Theme.framePad(false)
+    height: Theme.micBarHeight + 2 * reach
     radius: Theme.radius + 2
     color: Theme.panel
     border.color: bar.state === "live" ? Theme.alpha(Theme.hot, 0.55) : Theme.lineSoft
     Behavior on border.color { ColorAnimation { duration: Theme.normal } }
+    border.width: Theme.ornate(false) ? 0 : 1
     SoftShadow { radius: bar.radius; lift: 2; strength: 1.0 }
+    Frame { radius: bar.radius }
 
     // ---- mic button (mute toggle) + status
     Rectangle {
         id: micBtn
         width: 40; height: 40; radius: 20
-        anchors.left: parent.left; anchors.leftMargin: 14; anchors.verticalCenter: parent.verticalCenter
+        anchors.left: parent.left; anchors.leftMargin: 14 + bar.reach; anchors.verticalCenter: parent.verticalCenter
         color: bar.s.mute ? Theme.alpha(Theme.rose, 0.14) : (bar.state === "live" ? Theme.pink : Theme.baby)
         border.color: bar.s.mute ? Theme.alpha(Theme.rose, 0.6) : Theme.alpha(Theme.hot, micMa.containsMouse ? 0.9 : 0.4)
         Behavior on color { ColorAnimation { duration: Theme.normal } }
@@ -66,7 +69,7 @@ Rectangle {
             anchors.right: parent.right; anchors.bottom: parent.bottom; anchors.margins: -1
             color: bar.stateColor
             border.color: Theme.panel; border.width: 2
-            Behavior on color { ColorAnimation { duration: 90 } }
+            Behavior on color { ColorAnimation { duration: Theme.fast } }
         }
         MouseArea { id: micMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
                     enabled: bm.micAvailable
@@ -95,7 +98,7 @@ Rectangle {
         id: well
         anchors.left: info.right; anchors.leftMargin: 12
         anchors.right: meterCol.left; anchors.rightMargin: 16
-        anchors.top: parent.top; anchors.bottom: parent.bottom; anchors.margins: 10
+        anchors.top: parent.top; anchors.bottom: parent.bottom; anchors.margins: 10 + bar.reach
         radius: Theme.r(9)
         color: Theme.alpha(Theme.baby, 0.45)
         MicVisualizer {
@@ -114,7 +117,7 @@ Rectangle {
     Column {
         id: meterCol
         width: Math.max(236, segRow.implicitWidth)
-        anchors.right: parent.right; anchors.rightMargin: 14; anchors.verticalCenter: parent.verticalCenter
+        anchors.right: parent.right; anchors.rightMargin: 14 + bar.reach; anchors.verticalCenter: parent.verticalCenter
         spacing: 5
         Item {
             width: parent.width; height: 13

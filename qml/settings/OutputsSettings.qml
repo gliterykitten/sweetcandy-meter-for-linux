@@ -59,6 +59,7 @@ Page {
     }
 
     Card {
+        main: true
         width: page.innerWidth
         title: "Speakers and headsets"; subtitle: "What you listen on"
         icon: Theme.icon("headphones")

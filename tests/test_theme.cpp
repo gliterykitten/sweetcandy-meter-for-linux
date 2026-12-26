@@ -41,7 +41,7 @@ BM_TEST(defaults_are_candy_pink) {
   BM_CHECK(token(s, "sliderFill").value<QColor>() == QColor("#f27fab"), "slider fill follows the accent");
   BM_CHECK(!s.dirty() && !s.canUndo() && !s.canRedo(), "clean start");
   BM_CHECK(s.mode() == "light", "light");
-  BM_CHECK(s.themes().size() == 4, "four built-in themes, got %d", int(s.themes().size()));
+  BM_CHECK(s.themes().size() == 10, "ten built-in themes, got %d", int(s.themes().size()));
 }
 
 BM_TEST(draft_is_not_saved_until_apply) {
@@ -135,6 +135,109 @@ BM_TEST(validate_theme_documents) {
   BM_CHECK(ok && back == look, "document round trip");
 }
 
+BM_TEST(every_builtin_theme_is_readable) {
+  ThemeStore s;
+  s.init();
+  const QStringList frames{"line", "double", "stitched", "pearls", "lace", "ribbon", "glow", "none"};
+  for (const auto& v : s.themes()) {
+    const QVariantMap t = v.toMap();
+    s.loadTheme(t["id"].toString());
+    BM_CHECK(!s.modified(), "%s loads as it is", qPrintable(t["name"].toString()));
+    BM_CHECK(s.issues().isEmpty(), "%s: %s", qPrintable(t["name"].toString()), qPrintable(s.issues().join(" | ")));
+    BM_CHECK(s.mode() == t["base"].toString(), "%s is %s", qPrintable(t["name"].toString()), qPrintable(s.mode()));
+    BM_CHECK(frames.contains(s.themeColors(t["id"].toString())["frame"].toString()), "%s: frame", qPrintable(t["name"].toString()));
+  }
+  s.loadTheme("sakura");
+  BM_CHECK(token(s, "frame").toString() == "lace" && token(s, "frameColor").value<QColor>().isValid(), "Sakura comes with lace");
+  s.loadTheme("candy-pink");
+  BM_CHECK(token(s, "frame").toString() == "line" && token(s, "frameColor").value<QColor>() == token(s, "line").value<QColor>(), "Candy Pink keeps its line");
+}
+
+BM_TEST(every_colour_from_one) {
+  ThemeStore s;
+  s.init();
+  for (const char* c : {"#ff9ec4", "#c0548a", "#a83a65", "#00aa77", "#ffff00", "#000080", "#ffffff", "#000000"})
+    for (bool dark : {false, true}) {
+      s.setNow("sliderFill", "#123456");
+      s.fromColor(QColor(c), dark);
+      BM_CHECK(s.issues().isEmpty(), "%s %s: %s", c, dark ? "dark" : "light", qPrintable(s.issues().join(" | ")));
+      BM_CHECK(s.mode() == (dark ? "dark" : "light"), "%s stays %s", c, dark ? "dark" : "light");
+      BM_CHECK(s.look()["sliderFill"].toString().isEmpty(), "single colours follow again");
+    }
+  const QVariantMap before = s.look();
+  s.fromColor(QColor(), false);
+  BM_CHECK(s.look() == before, "no colour, no change");
+  s.undo();
+  BM_CHECK(s.look() != before, "one undo step");
+  s.restoreDefaults();
+  s.apply();
+}
+
+BM_TEST(frames_patterns_and_older_files) {
+  QStringList problems;
+  bool ok = false;
+  // a theme file from before frames and patterns: everything new gets its default
+  QJsonObject doc = ThemeStore::toDocument(ThemeStore::defaults(), "Old");
+  doc.remove("frame");
+  const QVariantMap look = ThemeStore::validate(doc, &problems, &ok);
+  BM_CHECK(ok && problems.isEmpty() && look == ThemeStore::defaults(), "an older file still loads: %s", qPrintable(problems.join(" | ")));
+  doc["frame"] = QJsonObject{{"frame", "spikes"}, {"frameWidth", 90}, {"windowFrame", true}};
+  const QVariantMap odd = ThemeStore::validate(doc, &problems, &ok);
+  BM_CHECK(odd["frame"] == "line" && odd["frameWidth"].toInt() <= 5 && odd["windowFrame"].toBool(), "an unknown frame falls back to the line");
+  ThemeStore s;
+  s.init();
+  for (const char* f : {"double", "stitched", "pearls", "lace", "ribbon", "glow", "none", "line"}) BM_CHECK(s.setNow("frame", f), "%s", f);
+  BM_CHECK(!s.setNow("frame", "spikes"), "unknown frame");
+  BM_CHECK(s.setNow("bgMode", "pattern"), "pattern background");
+  for (const char* f : {"dots", "gingham", "stripes", "candies", "hearts"}) BM_CHECK(s.setNow("pattern", f), "%s", f);
+  s.restoreDefaults();
+  s.apply();
+}
+
+// Every option, changed, applied, and still there in the next start.
+BM_TEST(every_option_stays) {
+  ThemeStore s;
+  s.init();
+  QVariantMap want;
+  for (const QString& k : ThemeStore::keys()) {
+    const QVariantMap sp = s.spec(k);
+    const QString kind = sp["kind"].toString();
+    if (kind == "c") want[k] = "#7a30d0";
+    else if (kind == "i") want[k] = sp["min"].toInt() == sp["def"].toInt() ? sp["max"].toInt() : sp["min"].toInt();
+    else if (kind == "b") want[k] = !sp["def"].toBool();
+    else if (kind == "f") want[k] = "DejaVu Sans";
+    else if (kind == "p") want[k] = QString(40, 'a') + ".png";
+    else for (const QString& o : sp["options"].toStringList()) if (o != sp["def"].toString()) want[k] = o;
+    BM_CHECK(s.setNow(k, want[k]), "%s", qPrintable(k));
+  }
+  BM_CHECK(s.apply(), "apply");
+  ThemeStore again;
+  again.init();
+  for (auto it = want.begin(); it != want.end(); ++it)
+    BM_CHECK(again.look()[it.key()].toString() == it.value().toString(), "%s after a restart", qPrintable(it.key()));
+  again.restoreDefaults();
+  BM_CHECK(again.apply() && again.look() == ThemeStore::defaults(), "the defaults come back");
+}
+
+BM_TEST(every_palette_is_readable) {
+  ThemeStore s;
+  s.init();
+  const auto check = [&](const QString& what) {
+    const auto need = [&](const char* fg, const char* on, double ratio) {
+      const double c = ThemeStore::contrast(token(s, fg).value<QColor>().name(), token(s, on).value<QColor>().name());
+      BM_CHECK(c >= ratio, "%s: %s on %s is %.2f", qPrintable(what), fg, on, c);
+    };
+    need("text", "panel", 7); need("plum", "bg", 7); need("textDim", "panel", 4.5); need("textSoft", "bg", 4.5); need("textDim", "well", 4.3);
+    need("roseText", "panel", 4.5); need("roseText", "baby", 4.2); need("onAccent", "pink", 4.5); need("rose", "panel", 4.5);
+    need("textFaint", "panel", 3); need("lilacText", "panel", 4.5); need("onStrong", "rose", 4);
+  };
+  for (const auto& t : s.themes()) { s.loadTheme(t.toMap()["id"].toString()); check(t.toMap()["name"].toString()); }
+  for (const char* c : {"#ff9ec4", "#ffe100", "#101010", "#ffffff", "#3050ff", "#a83a65"})
+    for (bool dark : {false, true}) { s.fromColor(QColor(c), dark); check(QString(c) + (dark ? " dark" : " light")); }
+  s.restoreDefaults();
+  s.apply();
+}
+
 BM_TEST(manage_themes) {
   ThemeStore s;
   s.init();
@@ -142,9 +245,9 @@ BM_TEST(manage_themes) {
   const QString id = s.saveTheme("Mint  Night");
   BM_CHECK(id == "my-mint-night" && s.currentTheme() == id && !s.modified(), "saved as %s", qPrintable(id));
   BM_CHECK(QFile::exists(ThemeStore::themesDir() + "/my-mint-night.json"), "file");
-  BM_CHECK(s.themes().size() == 5, "listed");
+  BM_CHECK(s.themes().size() == 11, "listed");
   const QString dup = s.duplicateTheme(id);
-  BM_CHECK(dup == "my-mint-night-copy" && s.themes().size() == 6, "duplicate %s", qPrintable(dup));
+  BM_CHECK(dup == "my-mint-night-copy" && s.themes().size() == 12, "duplicate %s", qPrintable(dup));
   BM_CHECK(s.renameTheme(dup, "Mint  Night"), "rename");
   bool found = false;
   for (const auto& t : s.themes()) found |= t.toMap()["name"] == "Mint Night 2";
@@ -153,10 +256,10 @@ BM_TEST(manage_themes) {
   s.setNow("hot", "#000000");
   BM_CHECK(s.modified() && s.saveToCurrent() && !s.modified(), "save changes to the theme");
   BM_CHECK(!s.deleteTheme("nope"), "unknown");
-  BM_CHECK(s.deleteTheme(dup) && s.themes().size() == 5, "delete");
+  BM_CHECK(s.deleteTheme(dup) && s.themes().size() == 11, "delete");
   ThemeStore r;
   r.init();
-  BM_CHECK(r.themes().size() == 5, "themes come back after a restart");
+  BM_CHECK(r.themes().size() == 11, "themes come back after a restart");
   s.loadTheme("licorice");
   BM_CHECK(s.mode() == "dark" && token(s, "panel").value<QColor>() == QColor("#211b1f"), "dark theme");
   s.apply();
@@ -179,7 +282,7 @@ BM_TEST(import_and_export) {
   const QJsonObject doc = readJson(out + ".json");
   BM_CHECK(doc["format"] == "sweetcandy-theme" && doc["version"] == 1 && doc["colors"].toObject()["pink"] == "#abcdef", "format");
   const QVariantMap i = s.importTheme(out + ".json");
-  BM_CHECK(i["ok"].toBool() && s.themes().size() == 5, "import: %s", qPrintable(i["message"].toString()));
+  BM_CHECK(i["ok"].toBool() && s.themes().size() == 11, "import: %s", qPrintable(i["message"].toString()));
   s.loadTheme(i["id"].toString());
   BM_CHECK(token(s, "pink").value<QColor>() == QColor("#abcdef"), "imported colours");
   // bad files

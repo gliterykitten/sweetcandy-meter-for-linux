@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // The window's background (Customize > Backgrounds): the theme's own
-// gradient, one colour, a gradient of your own, or a picture. A picture is
+// gradient, one colour, a gradient of your own, a pattern, or a picture. A picture is
 // decoded once at screen size (a blurred one is prepared once by Studio and
 // kept), so nothing here redraws while you are not changing it. A layer of
 // the background colour over the picture keeps text readable.
@@ -31,7 +31,7 @@ Item {
     }
     Item {   // a gradient of your own: down, across, or corner to corner
         anchors.fill: parent
-        visible: bgl.mode === "gradient"
+        visible: bgl.mode === "gradient" || bgl.mode === "pattern"
         clip: Theme.t.bgDirection === "diagonal"
         Rectangle {
             readonly property bool diag: Theme.t.bgDirection === "diagonal"
@@ -45,6 +45,14 @@ Item {
                 GradientStop { position: 1; color: Theme.alpha(Theme.t.bgColor, bgl.a) }
             }
         }
+    }
+    Image {
+        anchors.fill: parent
+        visible: bgl.mode === "pattern"
+        fillMode: Image.Tile
+        horizontalAlignment: Image.AlignLeft; verticalAlignment: Image.AlignTop
+        opacity: Theme.t.patternStrength / 100 * bgl.a
+        source: visible ? "image://pattern/" + Theme.t.pattern + "/" + Theme.pink.toString().slice(-6) + "/" + Theme.hot.toString().slice(-6) : ""
     }
     Image {
         id: img
@@ -69,9 +77,10 @@ Item {
         visible: bgl.picture && Theme.t.bgScrim > 0
         color: Theme.alpha(Theme.bg, Theme.t.bgScrim / 100 * bgl.a)
     }
-    Rectangle {   // one soft colour wash, drawn once
+    Image {   // the glow in the corner, one soft light
         visible: Theme.wash && bgl.mode !== "image"
-        width: 640; height: 640; radius: 320; x: parent.width - 420; y: -380
-        gradient: Gradient { GradientStop { position: 0; color: Theme.alpha(Theme.pink, 0.30) } GradientStop { position: 1; color: Theme.alpha(Theme.pink, 0) } }
+        x: parent.width - width; width: 520; height: 420; opacity: bgl.a
+        sourceSize: Qt.size(Math.round(width * Screen.devicePixelRatio), Math.round(height * Screen.devicePixelRatio))
+        source: visible ? "image://pattern/glow/" + Theme.pink.toString().slice(-6) : ""
     }
 }

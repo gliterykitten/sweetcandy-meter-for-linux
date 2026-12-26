@@ -7,6 +7,7 @@ GrBar 1.0 GrBar.qml
 ToolTipLite 1.0 ToolTipLite.qml
 SoftShadow 1.0 SoftShadow.qml
 Card 1.0 Card.qml
+Frame 1.0 Frame.qml
 HSlider 1.0 HSlider.qml
 HMeter 1.0 HMeter.qml
 Segmented 1.0 Segmented.qml

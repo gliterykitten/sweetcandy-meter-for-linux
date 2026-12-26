@@ -8,6 +8,7 @@ Page {
     id: page
 
     Card {
+        main: true
         id: matrix
         width: page.innerWidth
         title: "Who hears what"; icon: Theme.icon("route")

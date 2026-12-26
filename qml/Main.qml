@@ -113,9 +113,11 @@ Window {
             { id: "colors", text: "Colors", icon: "drop", file: "customize/ColorsPage",
               sub: "Every colour of the look", keys: "colour color accent primary text border hover meter slider button" },
             { id: "themes", text: "Themes", icon: "brush", file: "customize/ThemesPage",
-              sub: "Light, dark and your own themes", keys: "theme dark light mode save rename duplicate delete import export blush cream rose" },
+              sub: "Light, dark and your own themes", keys: "theme dark light mode save rename duplicate delete import export vanilla bubblegum licorice strawberry cotton sakura ballet midnight cola" },
             { id: "backgrounds", text: "Backgrounds", icon: "image", file: "customize/BackgroundsPage",
-              sub: "Colour, gradient or a picture", keys: "background wallpaper picture image gradient blur opacity" },
+              sub: "Colours, patterns or a picture of yours", keys: "background wallpaper picture image gradient blur opacity pattern hearts dots gingham stripes candies" },
+            { id: "frames", text: "Frames", icon: "frame", file: "customize/FramesPage",
+              sub: "The frame around every card", keys: "frame border pearls lace ribbon stitched glow double line" },
             { id: "appearance", text: "UI Appearance", icon: "tune", file: "customize/AppearancePage",
               sub: "Corners, borders, shadows and controls", keys: "radius corner border shadow density spacing button slider meter size" },
             { id: "layout", text: "Layout", icon: "layout", file: "customize/LayoutPage",
@@ -258,6 +260,7 @@ Window {
         return out
     }
     property string filter: ""
+    readonly property bool slim: Theme.t.sidebar === "icons" && !searchOpen    // only icons; searching needs the names
     property bool searchOpen: false
     function startSearch() { searchOpen = true; searchIn.forceActiveFocus() }
     function endSearch() { searchIn.text = ""; searchOpen = false; searchIn.focus = false }
@@ -311,12 +314,13 @@ Window {
     Item {
         id: root
         anchors.fill: parent
-        Background { anchors.fill: parent }
+        Background { objectName: "probe"; readonly property int ms: Theme.normal; anchors.fill: parent }
 
         // ============================== sidebar: a tree of the four groups
         Rectangle {
             id: side
-            width: Theme.sidebarWidth
+            width: win.slim ? 58 : Theme.sidebarWidth
+            Behavior on width { enabled: win.restored; NumberAnimation { duration: Theme.normal; easing.type: Easing.OutCubic } }
             anchors.top: parent.top; anchors.bottom: parent.bottom
             color: Theme.alpha(Theme.panel, Math.max(0.6, 0.82 * Theme.panelAlpha))
             Rectangle { anchors.right: parent.right; width: 1; height: parent.height; color: Theme.lineSoft }
@@ -327,9 +331,11 @@ Window {
                 x: 12; y: 12
                 width: side.width - 24; height: Math.max(26, brandText.implicitHeight)
                 Image { id: logo; source: "qrc:/assets/icons/sweetcandy.svg"; width: 24; height: 24; sourceSize: Qt.size(48, 48)
+                        x: win.slim ? (brand.width - width) / 2 : 0
                         anchors.verticalCenter: parent.verticalCenter }
                 Column {
                     id: brandText
+                    visible: !win.slim
                     anchors.left: logo.right; anchors.leftMargin: 7; anchors.verticalCenter: parent.verticalCenter
                     spacing: -1
                     Text { text: "SweetCandy"; color: Theme.plum; font.family: Theme.display; font.pixelSize: Theme.fsTitle
@@ -339,6 +345,7 @@ Window {
                 }
                 Rectangle {
                     id: searchBtn
+                    visible: !win.slim
                     anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter
                     width: 24; height: 24; radius: Theme.r(8)
                     color: win.searchOpen ? Theme.alpha(Theme.pink, 0.62) : (sbma.containsMouse ? Theme.raised : Theme.alpha(Theme.well, 0.8))
@@ -357,6 +364,7 @@ Window {
                 anchors.top: brand.bottom; anchors.topMargin: win.searchOpen ? 8 : 0
                 x: 10; width: side.width - 20
                 height: win.searchOpen ? Math.max(26, Theme.fsSmall + 12) : 0
+                visible: win.searchOpen || height > 0
                 clip: true
                 Behavior on height { NumberAnimation { duration: Theme.fast; easing.type: Easing.OutCubic } }
                 Behavior on anchors.topMargin { NumberAnimation { duration: Theme.fast; easing.type: Easing.OutCubic } }
@@ -424,7 +432,7 @@ Window {
                             required property var modelData
                             required property int index
                             readonly property bool selected: win.group.id === modelData.id
-                            readonly property bool open: { win.folded; return win.isOpen(modelData.id) }
+                            readonly property bool open: { win.folded; return win.slim || win.isOpen(modelData.id) }
                             width: navCol.width
                             spacing: 2
 
@@ -435,6 +443,7 @@ Window {
                             }
                             Rectangle {
                                 id: grp
+                                visible: !win.slim
                                 readonly property string groupId: branch.modelData.id
                                 width: parent.width; height: Math.max(28, Theme.fsCard + 10)
                                 radius: Theme.r(8)
@@ -480,7 +489,7 @@ Window {
                                 Behavior on height { NumberAnimation { duration: Theme.fast; easing.type: Easing.OutCubic } }
                                 Column {
                                     id: pages
-                                    x: 8; width: parent.width - 8
+                                    x: win.slim ? 0 : 8; width: parent.width - x
                                     spacing: 0
                                     Repeater {
                                         model: branch.modelData.items
@@ -501,16 +510,17 @@ Window {
                                             }
                                             Image {
                                                 id: lic
-                                                x: 9; anchors.verticalCenter: parent.verticalCenter
+                                                x: win.slim ? (parent.width - width) / 2 : 9; anchors.verticalCenter: parent.verticalCenter
                                                 source: Theme.icon(leaf.modelData.icon)
-                                                width: 12; height: 12; sourceSize: Qt.size(24, 24)
+                                                width: win.slim ? 15 : 12; height: width; sourceSize: Qt.size(2 * width, 2 * width)
                                                 opacity: leaf.on ? 1 : 0.7
                                             }
                                             Text {
+                                                visible: !win.slim
                                                 anchors.left: lic.right; anchors.leftMargin: 7; anchors.right: parent.right; anchors.rightMargin: 6
                                                 anchors.verticalCenter: parent.verticalCenter
                                                 text: leaf.modelData.text; elide: Text.ElideRight
-                                                color: leaf.on ? Theme.roseText : Theme.textSoft
+                                                color: leaf.on ? Theme.onSelected : Theme.textSoft
                                                 font.family: Theme.labelFont; font.pixelSize: Theme.fsSmall
                                                 font.weight: leaf.on ? Theme.wStrong : Theme.wLabel
                                             }
@@ -564,7 +574,7 @@ Window {
                                         anchors.left: ric.right; anchors.leftMargin: 9; anchors.right: parent.right; anchors.rightMargin: 6
                                         anchors.verticalCenter: parent.verticalCenter
                                         text: res.modelData.text; elide: Text.ElideRight
-                                        color: res.on ? Theme.roseText : Theme.textSoft
+                                        color: res.on ? Theme.onSelected : Theme.textSoft
                                         font.family: Theme.labelFont; font.pixelSize: Theme.fsSmall; font.weight: res.on ? Theme.wStrong : Theme.wLabel
                                     }
                                     MouseArea { id: rma; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
@@ -596,20 +606,21 @@ Window {
                     x: 8; y: 6; width: side.width - 16; height: 24; radius: Theme.r(7)
                     color: on ? Theme.alpha(Theme.pink, 0.62) : (ama.containsMouse ? Theme.alpha(Theme.raised, 0.8) : Theme.alpha(Theme.raised, 0))
                     Behavior on color { ColorAnimation { duration: Theme.fast } }
-                    Image { id: aic; x: 8; anchors.verticalCenter: parent.verticalCenter
+                    Image { id: aic; x: win.slim ? (parent.width - width) / 2 : 8; anchors.verticalCenter: parent.verticalCenter
                             source: Theme.icon("info"); width: 13; height: 13; sourceSize: Qt.size(26, 26) }
                     Text {
                         anchors.left: aic.right; anchors.leftMargin: 8; anchors.verticalCenter: parent.verticalCenter
                         id: aboutText
+                        visible: !win.slim
                         anchors.right: ver.visible ? ver.left : parent.right; anchors.rightMargin: 6; elide: Text.ElideRight
                         text: "About SweetCandy"
-                        color: aboutRow.on ? Theme.roseText : Theme.textSoft
+                        color: aboutRow.on ? Theme.onSelected : Theme.textSoft
                         font.family: Theme.labelFont; font.pixelSize: Theme.fsSmall; font.weight: aboutRow.on ? Theme.wStrong : Theme.wLabel
                     }
                     Text {
                         id: ver
                         // the version, when the sidebar is wide enough for it (About shows it too)
-                        visible: aic.width + aboutText.implicitWidth + implicitWidth + 36 <= aboutRow.width
+                        visible: !win.slim && aic.width + aboutText.implicitWidth + implicitWidth + 36 <= aboutRow.width
                         anchors.right: parent.right; anchors.rightMargin: 8; anchors.verticalCenter: parent.verticalCenter
                         text: "v" + bm.version; color: Theme.textFaint
                         font.family: Theme.labelFont; font.weight: Theme.wLabel; font.pixelSize: Theme.fsTiny
@@ -767,8 +778,8 @@ Window {
             // Switching is immediate; this only eases the new page in.
             ParallelAnimation {
                 id: pageIn
-                NumberAnimation { target: pageView; property: "opacity"; from: 0.25; to: 1; duration: Theme.normal; easing.type: Easing.OutCubic }
-                NumberAnimation { target: pageView; property: "slide"; from: 6; to: 0; duration: Theme.normal; easing.type: Easing.OutCubic }
+                NumberAnimation { target: pageView; property: "opacity"; from: 0.3; to: 1; duration: Theme.normal; easing.type: Easing.OutCubic }
+                NumberAnimation { target: pageView; property: "slide"; from: Theme.lively ? 8 : 0; to: 0; duration: Theme.normal; easing.type: Easing.OutCubic }
             }
         }
 
@@ -792,6 +803,12 @@ Window {
                 interval: Theme.slow + 60
                 onTriggered: welcome.shown = false
             }
+        }
+
+        Item {   // the same frame around the whole window
+            anchors.fill: parent; anchors.margins: 2
+            visible: Theme.t.windowFrame && Theme.t.frame !== "none"
+            Frame { shown: parent.visible; thickness: (Theme.t.frame === "line" ? Theme.border : Theme.t.frameWidth) + 0.5 }
         }
 
         Toast { anchors.horizontalCenter: content.horizontalCenter

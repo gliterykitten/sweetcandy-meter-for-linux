@@ -24,8 +24,9 @@ Page {
             GradientStop { position: 0.55; color: Theme.panel }
             GradientStop { position: 1; color: Theme.alpha(Theme.lavender, 0.55) }
         }
-        border.color: Theme.lineSoft
+        border.color: Theme.frameLine(true); border.width: Theme.frameBorder(true)
         SoftShadow { radius: Theme.radius + 4; strength: 0.9; lift: 2 }
+        Frame { main: true; radius: Theme.radius + 4 }
         Column {
             x: 24; anchors.verticalCenter: parent.verticalCenter
             width: parent.width - (art.visible ? art.width : 0) - 60

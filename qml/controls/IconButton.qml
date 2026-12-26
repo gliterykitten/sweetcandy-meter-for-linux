@@ -27,9 +27,9 @@ Rectangle {
     border.color: filled ? Theme.alpha(Theme.hot, 0.8) : (active ? Theme.alpha(Theme.hot, 0.55)
                   : look === "outline" ? Theme.alpha(Theme.hot, 0.6) : Theme.line)
     border.width: Math.max(1, Theme.border)
-    scale: ma.pressed ? 0.96 : 1
+    scale: ma.pressed && Theme.lively ? 0.97 : 1
     Behavior on color { ColorAnimation { duration: Theme.fast } }
-    Behavior on scale { NumberAnimation { duration: 90 } }
+    Behavior on scale { NumberAnimation { duration: Theme.fast } }
     SoftShadow { visible: b.look !== "outline" && Theme.shadowStrength > 0; radius: b.radius; lift: 2; strength: ma.containsMouse ? 1.2 : 0.7 }
     Row {
         id: row

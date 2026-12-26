@@ -13,6 +13,7 @@ Page {
     ChannelPicker { hardwareOnly: true; label: "Channel" }
 
     Card {
+        main: true
         width: page.innerWidth
         title: "Input"; subtitle: "What “" + (page.s.label || "") + "” listens to"
         icon: Theme.icon("mic")

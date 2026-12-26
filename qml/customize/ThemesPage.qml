@@ -37,11 +37,12 @@ Page {
 
     Card {
         width: page.innerWidth
+        main: true
         title: "Themes"; icon: Theme.icon("brush")
         subtitle: "Click one to preview it. Apply keeps it."
         Grid {
             id: g
-            readonly property int n: Math.max(1, Math.min(4, Math.floor((width + 10) / 210)))
+            readonly property int n: Math.max(1, Math.min(5, Math.floor((width + 10) / 210)))
             width: parent.width; columns: n; spacing: 10
             Repeater {
                 model: Studio.themes
@@ -85,12 +86,13 @@ Page {
                         }
                         Rectangle {   // a card with a bar
                             x: 52; y: 9; width: parent.width - 61; height: parent.height - 18; radius: 9
-                            color: tile.p.panel; border.color: tile.p.lineSoft
-                            Rectangle { x: 9; y: 9; width: 54; height: 6; radius: 3; color: tile.p.text; opacity: 0.85 }
-                            Rectangle { x: 9; y: 20; width: parent.width - 36; height: 4; radius: 2; color: tile.p.textDim; opacity: 0.5 }
+                            color: tile.p.panel; border.color: tile.p.lineSoft; border.width: tile.p.frame === "line" ? 1 : 0
+                            Frame { shown: tile.p.frame !== "line" && tile.p.frame !== "none"; kind: tile.p.frame; color: tile.p.frameColor; fill: tile.p.panel; thickness: 1; radius: 9 }
+                            Rectangle { x: 13; y: 13; width: 50; height: 6; radius: 3; color: tile.p.text; opacity: 0.85 }
+                            Rectangle { x: 13; y: 24; width: parent.width - 44; height: 4; radius: 2; color: tile.p.textDim; opacity: 0.5 }
                             Rectangle {
-                                x: 9; y: parent.height - 18; width: parent.width - 18; height: 9; radius: 4.5; color: tile.p.trackBg
-                                Rectangle { width: parent.width * 0.62; height: parent.height; radius: 4.5
+                                x: 13; y: parent.height - 21; width: parent.width - 26; height: 8; radius: 4; color: tile.p.trackBg
+                                Rectangle { width: parent.width * 0.62; height: parent.height; radius: 4
                                             gradient: Gradient { orientation: Gradient.Horizontal
                                                 GradientStop { position: 0; color: tile.p.pink } GradientStop { position: 1; color: tile.p.hot } } }
                             }

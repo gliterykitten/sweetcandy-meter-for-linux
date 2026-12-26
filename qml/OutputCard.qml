@@ -13,15 +13,17 @@ Rectangle {
     readonly property QtObject m0: bm.meterPoint(true, card.bi, 0)
     readonly property QtObject m1: bm.meterPoint(true, card.bi, 1)
 
-    implicitHeight: col.implicitHeight + 24
+    readonly property int pad: 12 + Theme.framePad(false)
+    implicitHeight: col.implicitHeight + 2 * pad
     radius: Theme.radius
     color: Theme.panel
-    border.color: Theme.lineSoft
+    border.color: Theme.frameLine(false); border.width: Theme.frameBorder(false)
     SoftShadow { radius: card.radius; strength: 0.9; lift: 3 }
+    Frame {}
 
     Column {
         id: col
-        x: 12; y: 12; width: parent.width - 24
+        x: card.pad; y: card.pad; width: parent.width - 2 * card.pad
         spacing: 8
         Item {
             width: parent.width; height: 28

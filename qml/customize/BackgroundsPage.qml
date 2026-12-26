@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Customize > Backgrounds: the theme's own colours, one colour, a gradient,
-// or a picture of yours with its fit, position, opacity, blur and a
+// a pattern, or a picture of yours with its fit, position, opacity, blur and a
 // readability layer.
 import QtQuick
 import BunnyMix 1.0
@@ -8,7 +8,7 @@ import "../controls"
 import "../studio"
 import ".."
 
-Page {
+StudioPage {
     id: page
     readonly property string mode: Studio.look.bgMode
     property var pictures: []
@@ -45,7 +45,8 @@ Page {
     }
 
     Card {
-        width: page.innerWidth
+        main: true
+        width: page.cardWidth
         title: "Background"; icon: Theme.icon("image")
         subtitle: "What's behind the sidebar and the cards"
         TokenChoice {
@@ -54,22 +55,29 @@ Page {
             description: page.mode === "theme" ? "The window gradient from the theme's colours."
                        : page.mode === "solid" ? "One flat colour."
                        : page.mode === "gradient" ? "Two colours of your choice."
+                       : page.mode === "pattern" ? "A sweet pattern over two colours."
                        : "A picture from your computer."
-            labels: ({ theme: "Theme colours", solid: "One colour", gradient: "Gradient", image: "Picture" })
+            labels: ({ theme: "Theme colours", solid: "One colour", gradient: "Gradient", pattern: "Pattern", image: "Picture" })
         }
         Grid {
-            visible: page.mode === "solid" || page.mode === "gradient"
+            visible: page.mode === "solid" || page.mode === "gradient" || page.mode === "pattern"
             width: parent.width; columns: width > 500 ? 2 : 1; spacing: 8
-            ColorField { visible: page.mode === "gradient"; key: "bgColor2"; label: "From"
+            ColorField { visible: page.mode !== "solid"; key: "bgColor2"; label: "From"
                          width: parent.columns === 2 ? (parent.width - 8) / 2 : parent.width }
-            ColorField { key: "bgColor"; label: page.mode === "gradient" ? "To" : "Colour"
+            ColorField { key: "bgColor"; label: page.mode === "solid" ? "Colour" : "To"
                          width: parent.columns === 2 ? (parent.width - 8) / 2 : parent.width }
         }
         TokenChoice {
-            visible: page.mode === "gradient"; divider: false
+            visible: page.mode === "gradient" || page.mode === "pattern"; divider: page.mode === "pattern"
             key: "bgDirection"; title: "Direction"
             labels: ({ vertical: "Down", horizontal: "Across", diagonal: "Corner to corner" })
         }
+        TokenChoice {
+            visible: page.mode === "pattern"
+            key: "pattern"; title: "Pattern"
+            labels: ({ hearts: "Hearts", dots: "Dots", gingham: "Gingham", stripes: "Stripes", candies: "Candies" })
+        }
+        TokenSlider { visible: page.mode === "pattern"; key: "patternStrength"; title: "Strength"; unit: " %"; divider: false }
         SettingRow {
             visible: page.mode === "image"
             title: "Picture"
@@ -179,7 +187,7 @@ Page {
     }
 
     Card {
-        width: page.innerWidth
+        width: page.cardWidth
         visible: Studio.issues.length > 0
         title: "Readability"; icon: Theme.icon("info"); accent: Theme.rose
         subtitle: "Raise the readability layer or the card opacity (Effects) if text is hard to read"
@@ -190,5 +198,4 @@ Page {
                    font.family: Theme.font; font.pixelSize: Theme.fs; font.weight: Theme.wBody }
         }
     }
-    Preview { width: page.innerWidth }
 }

@@ -21,7 +21,9 @@
 
 #include "controller.h"
 #include "mic_visualizer.h"
+#include "frame_item.h"
 #include "icon_provider.h"
+#include "pattern_provider.h"
 #include "theme_store.h"
 #include "tray.h"
 #include "core/instance_lock.h"
@@ -219,7 +221,7 @@ int main(int argc, char** argv) {
     }
   }
 
-  for (const char* f : {"Rubik-Regular.ttf", "Rubik-Medium.ttf", "Rubik-SemiBold.ttf", "Rubik-Bold.ttf"})
+  for (const char* f : {"Rubik-Light.ttf", "Rubik-Regular.ttf", "Rubik-Medium.ttf", "Rubik-SemiBold.ttf", "Rubik-Bold.ttf", "Rubik-ExtraBold.ttf"})
     QFontDatabase::addApplicationFont(QStringLiteral(":/assets/fonts/") + f);
   QFont base(QStringLiteral("Rubik"));
   base.setPixelSize(13);
@@ -264,12 +266,14 @@ int main(int argc, char** argv) {
   const bool keepGeometry = cli.isSet(size) || cli.isSet(shot);
 
   qmlRegisterType<MicVisualizer>("BunnyMix", 1, 0, "MicVisualizer");
+  qmlRegisterType<FrameItem>("BunnyMix", 1, 0, "FrameItem");
   // The look: design tokens, saved themes and the Customization pages' preview.
   ThemeStore studio;
   studio.init(controller.prefs());
   qmlRegisterSingletonInstance("BunnyMix", 1, 0, "Studio", &studio);
   QQmlApplicationEngine engine;
   engine.addImageProvider(QStringLiteral("icon"), new IconProvider);
+  engine.addImageProvider(QStringLiteral("pattern"), new PatternProvider);
   engine.rootContext()->setContextProperty("bm", &controller);
   engine.rootContext()->setContextProperty("startPage", start);
   engine.rootContext()->setContextProperty("keepGeometry", keepGeometry);

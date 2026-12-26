@@ -88,6 +88,13 @@ const Spec kSpecs[] = {
     {"meterHigh", "colors", 'c', "", 0, 0, "", "hot"},
     {"meterClip", "colors", 'c', "", 0, 0, "", "rose"},
 
+    // frames
+    {"frame", "frame", 'e', "line", 0, 0, "none|line|double|stitched|pearls|lace|ribbon|glow"},
+    {"frameColor", "frame", 'c', "", 0, 0, "", "line"},
+    {"frameWidth", "frame", 'i', "1", 1, 5},              // of the ornaments; a plain line follows `border`
+    {"frameOn", "frame", 'e', "all", 0, 0, "all|main"},
+    {"windowFrame", "frame", 'b', "false"},
+
     // typography
     {"bodyFamily", "type", 'f', "Rubik"},
     {"bodySize", "type", 'i', "13", 10, 18},
@@ -119,18 +126,23 @@ const Spec kSpecs[] = {
     {"contentMaxWidth", "layout", 'i', "0", 0, 2400},     // 0: as wide as the window
     {"cardMinWidth", "layout", 'i', "340", 260, 520},     // pages put as many columns side by side as fit
 
+    {"sidebar", "layout", 'e', "full", 0, 0, "full|icons"},
+
     // effects
     {"windowOpacity", "effects", 'i', "97", 70, 100},
     {"panelOpacity", "effects", 'i', "100", 60, 100},
     {"decorations", "effects", 'b', "true"},
     {"wash", "effects", 'b', "true"},
     {"motion", "effects", 'e', "full", 0, 0, "full|reduced|off"},
+    {"speed", "effects", 'i', "100", 50, 200},
 
     // background
-    {"bgMode", "background", 'e', "theme", 0, 0, "theme|solid|gradient|image"},
+    {"bgMode", "background", 'e', "theme", 0, 0, "theme|solid|gradient|pattern|image"},
     {"bgColor", "background", 'c', "", 0, 0, "", "bg"},
     {"bgColor2", "background", 'c', "", 0, 0, "", "bgTop"},
     {"bgDirection", "background", 'e', "vertical", 0, 0, "vertical|horizontal|diagonal"},
+    {"pattern", "background", 'e', "hearts", 0, 0, "hearts|dots|gingham|stripes|candies"},
+    {"patternStrength", "background", 'i', "35", 5, 100},
     {"bgImage", "background", 'p', ""},
     {"bgFill", "background", 'e', "cover", 0, 0, "cover|fit|stretch|tile|center"},
     {"bgAlign", "background", 'e', "center", 0, 0, "center|top|bottom|left|right"},
@@ -309,6 +321,11 @@ void boxBlur(QImage& img, int r) {
   for (int k = 0; k < 3; ++k) { pass(true); pass(false); }
 }
 
+double ratioOf(const QColor& a, const QColor& b) {
+  const double x = luminance(a), y = luminance(b);
+  return (std::max(x, y) + 0.05) / (std::min(x, y) + 0.05);
+}
+
 QString slug(const QString& name) {
   QString s;
   for (const QChar ch : name.toLower()) {
@@ -399,7 +416,7 @@ QVariantMap ThemeStore::validate(const QJsonObject& doc, QStringList* problems, 
   }
   if (version > 1 && problems)
     *problems << QStringLiteral("This theme was made by a newer SweetCandy; settings this version doesn't know are skipped.");
-  for (const char* group : {"colors", "type", "ui", "layout", "effects", "background"}) {
+  for (const char* group : {"colors", "frame", "type", "ui", "layout", "effects", "background"}) {
     const QJsonObject g = doc.value(QLatin1String(group)).toObject();
     for (auto it = g.begin(); it != g.end(); ++it) {
       const Spec* s = specFor(it.key());
@@ -499,6 +516,42 @@ void ThemeStore::init(const QVariantMap& prefs) {
   changed();
 }
 
+// The colour, moved towards black or white until it can be read on `paper`.
+static QColor readable(QColor c, const QColor& paper, double ratio) {
+  const QColor to = ratioOf(paper, Qt::black) > ratioOf(paper, Qt::white) ? Qt::black : Qt::white;
+  for (int i = 0; i < 40 && ratioOf(c, paper) < ratio; ++i) c = mix(c, to, 0.06);
+  return ratioOf(c, paper) < ratio ? to : c;
+}
+
+QVariantMap ThemeStore::palette(const QColor& accent, const QColor& paper, const QColor& window, bool dark) {
+  const QColor ink = dark ? mix(QColor("#ffffff"), accent, 0.06) : mix(QColor("#1c1519"), accent, 0.04);
+  const auto tint = [&](double t) { return mix(paper, accent, t); };
+  const auto text = [&](double fade, double ratio) { return readable(mix(ink, mix(paper, accent, 0.35), fade), tint(dark ? 0.12 : 0.10), ratio); };
+  const QColor hot = dark ? readable(accent, paper, 5) : accent, pink = dark ? mix(accent, Qt::white, 0.12) : mix(accent, Qt::white, 0.46);
+  const QColor onPink = ratioOf(ink, pink) >= 4.5 ? ink : readable(dark ? QColor("#1a1216") : ink, pink, 7);
+  const QColor lilac = readable(mix(accent, QColor("#8a4fc0"), 0.35), paper, 3.2), rose = readable(QColor(dark ? "#ff6b98" : "#d1386f"), paper, 4.5);
+  const QHash<QString, QColor> c = {
+      {"bgTop", dark ? mix(window, Qt::white, 0.05) : mix(window, Qt::white, 0.45)}, {"bg", window}, {"panel", paper}, {"panelHi", tint(dark ? 0.06 : 0.07)},
+      {"raised", tint(dark ? 0.10 : 0.14)}, {"pressed", tint(dark ? 0.17 : 0.25)}, {"well", dark ? mix(paper, Qt::black, 0.25) : tint(0.13)}, {"trackBg", tint(dark ? 0.18 : 0.27)},
+      {"line", tint(dark ? 0.27 : 0.42)}, {"lineSoft", tint(dark ? 0.14 : 0.23)}, {"shadow", dark ? QColor(Qt::black) : mix(accent, Qt::black, 0.45)},
+      {"pink", pink}, {"baby", tint(dark ? 0.20 : 0.22)}, {"hot", hot}, {"lavender", mix(paper, lilac, dark ? 0.35 : 0.3)}, {"lilac", lilac}, {"rose", rose},
+      {"plum", ink}, {"text", ink}, {"textSoft", text(0.18, 7)}, {"textDim", text(0.42, 4.6)}, {"textFaint", text(0.6, 3.2)},
+      {"roseText", readable(accent, tint(dark ? 0.2 : 0.27), 4.6)}, {"lilacText", readable(lilac, tint(dark ? 0.2 : 0.27), 4.6)}, {"onAccent", onPink}, {"onStrong", readable(paper, rose, 4.5)},
+      {"icon", dark ? mix(accent, Qt::white, 0.4) : mix(ink, accent, 0.08)}, {"thumb", dark ? ink : QColor(Qt::white)}};
+  QVariantMap m;
+  for (auto it = c.begin(); it != c.end(); ++it) m[it.key()] = it.value().name();
+  return m;
+}
+
+void ThemeStore::fromColor(const QColor& accent, bool dark) {
+  if (!accent.isValid()) return;
+  QVariantMap l = dark ? palette(accent, mix(QColor("#1d181b"), accent, 0.05), mix(QColor("#110e10"), accent, 0.04), true)
+                       : palette(accent, mix(QColor("#ffffff"), accent, 0.015), mix(QColor("#ffffff"), accent, 0.2), false);
+  for (const auto& s : kSpecs)
+    if (s.kind == 'c' && *s.link) l[QString::fromLatin1(s.key)] = QString();   // the rest follows
+  setMany(l);
+}
+
 void ThemeStore::loadFonts() {
   const QString dir = dataDir() + QStringLiteral("/fonts");
   for (const QFileInfo& fi : QDir(dir).entryInfoList({"*.ttf", "*.otf", "*.TTF", "*.OTF"}, QDir::Files)) {
@@ -541,6 +594,26 @@ void ThemeStore::loadThemes() {
     t.builtin = true;
     t.look = defaults();
     for (const auto& [k, v] : b.colors) t.look[QLatin1String(k)] = QString::fromLatin1(v);
+    themes_ << t;
+  }
+  struct Seed { const char *id, *name, *accent, *paper, *window; bool dark; const char* frame; };
+  static const Seed seeds[] = {
+      {"strawberry-milk", "Strawberry Milk", "#f0788f", "#fffbfa", "#ffe1e1", false, "stitched"},
+      {"cotton-candy", "Cotton Candy", "#d983cf", "#fffcff", "#f3e2f8", false, "pearls"},
+      {"sakura", "Sakura", "#e7859f", "#fffefe", "#f9e9ec", false, "lace"},
+      {"ballet-ribbon", "Ballet Ribbon", "#dd8a9c", "#fffaf8", "#f6dfdc", false, "ribbon"},
+      {"midnight-berry", "Midnight Berry", "#f07cc0", "#241a2c", "#150f1c", true, "glow"},
+      {"cherry-cola", "Cherry Cola", "#ff7f96", "#2a191b", "#190d0f", true, "stitched"},
+  };
+  for (const auto& s : seeds) {
+    Theme t;
+    t.id = QString::fromLatin1(s.id);
+    t.name = QString::fromLatin1(s.name);
+    t.builtin = true;
+    t.look = defaults();
+    t.look.insert(palette(QColor(s.accent), QColor(s.paper), QColor(s.window), s.dark));
+    t.look[QStringLiteral("frame")] = QString::fromLatin1(s.frame);
+    t.look[QStringLiteral("frameColor")] = s.dark ? QString::fromLatin1(s.accent) : mix(QColor(s.accent), QColor(s.paper), 0.25).name();
     themes_ << t;
   }
   QVector<Theme> mine;
@@ -742,7 +815,7 @@ QVariantList ThemeStore::themes() const {
 QVariantMap ThemeStore::themeColors(const QString& id) const {
   const Theme* t = find(id);
   if (!t) return {};
-  QVariantMap m;
+  QVariantMap m{{"frame", t->look.value(QStringLiteral("frame"))}, {"frameColor", QColor::fromString(resolve(QStringLiteral("frameColor"), t->look).toString())}};
   for (const char* k : {"bgTop", "bg", "panel", "line", "lineSoft", "pink", "hot", "lavender", "trackBg", "text", "textDim", "baby"})
     m.insert(QLatin1String(k), QColor::fromString(resolve(QLatin1String(k), t->look).toString()));
   // the theme's background for the preview: two colours (top/start, bottom/end) or a picture
@@ -750,13 +823,13 @@ QVariantMap ThemeStore::themeColors(const QString& id) const {
   QColor a = m.value(QStringLiteral("bgTop")).value<QColor>(), b = m.value(QStringLiteral("bg")).value<QColor>();
   if (mode == QLatin1String("solid")) {
     a = b = QColor::fromString(resolve(QStringLiteral("bgColor"), t->look).toString());
-  } else if (mode == QLatin1String("gradient")) {
+  } else if (mode == QLatin1String("gradient") || mode == QLatin1String("pattern")) {
     a = QColor::fromString(resolve(QStringLiteral("bgColor2"), t->look).toString());
     b = QColor::fromString(resolve(QStringLiteral("bgColor"), t->look).toString());
   }
   m.insert(QStringLiteral("bgA"), a);
   m.insert(QStringLiteral("bgB"), b);
-  m.insert(QStringLiteral("bgAcross"), mode == QLatin1String("gradient") && t->look.value(QStringLiteral("bgDirection")).toString() != QLatin1String("vertical"));
+  m.insert(QStringLiteral("bgAcross"), (mode == QLatin1String("gradient") || mode == QLatin1String("pattern")) && t->look.value(QStringLiteral("bgDirection")).toString() != QLatin1String("vertical"));
   const QString pic = dataDir() + QStringLiteral("/backgrounds/") + t->look.value(QStringLiteral("bgImage")).toString();
   m.insert(QStringLiteral("picture"), mode == QLatin1String("image") && !t->look.value(QStringLiteral("bgImage")).toString().isEmpty() && QFile::exists(pic)
                                           ? QUrl::fromLocalFile(pic) : QUrl());
@@ -1116,7 +1189,7 @@ void ThemeStore::updateIssues() {
   QColor back = col("bg");
   const QString mode = draft_.value(QStringLiteral("bgMode")).toString();
   if (mode == QLatin1String("solid")) back = col("bgColor");
-  else if (mode == QLatin1String("gradient")) back = mix(col("bgColor"), col("bgColor2"), 0.5);
+  else if (mode == QLatin1String("gradient") || mode == QLatin1String("pattern")) back = mix(col("bgColor"), col("bgColor2"), 0.5);
   else if (mode == QLatin1String("image")) {
     if (draft_.value(QStringLiteral("bgImage")).toString().isEmpty()) out << QStringLiteral("No background picture is chosen yet.");
     else if (!bgBusy_ && bgSource_.isEmpty()) out << QStringLiteral("The background picture can't be read, so the theme's colours are shown.");

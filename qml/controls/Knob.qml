@@ -19,7 +19,8 @@ Item {
     property int size: 46
     signal moved(real value)
 
-    implicitWidth: Math.max(size + 14, 64)
+    implicitWidth: Math.max(size + 14, 64, Math.ceil(name.width) + 4)
+    TextMetrics { id: name; text: knob.label; font.family: Theme.labelFont; font.pixelSize: Theme.fsTiny; font.weight: Theme.wStrong }
     implicitHeight: size + 34
 
     function toNorm(v) {

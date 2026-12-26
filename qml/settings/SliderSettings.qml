@@ -11,6 +11,7 @@ Page {
     readonly property var s: { bm.revision; return bm.strip(si) }
 
     Card {
+        main: true
         width: page.innerWidth
         title: "Try it"; subtitle: "This bar is the real volume of “" + (page.s.label || "") + "”: changes are heard straight away"
         icon: Theme.icon("mic")

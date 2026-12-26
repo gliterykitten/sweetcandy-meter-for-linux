@@ -12,9 +12,11 @@ Page {
     readonly property bool restartNeeded: bm.prefs.uiSize !== bm.uiSizeAtStart
 
     Card {
+        main: true
         width: page.innerWidth
         title: "Panels"; icon: Theme.icon("layout")
-        TokenSlider { key: "sidebarWidth"; title: "Sidebar width"; unit: " px"; step: 2 }
+        TokenChoice { key: "sidebar"; title: "Sidebar"; labels: ({ full: "Names", icons: "Only icons" }) }
+        TokenSlider { key: "sidebarWidth"; title: "Sidebar width"; unit: " px"; step: 2; enabledRow: Studio.look.sidebar === "full"; enabled: enabledRow }
         TokenSlider {
             key: "contentMaxWidth"; title: "Page width"; step: 20
             format: (v) => v === 0 ? "Full" : Math.round(v) + " px"

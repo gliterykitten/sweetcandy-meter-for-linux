@@ -18,6 +18,7 @@ Page {
             width: page.wide ? page.innerWidth - pv.width - Theme.gap : page.innerWidth
             spacing: Theme.gap
             Card {
+                main: true
                 width: mainCol.width
                 title: "Shape"; subtitle: "Corners, borders and shadows"; icon: Theme.icon("layout")
                 TokenSlider { key: "radius"; title: "Corner radius"; unit: " px"; description: "0 gives square corners." }

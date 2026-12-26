@@ -92,10 +92,10 @@ QtObject {
     readonly property int wLabel: t.labelWeight
     readonly property real headingScale: t.headingScale / 100
     readonly property int fs: t.bodySize                              // body, row titles
-    readonly property int fsCard: Math.round((fs + 1) * headingScale)   // card titles
+    readonly property int fsCard: Math.round((fs + 1.5) * headingScale)   // card titles
     readonly property int fsTitle: Math.round((fs + 2) * headingScale)  // section titles
     readonly property int fsPage: Math.round((fs + 5) * headingScale)   // page titles
-    readonly property int fsHero: Math.round((fs + 8) * headingScale)   // the greeting and the welcome screen
+    readonly property int fsHero: Math.round((fs + 10) * headingScale)   // the greeting and the welcome screen
     readonly property int fsButton: t.buttonSize                      // buttons, pills, segmented controls
     readonly property int fsSmall: t.labelSize                        // descriptions
     readonly property int fsTiny: t.labelSize                         // captions, small controls
@@ -106,6 +106,17 @@ QtObject {
     readonly property int radiusSmall: r(8)
     function r(n) { return n * radius / 12 }      // a corner drawn as n px in the default look
     readonly property int border: t.border
+    // text on a coloured fill: whichever of the two inks reads better on it
+    function inkOn(c) { return Studio.contrast(String(onAccent), String(c)) >= Studio.contrast(String(text), String(c)) ? onAccent : text }
+    readonly property color onSelected: Studio.mode === "dark" ? plum : roseText   // the open page in the sidebar
+    // ---- frames (Customize > Frames): a card is framed when every card is, or when it is a main one
+    function framed(main) { return t.frameOn === "all" || main }
+    function ornate(main) { return framed(main) && t.frame !== "line" && t.frame !== "none" }   // drawn by Frame.qml
+    function frameLine(main) { return framed(main) ? t.frameColor : lineSoft }                  // the card's own border
+    function frameBorder(main) { return ornate(main) || t.frame === "none" ? 0 : border }
+    // how far the ornament reaches into a card, so nothing inside touches it
+    readonly property int frameReach: ({ double: 4, stitched: 6, pearls: 6, lace: 9, ribbon: 3, glow: 4 })[t.frame] + t.frameWidth - 1 || 0
+    function framePad(main) { return ornate(main) ? frameReach : 0 }
     readonly property real shadowStrength: t.shadowStrength / 100
     readonly property real density: t.density === "compact" ? 0.8 : (t.density === "comfortable" ? 1.25 : 1)
     function sp(n) { return Math.round(n * density) }   // a space drawn as n px in the default look
@@ -126,9 +137,10 @@ QtObject {
     // controls pass the wheel on to the page until it has passed.
     property real wheelLatchUntil: 0
     function wheelLatched() { return Date.now() < wheelLatchUntil }
-    readonly property real motionScale: motion === "off" ? 0 : (motion === "reduced" ? 0.5 : 1)
+    readonly property real motionScale: (motion === "off" ? 0 : (motion === "reduced" ? 0.5 : 1)) * 100 / t.speed
+    readonly property bool lively: motion === "full"
     readonly property int fast: Math.round(120 * motionScale)
-    readonly property int normal: Math.round(200 * motionScale)
+    readonly property int normal: Math.round(220 * motionScale)
     readonly property int slow: Math.round(380 * motionScale)
     readonly property int sliderBar: t.sliderSize === "slim" ? 12 : (t.sliderSize === "bold" ? 20 : 16)
 

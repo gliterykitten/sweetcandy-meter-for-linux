@@ -16,6 +16,7 @@ Page {
         { name: "routing", label: "Audio Routing", kind: "source" }, { name: "devices", label: "Audio Devices", kind: "source" } ]
 
     Card {
+        main: true
         width: page.innerWidth
         title: "Startup"; icon: Theme.icon("power")
         SettingRow {

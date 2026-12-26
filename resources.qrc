@@ -72,7 +72,9 @@
   <file>assets/icons/wave.svg</file>
   <file>assets/deco/candies.svg</file>
   <file>assets/deco/lollipop.svg</file>
+  <file>assets/fonts/Rubik-Light.ttf</file>
   <file>assets/fonts/Rubik-Bold.ttf</file>
+  <file>assets/fonts/Rubik-ExtraBold.ttf</file>
   <file>assets/fonts/Rubik-Medium.ttf</file>
   <file>assets/fonts/Rubik-Regular.ttf</file>
   <file>assets/fonts/Rubik-SemiBold.ttf</file>
@@ -109,6 +111,10 @@
   <file>qml/customize/LayoutPage.qml</file>
   <file>qml/customize/EffectsPage.qml</file>
   <file>qml/customize/PresetsPage.qml</file>
+  <file>qml/customize/FramesPage.qml</file>
+  <file>qml/controls/Frame.qml</file>
+  <file>qml/studio/StudioPage.qml</file>
+  <file>assets/icons/frame.svg</file>
   <file>assets/icons/palette.svg</file>
   <file>assets/icons/brush.svg</file>
   <file>assets/icons/bell.svg</file>

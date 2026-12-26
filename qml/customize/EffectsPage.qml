@@ -7,11 +7,12 @@ import "../controls"
 import "../studio"
 import ".."
 
-Page {
+StudioPage {
     id: page
 
     Card {
-        width: page.innerWidth
+        main: true
+        width: page.cardWidth
         title: "See-through"; icon: Theme.icon("drop")
         TokenSlider {
             key: "windowOpacity"; title: "Window opacity"; unit: " %"
@@ -24,7 +25,7 @@ Page {
     }
 
     Card {
-        width: page.innerWidth
+        width: page.cardWidth
         title: "Decorations"; icon: Theme.icon("candy-line")
         TokenSwitch { key: "decorations"; title: "SweetCandy decorations"
                       description: "Small hand-drawn candies, lollipops and sprinkles beside titles and on the home page." }
@@ -33,15 +34,15 @@ Page {
     }
 
     Card {
-        width: page.innerWidth
+        width: page.cardWidth
         title: "Motion"; icon: Theme.icon("sparkle")
         TokenChoice {
-            key: "motion"; title: "Animations"; divider: false
+            key: "motion"; title: "Animations"
             labels: ({ full: "Full", reduced: "Reduced", off: "Off" })
             description: Studio.look.motion === "off" ? "Everything changes instantly."
                        : Studio.look.motion === "reduced" ? "Transitions are quicker and shorter."
                        : "Gentle fades and slides when things change. Nothing moves while you are not doing anything."
         }
+        TokenSlider { key: "speed"; title: "Speed"; unit: " %"; divider: false; enabledRow: Studio.look.motion !== "off"; enabled: enabledRow }
     }
-    Preview { width: page.innerWidth }
 }

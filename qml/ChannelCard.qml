@@ -14,18 +14,20 @@ Rectangle {
     readonly property QtObject m0: bm.meterPoint(false, card.si, 0)
     readonly property QtObject m1: bm.meterPoint(false, card.si, 1)
 
-    implicitHeight: col.implicitHeight + 24
+    readonly property int pad: 12 + Theme.framePad(true)
+    implicitHeight: col.implicitHeight + 2 * pad
     radius: Theme.radius
     color: selected ? Theme.panelHi : Theme.panel
-    border.width: selected ? 1.5 : 1
-    border.color: selected ? Theme.alpha(Theme.hot, 0.8) : (hover.containsMouse ? Theme.line : Theme.lineSoft)
+    border.width: Theme.ornate(true) ? 0 : selected ? 1.5 : Theme.t.frame === "none" ? 0 : 1
+    border.color: selected ? Theme.alpha(Theme.hot, 0.8) : (hover.containsMouse ? Theme.alpha(Theme.hot, 0.45) : Theme.frameLine(true))
     Behavior on border.color { ColorAnimation { duration: Theme.normal } }
     SoftShadow { radius: card.radius; strength: card.selected ? 1.4 : 0.9; lift: 3 }
+    Frame { main: true; color: card.selected ? Theme.hot : Theme.t.frameColor }
     MouseArea { id: hover; anchors.fill: parent; hoverEnabled: true; onClicked: bm.selectedStrip = card.si }
 
     Column {
         id: col
-        x: 12; y: 12; width: parent.width - 24
+        x: card.pad; y: card.pad; width: parent.width - 2 * card.pad
         spacing: 8
         // ---- name + switches
         Item {

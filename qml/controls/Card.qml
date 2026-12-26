@@ -10,7 +10,8 @@ Rectangle {
     property string subtitle: ""
     property string icon: ""
     property color accent: Theme.pink
-    property int pad: Theme.pad
+    property bool main: false          // keeps its frame when only main cards have one
+    property int pad: Theme.pad + Theme.framePad(main)
     property int spacing: Theme.sp(8)
     default property alias content: body.data
     property alias headerRight: right.data
@@ -18,9 +19,10 @@ Rectangle {
     implicitHeight: col.implicitHeight + 2 * pad
     radius: Theme.radius
     color: Theme.alpha(Theme.panel, Theme.panelAlpha)
-    border.color: Theme.lineSoft
-    border.width: Theme.border
+    border.color: Theme.frameLine(main)
+    border.width: Theme.frameBorder(main)
     SoftShadow { radius: card.radius; strength: 0.8; lift: 2 }
+    Frame { main: card.main }
     Image {
         visible: card.decor.length > 0 && right.children.length === 0
         source: visible ? card.decor : ""
@@ -57,7 +59,7 @@ Rectangle {
                 Column {
                     anchors.verticalCenter: parent.verticalCenter
                     spacing: 0
-                    Text { id: titleText; text: card.title; color: Theme.text; font.family: Theme.display; font.pixelSize: Theme.fsCard
+                    Text { id: titleText; text: card.title; color: Theme.plum; font.family: Theme.display; font.pixelSize: Theme.fsCard
                            font.weight: Theme.wHeading
                            width: Math.min(implicitWidth, col.width - 33); elide: Text.ElideRight }
                     Text { visible: card.subtitle.length > 0; text: card.subtitle; color: Theme.textDim

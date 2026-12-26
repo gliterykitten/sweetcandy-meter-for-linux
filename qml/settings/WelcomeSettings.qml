@@ -17,8 +17,9 @@ Page {
             GradientStop { position: 0; color: Theme.baby }
             GradientStop { position: 1; color: Theme.panel }
         }
-        border.color: Theme.lineSoft
+        border.color: Theme.frameLine(true); border.width: Theme.frameBorder(true)
         SoftShadow { radius: parent.radius; strength: 1.1; lift: 3 }
+        Frame { main: true; radius: parent.radius }
         Column {
             x: 28; anchors.verticalCenter: parent.verticalCenter
             width: parent.width - (branch.visible ? branch.width + 40 : 56)

@@ -7,6 +7,7 @@ Page {
     id: page
     ChannelPicker {}
     Card {
+        main: true
         width: page.innerWidth
         title: "Quiet backgrounds"; icon: Theme.icon("shield")
         subtitle: "AI Denoise removes steady and clattery noise (it adds 30 ms of delay). The gate and expander handle the pauses between words."

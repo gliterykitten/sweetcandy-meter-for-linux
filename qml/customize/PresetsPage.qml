@@ -8,7 +8,7 @@ import "../controls"
 import "../studio"
 import ".."
 
-Page {
+StudioPage {
     id: page
     readonly property var presets: [
         { id: "sweetcandy", name: "SweetCandy", d: "SweetCandy's own balance of space, shape and type.",
@@ -36,7 +36,8 @@ Page {
     }
 
     Card {
-        width: page.innerWidth
+        main: true
+        width: page.cardWidth
         title: "Style presets"; icon: Theme.icon("heart")
         subtitle: "Shape, spacing, type and motion. Your colours and background stay."
         Grid {
@@ -79,7 +80,7 @@ Page {
     }
 
     Card {
-        width: page.innerWidth
+        width: page.cardWidth
         title: "Start over"; icon: Theme.icon("refresh")
         SettingRow {
             divider: false
@@ -89,5 +90,4 @@ Page {
                          onClicked: Studio.restoreDefaults() }
         }
     }
-    Preview { width: page.innerWidth }
 }

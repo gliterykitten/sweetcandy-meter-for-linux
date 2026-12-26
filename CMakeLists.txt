@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 cmake_minimum_required(VERSION 3.21)
-project(bunnymix VERSION 1.3.0 LANGUAGES C CXX)
+project(bunnymix VERSION 1.4.0 LANGUAGES C CXX)
 # Shown in the app next to the version number; empty for a stable release.
 set(BM_RELEASE_LABEL "" CACHE STRING "Pre-release label shown after the version (empty for a stable release)")
 if(BM_RELEASE_LABEL)
@@ -90,6 +90,9 @@ if(BM_BUILD_GUI)
     src/app/tray.h
     src/app/theme_store.cpp
     src/app/theme_store.h
+    src/app/frame_item.cpp
+    src/app/frame_item.h
+    src/app/pattern_provider.h
     resources.qrc)
   target_link_libraries(bunnymix PRIVATE bm_engine Qt6::Core Qt6::Gui Qt6::Qml Qt6::Quick Qt6::DBus)
   target_compile_options(bunnymix PRIVATE ${BM_WARNINGS})
@@ -143,5 +146,16 @@ if(BM_BUILD_TESTS)
     target_link_libraries(test_theme PRIVATE bm_core Qt6::Core Qt6::Gui Qt6::Qml Qt6::DBus Qt6::Test)
     target_compile_definitions(test_theme PRIVATE BM_SOURCE_DIR="${CMAKE_SOURCE_DIR}")
     add_test(NAME theme COMMAND test_theme)
+
+    # the whole window, offscreen: every page, size and option of the look
+    add_executable(test_ui tests/test_ui.cpp src/app/controller.cpp src/app/controller.h src/app/mic_visualizer.cpp src/app/mic_visualizer.h
+                   src/app/theme_store.cpp src/app/theme_store.h src/app/frame_item.cpp src/app/frame_item.h resources.qrc)
+    target_include_directories(test_ui PRIVATE src)
+    target_link_libraries(test_ui PRIVATE bm_engine Qt6::Core Qt6::Gui Qt6::Qml Qt6::Quick Qt6::DBus Qt6::Test)
+    target_compile_definitions(test_ui PRIVATE BM_VERSION="${BM_DISPLAY_VERSION}")
+    foreach(part pages sizes looks1 looks2 looks3)
+      add_test(NAME ui-${part} COMMAND test_ui ${part})
+      set_tests_properties(ui-${part} PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+    endforeach()
   endif()
 endif()

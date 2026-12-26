@@ -6,4 +6,5 @@ FilePick 1.0 FilePick.qml
 ColorField 1.0 ColorField.qml
 FontField 1.0 FontField.qml
 Preview 1.0 Preview.qml
+StudioPage 1.0 StudioPage.qml
 StudioBar 1.0 StudioBar.qml

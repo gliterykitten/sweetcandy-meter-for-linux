@@ -14,7 +14,7 @@ root="$(cd "$(dirname "$0")/.." && pwd)"
 build="${1:-$root/build}"
 work="$(mktemp -d)"
 status=0
-echo "== unit tests"; ctest --test-dir "$build" --output-on-failure
+echo "== unit tests"; ctest --test-dir "$build" --output-on-failure -j"$(nproc)"
 echo "== noise suppression benchmark"; python3 "$root/tests/quality/denoise_eval.py" "$build" "$work/quality" --assert
 echo "== voice preset benchmark"; python3 "$root/tests/quality/preset_eval.py" "$build" "$work/presets" --assert
 echo "== interface size (Appearance > Interface size scales the whole window)"

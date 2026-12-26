@@ -30,7 +30,7 @@ Page {
             { k: "onStrong", t: "On strong fills" }, { k: "icon", t: "Icons" } ] },
         { title: "Borders and states", sub: "Lines, hover, pressed and focus", icon: "tune", items: [
             { k: "line", t: "Borders" }, { k: "lineSoft", t: "Hairlines" },
-            { k: "raised", t: "Hover" }, { k: "pressed", t: "Pressed" },
+            { k: "frameColor", t: "Frames" }, { k: "raised", t: "Hover" }, { k: "pressed", t: "Pressed" },
             { k: "focus", t: "Focus ring" }, { k: "shadow", t: "Shadow" } ] },
         { title: "Buttons and controls", sub: "Buttons, switches and knobs", icon: "sliders", items: [
             { k: "buttonBg", t: "Button" }, { k: "buttonText", t: "Button text" },
@@ -65,18 +65,52 @@ Page {
                 Card {
                     id: card
                     required property var modelData
+                    required property int index
+                    main: index === 0
                     width: mainCol.width
                     title: modelData.title; subtitle: modelData.sub; icon: Theme.icon(modelData.icon)
-                    readonly property int cols: Math.max(1, Math.min(3, Math.floor((width - 2 * Theme.pad + 8) / 238)))
+                    readonly property int cols: Math.max(1, Math.min(3, Math.floor((width - 2 * pad + 8) / 238)))
                     Grid {
                         width: parent.width; columns: card.cols; spacing: 8
                         Repeater {
                             model: card.modelData.items
                             ColorField {
                                 required property var modelData
-                                width: (card.width - 2 * Theme.pad - (card.cols - 1) * 8) / card.cols
+                                width: (card.width - 2 * card.pad - (card.cols - 1) * 8) / card.cols
                                 key: modelData.k; label: modelData.t; hint: modelData.h || ""
                             }
+                        }
+                    }
+                }
+            }
+            Card {
+                id: one
+                width: mainCol.width
+                title: "Every colour from one"; icon: Theme.icon("drop")
+                subtitle: "The others are worked out from it, and text stays easy to read."
+                Flow {
+                    width: parent.width; spacing: 9
+                    Repeater {
+                        model: ["#ff9ec4", "#f27fab", "#ec5f98", "#e0567c", "#f58a8a", "#f2a48c", "#d983cf", "#b98ae0", "#c0548a", "#a83a65"]
+                        Rectangle {
+                            id: dot
+                            required property color modelData
+                            required property int index
+                            readonly property string testId: "from-color-" + index
+                            width: Theme.ctl(28); height: width; radius: width / 2
+                            color: modelData; border.width: dma.containsMouse ? 2 : 1
+                            border.color: dma.containsMouse ? Theme.text : Qt.darker(modelData, 1.15)
+                            MouseArea { id: dma; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
+                                        onClicked: Studio.fromColor(dot.modelData, Studio.mode === "dark") }
+                            Accessible.role: Accessible.Button
+                            Accessible.name: "Colours from " + modelData
+                        }
+                    }
+                    TextField {
+                        width: 130; maximumLength: 7; placeholder: "#rrggbb"
+                        onAccepted: (t) => {
+                            if (/^#?[0-9a-f]{6}$/i.test(t.trim())) Studio.fromColor("#" + t.trim().slice(-6), Studio.mode === "dark")
+                            else if (t.length) bm.say("Type a colour like #f27fab.")
                         }
                     }
                 }

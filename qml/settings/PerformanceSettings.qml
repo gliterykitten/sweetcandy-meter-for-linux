@@ -16,6 +16,7 @@ Page {
     }
 
     Card {
+        main: true
         width: page.innerWidth
         title: "Right now"; icon: Theme.icon("gauge")
         Grid {

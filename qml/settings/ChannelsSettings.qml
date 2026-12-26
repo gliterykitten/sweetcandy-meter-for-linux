@@ -55,6 +55,7 @@ Page {
     }
 
     Card {
+        main: true
         width: page.innerWidth
         title: "Microphones"; subtitle: "Hardware inputs. Names are for you; the device is what they listen to."
         icon: Theme.icon("mic")

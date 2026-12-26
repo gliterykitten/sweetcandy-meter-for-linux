@@ -8,6 +8,7 @@ Page {
     id: page
 
     Card {
+        main: true
         width: page.innerWidth
         Row {
             spacing: 18

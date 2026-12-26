@@ -15,6 +15,7 @@ Page {
     }
 
     Card {
+        main: true
         width: page.innerWidth
         title: "Show a message when…"; icon: Theme.icon("bell")
         Kind { key: "notifyProfiles"; title: "Profiles change"; description: "Saved, loaded or deleted a profile, or reset the mix." }

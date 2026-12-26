@@ -34,14 +34,14 @@ FAILS = []
 # page -> what it shows
 CATEGORIES = {"welcome": "WelcomeSettings", "overview": "HomePage", "general": "GeneralSettings",
               "typography": "TypographyPage", "colors": "ColorsPage", "themes": "ThemesPage",
-              "backgrounds": "BackgroundsPage", "appearance": "AppearancePage", "layout": "LayoutPage",
+              "backgrounds": "BackgroundsPage", "frames": "FramesPage", "appearance": "AppearancePage", "layout": "LayoutPage",
               "visual-effects": "EffectsPage", "presets": "PresetsPage", "devices": "DevicesPage",
               "microphone": "MicrophoneSettings", "processing": "ProcessingSettings", "noise": "NoisePage",
               "equalizer": "EqPage", "effects": "EffectsPage", "mixer": "MixerPage", "channels": "ChannelsSettings",
               "outputs": "OutputsSettings", "routing": "RoutingPage", "sliders": "SliderSettings",
               "performance": "PerformanceSettings", "notifications": "NotificationSettings", "about": "AboutSettings"}
 GROUPS = {"general": ["welcome", "overview", "general"],
-          "customize": ["typography", "colors", "themes", "backgrounds", "appearance", "layout",
+          "customize": ["typography", "colors", "themes", "backgrounds", "frames", "appearance", "layout",
                         "visual-effects", "presets"],
           "audio": ["devices", "microphone", "processing", "noise", "equalizer", "effects"],
           "mixer": ["mixer", "channels", "outputs", "routing", "sliders"],

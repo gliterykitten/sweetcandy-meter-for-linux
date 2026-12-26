@@ -57,6 +57,8 @@ SweetCandy doesn't add any buffering of its own, so your desktop audio reaches y
 | ![Overview page](docs/screenshots/overview.png) | ![Equalizer page](docs/screenshots/equalizer.png) |
 | **Customize → Colors** | **Licorice** |
 | ![Colors page](docs/screenshots/customize-colors.png) | ![Audio Mixer in Licorice](docs/screenshots/mixer-dark.png) |
+| **Customize → Themes** | **Customize → Frames** (Sakura) |
+| ![Themes page](docs/screenshots/customize-themes.png) | ![Frames page in Sakura](docs/screenshots/customize-frames.png) |
 
 ## Install
 
@@ -64,22 +66,22 @@ All you need is a Linux desktop with **PipeWire**. If you're on Arch, CachyOS, F
 
 ### The easy way: AppImage (works on any distro)
 
-**1. Download** [`SweetCandy-1.3.0-x86_64.AppImage`](https://github.com/gliterykitten/cherry-mix/raw/download/SweetCandy-1.3.0-x86_64.AppImage) (also on the [Releases](https://github.com/gliterykitten/cherry-mix/releases) page), or in a terminal:
+**1. Download** [`SweetCandy-1.4.0-x86_64.AppImage`](https://github.com/gliterykitten/cherry-mix/raw/download/SweetCandy-1.4.0-x86_64.AppImage) (also on the [Releases](https://github.com/gliterykitten/cherry-mix/releases) page), or in a terminal:
 
 ```bash
-curl -LO https://github.com/gliterykitten/cherry-mix/raw/download/SweetCandy-1.3.0-x86_64.AppImage
+curl -LO https://github.com/gliterykitten/cherry-mix/raw/download/SweetCandy-1.4.0-x86_64.AppImage
 ```
 
 **2. Make it executable:**
 
 ```bash
-chmod +x SweetCandy-1.3.0-x86_64.AppImage
+chmod +x SweetCandy-1.4.0-x86_64.AppImage
 ```
 
 **3. Add it to your app menu and start it:**
 
 ```bash
-./SweetCandy-1.3.0-x86_64.AppImage --install-menu-entry
+./SweetCandy-1.4.0-x86_64.AppImage --install-menu-entry
 ```
 
 That's it. SweetCandy is now in your app launcher like any other app. You can add or remove the menu entry later from inside SweetCandy too (**General → General → App menu**). If you ever move the AppImage somewhere else, just open it once from its new spot and the menu entry will follow.
@@ -169,10 +171,11 @@ Under **General → General → Profiles**, save your setup as a profile ("Strea
 Everything about the look lives under **Customize**. Changes show up as you make them, so you can try things freely: the bar at the bottom has Undo, Redo and Reset, and nothing is kept until you click **Apply**. **Restore defaults** brings back SweetCandy's own look at any time.
 
 - **Typography**: a font, size and weight for body text, headings, buttons and labels. Use any font on your system, or add a `.ttf` or `.otf` file under **Your fonts**.
-- **Colors**: every colour of the window, from the accent to slider fills, meters and focus rings. Leave a colour on *Automatic* and it follows the ones it belongs with. A readability check tells you when text gets hard to read.
-- **Themes**: Candy Pink, Vanilla Cream, Bubblegum and Licorice (dark), plus your own. Save, rename, duplicate and delete them, switch between light and dark, and share a theme as a single file (a background picture goes inside it).
-- **Backgrounds**: a solid colour, a gradient or your own picture, with fit, position, opacity, blur and a readability layer that keeps text clear. Pictures from your Pictures, Downloads and Desktop folders show up as thumbnails to click, or drop one from your file manager onto the page.
-- **UI Appearance**, **Layout** and **Effects**: corner roundness, borders, shadows, spacing, control sizes, button and slider styles, sidebar and card widths, window and panel transparency, and animations.
+- **Colors**: every colour of the window, from the accent to slider fills, meters and focus rings. Leave a colour on *Automatic* and it follows the ones it belongs with. A readability check tells you when text gets hard to read. **Every colour from one** builds a whole palette from a single colour you like.
+- **Themes**: Candy Pink, Vanilla Cream, Bubblegum, Strawberry Milk, Cotton Candy, Sakura and Ballet Ribbon, three dark ones (Licorice, Midnight Berry and Cherry Cola), plus your own. Save, rename, duplicate and delete them, switch between light and dark, and share a theme as a single file (a background picture goes inside it).
+- **Backgrounds**: a solid colour, a gradient, a pattern (hearts, dots, gingham, stripes or candies) or your own picture, with fit, position, opacity, blur and a readability layer that keeps text clear. Pictures from your Pictures, Downloads and Desktop folders show up as thumbnails to click, or drop one from your file manager onto the page.
+- **Frames**: a double line, stitches, pearls, lace, a ribbon with a bow or a glow around your cards, or around the whole window.
+- **UI Appearance**, **Layout** and **Effects**: corner roundness, borders, shadows, spacing, control sizes, button and slider styles, sidebar and card widths, a sidebar with only icons, window and panel transparency, and animations at the speed you like.
 - **Presets**: one click for Compact, Roomy, Large text, Sharp, Soft, Minimal or Calm.
 
 Your themes are kept in `~/.config/bunnymix/themes`, added fonts in `~/.local/share/bunnymix/fonts`, and the look you applied in `~/.config/bunnymix/look.json`.
@@ -191,7 +194,7 @@ windowrulev2 = opacity 0.98 0.96, class:^(sweetcandy)$ # optional: with blur beh
 
 Closing SweetCandy's window (the close button, or Super+Q on Hyprland) only hides it: your mic processing and virtual devices keep running. To bring it back, click the candy in your tray, or just open SweetCandy again from the app menu. To really quit, use **Quit SweetCandy** in the tray menu or press **Ctrl+Q** in the window.
 
-The tray icon shows up in any bar with a system tray: waybar's `tray` module, KDE Plasma, or GNOME with the AppIndicator extension. **Start with System** (in the tray menu, or **General → General → Launch at login**) starts SweetCandy hidden in the tray when you log in. It uses the standard autostart folder (`~/.config/autostart`), which KDE, GNOME and Hyprland with uwsm read. If SweetCandy doesn't start at login on Hyprland, add it to your Hyprland config's startup commands (`exec-once`), with `--minimized` after the program, for example `sweetcandy --minimized` or `~/SweetCandy-1.3.0-x86_64.AppImage --minimized`.
+The tray icon shows up in any bar with a system tray: waybar's `tray` module, KDE Plasma, or GNOME with the AppIndicator extension. **Start with System** (in the tray menu, or **General → General → Launch at login**) starts SweetCandy hidden in the tray when you log in. It uses the standard autostart folder (`~/.config/autostart`), which KDE, GNOME and Hyprland with uwsm read. If SweetCandy doesn't start at login on Hyprland, add it to your Hyprland config's startup commands (`exec-once`), with `--minimized` after the program, for example `sweetcandy --minimized` or `~/SweetCandy-1.4.0-x86_64.AppImage --minimized`.
 
 ### Run it without the window
 
@@ -218,7 +221,7 @@ The background engine uses whatever you set up in the window. Only one of them c
 
 ## Features
 
-- **One window**: a sidebar with five groups (General, Customize, Audio, Mixer, Application) and 25 pages, searchable with Ctrl+F.
+- **One window**: a sidebar with five groups (General, Customize, Audio, Mixer, Application) and 26 pages, searchable with Ctrl+F.
 - **Virtual inputs** (`SweetCandy Desktop`, `Music`, `Voice Chat`) and **virtual microphones** (`Microphone`, `Stream Mic`, `Stream Desktop`).
 - **SweetCandy Microphone is your default input**: every app uses your processed voice without picking a device. The choice is kept across reboots, and apps go back to your real mic while SweetCandy isn't running. Turn it off under **Audio → Audio Devices**.
 - **Lives in the tray**: closing the window hides it and the audio keeps running. The tray menu has Show, Hide, Start with System and Quit.
@@ -228,7 +231,7 @@ The background engine uses whatever you set up in the window. Only one of them c
 - **Profiles** for different setups.
 - **Hot-plug**: devices are re-linked automatically when you unplug them and plug them back in.
 - **Live mic bar**: waveform or spectrum of your real mic signal, raw or after processing.
-- **Make it yours**: fonts, colours, themes, backgrounds, corners, spacing and sizes under **Customize**, with a live preview, undo and redo. Nothing changes for good until you click Apply.
+- **Make it yours**: fonts, colours, themes, frames, backgrounds, corners, spacing and sizes under **Customize**, with a live preview, undo and redo. Nothing changes for good until you click Apply.
 - **Readable at any size**: Customize → Layout → Interface size scales the whole window to 100, 125 (default), 150 or 175 %.
 - **Desktop integration**: a normal resizable window that remembers its size, native on Wayland and X11, with an app-menu entry.
 - **Headless engine** with a systemd user service.

@@ -2,6 +2,18 @@
 
 New versions of SweetCandy are listed here. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.4.0] - 2026-12-26
+
+- **Six more themes.** Strawberry Milk, Cotton Candy, Sakura and Ballet Ribbon, and two dark ones, Midnight Berry and Cherry Cola.
+- **Frames.** A page in Customize for the edge of your cards: double, stitched, pearls, lace, ribbon or glow, with its own colour and thickness, on every card, only the main ones, or around the whole window.
+- **Patterns.** Hearts, dots, gingham, stripes or candies behind everything, as soft or strong as you like.
+- **Every colour from one.** Pick a colour on the Colors page and the whole palette follows.
+- **Only icons.** Customize → Layout can shrink the sidebar to icons.
+- **Smoother.** Pages, buttons and the sidebar move together, and Effects has a speed for the animations. The glow in the corner of the window is one soft light.
+- Selected pages and pills are easier to read in dark themes.
+- The word "Search" no longer shows up over the sidebar after changing text or sidebar sizes.
+- Knob names on the voice pages no longer run into each other with big text.
+
 ## [1.3.0] - 2026-12-20
 
 - **SweetCandy.** A new name and a new look: soft pastel pink, white cards and soft black text and icons, a striped candy for the app icon, and candies, lollipops and sprinkles for decoration.

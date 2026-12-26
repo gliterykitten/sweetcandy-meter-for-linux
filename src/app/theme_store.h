@@ -18,6 +18,7 @@
 // value falls back to the default for that token and is reported.
 #pragma once
 
+#include <QColor>
 #include <QHash>
 #include <QJsonObject>
 #include <QFontDatabase>
@@ -88,6 +89,7 @@ class ThemeStore : public QObject {
   Q_INVOKABLE void undo();
   Q_INVOKABLE void redo();
   Q_INVOKABLE void reset();             // back to the applied look
+  Q_INVOKABLE void fromColor(const QColor& accent, bool dark);   // every colour worked out from one
   Q_INVOKABLE void restoreDefaults();   // Candy Pink, as shipped
   Q_INVOKABLE bool apply();             // the draft becomes the applied look (look.json)
   Q_INVOKABLE QVariantMap spec(const QString& key) const;   // {kind, min, max, options, def, link, group}
@@ -138,6 +140,8 @@ class ThemeStore : public QObject {
   static QVariantMap validate(const QJsonObject& doc, QStringList* problems, bool* ok);
   static QJsonObject toDocument(const QVariantMap& look, const QString& name);
   static QVariantMap defaults();
+  /// All colours from an accent, a card and a window colour, readable on each other.
+  static QVariantMap palette(const QColor& accent, const QColor& paper, const QColor& window, bool dark);
   static QStringList keys();
 
  signals:

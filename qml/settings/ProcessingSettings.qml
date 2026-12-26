@@ -19,6 +19,7 @@ Page {
     }
 
     Card {
+        main: true
         width: page.innerWidth
         title: "Audio engine"; subtitle: "One PipeWire node does all the mixing in a single cycle"
         icon: Theme.icon("power")
